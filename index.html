@@ -128,7 +128,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <small>ה-PDF נפתח בחלון ההדפסה של הדפדפן: בחר "שמור כ-PDF" (Save as PDF) בשדה היעד. ה-DXF: R12 עם קידוד עברית 1255 לפי התבנית.</small></div>
 </div>
 <div class="view"><svg id="svg" viewBox="-95 -632 521 771"></svg>
-<div class="zoom"><button id="zin" title="הגדל">+</button><button id="zout" title="הקטן">−</button><button id="zreset" title="כל הגיליונות בתצוגה אחת">⟲</button><button id="zsheet" title="הגדל לגיליון הפתוח" style="font-size:17px">▣</button></div>
+<div class="zoom"><button id="zin" title="הגדל">+</button><button id="zout" title="הקטן">−</button><button id="zreset" title="כל הגיליונות בתצוגה אחת">⟲</button><button id="zsheet" title="הגדל לגיליון הפתוח" style="font-size:17px">▣</button><button id="undo" title="בטל (Ctrl+Z)" disabled>↶</button><button id="redo" title="שחזר (Ctrl+Y)" disabled>↷</button></div>
 <div class="zhint">גלגלת העכבר = זום · גרירה = הזזה · לחיצה כפולה = איפוס</div></div>
 <div id="printArea"></div>
 <script>
@@ -667,7 +667,7 @@ function updateInfo(E){const f=E.fit,el=$("scale_info");
   el.className="info"+(f.over?" bad":"");
   el.textContent=f.over?`קנה מידה ${pct}% (ידני): התיבות חורגות מהדף. המקסימום שנכנס: ${auto}%`
     :`קנה מידה ${pct}% ${f.manual?"(ידני)":(pct<100?"(אוטומטי - הוקטן כדי להיכנס לדף)":"(אוטומטי)")}`}
-function refresh(){try{autoDims();autoPrice();const E=build();lastE=E;if(sheets[curSheet])sheets[curSheet].E=E;if(sheets.length>1)refreshOthers();updateInfo(E);preview(E)}catch(e){console.error(e)}}
+function refresh(){try{autoDims();autoPrice();const E=build();lastE=E;if(sheets[curSheet])sheets[curSheet].E=E;if(sheets.length>1)refreshOthers();updateInfo(E);preview(E);if(typeof histSoon==="function"&&!restoring)histSoon()}catch(e){console.error(e)}}
 const td=new Date();$("date").value=String(td.getDate()).padStart(2,"0")+"/"+String(td.getMonth()+1).padStart(2,"0")+"/"+td.getFullYear();
 /* ---------- ארגון טקסט: בורר, יישור, הסטה, שורות חופשיות ---------- */
 function txLabel(k){if(String(k).startsWith("free:")){const f=free.find(x=>"free:"+x.id===k);return "שורה חופשית: "+(f&&f.t.slice(0,18)||"(ריקה)")}return TXN[k]||k}
@@ -828,7 +828,34 @@ function zipStore(files){const te=new TextEncoder(),parts=[],cen=[];let off=0;
     cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+sz});
   const cs=cen.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:"application/zip"})}
-if(typeof module==="undefined"){loadPricing();newBox({c:6,r:4});newBox({c:4,r:6});renderMntBtns();renderPal();renderGrids();renderTxKeys();renderFree();renderTabs();refresh()}
+/* ---------- בטל / שחזר (Undo / Redo) ----------
+   תמונת מצב מלאה של כל העבודה (כל הגיליונות + השדות המשותפים) אחרי כל שינוי (מרוכז: ~0.35 שנ' אחרי הפעולה האחרונה, כך שגרירה או הקלדה = צעד אחד).
+   Ctrl+Z / Ctrl+Y (או Ctrl+Shift+Z). בתוך שדה טקסט/מספר פועל ה-Undo של הדפדפן לאותו שדה. עובד גם במקלדת עברית (לפי מקש פיזי). */
+let hist=[],hidx=-1,restoring=false,histTimer=0;const HMAX=100;
+const gFields=()=>[...document.querySelectorAll("input,select,textarea")].filter(e=>e.id&&e.type!=="file"&&!e.closest("#boxes")&&!/^(tx_|undo|redo)/.test(e.id));
+function snap(){captureSheet();
+  return JSON.stringify({sh:sheets.map(x=>{const c=Object.assign({},x);delete c.E;return c}),cur:curSheet,tp:tpos,mnt:mnt.id,tool,
+    g:Object.fromEntries(gFields().map(e=>[e.id,e.type==="checkbox"?e.checked:e.value]))})}
+function histUI(){$("undo").disabled=hidx<=0;$("redo").disabled=hidx>=hist.length-1}
+function histNow(){clearTimeout(histTimer);if(restoring)return;const st=snap();if(hist[hidx]===st)return;
+  hist.length=hidx+1;hist.push(st);if(hist.length>HMAX)hist.shift();hidx=hist.length-1;histUI()}
+function histSoon(){clearTimeout(histTimer);histTimer=setTimeout(histNow,350)}
+function restoreState(str){const o=JSON.parse(str),n0=sheets.length;restoring=true;
+  try{sheets=o.sh;curSheet=o.cur;
+    gFields().forEach(e=>{if(!(e.id in o.g))return;if(e.type==="checkbox")e.checked=!!o.g[e.id];else e.value=o.g[e.id]});
+    Object.keys(tpos).forEach(k=>delete tpos[k]);Object.assign(tpos,o.tp);mnt=mntById(o.mnt);tool=o.tool;
+    savePricing();applySheet(curSheet,true);renderMntBtns();renderPal();renderGrids();renderTxKeys();renderFree();renderTabs();
+    restoring=false;refresh();if(sheets.length!==n0)fitView()}
+  finally{restoring=false}}
+function undo(){histNow();if(hidx<=0)return;hidx--;restoreState(hist[hidx]);histUI()}
+function redo(){histNow();if(hidx>=hist.length-1)return;hidx++;restoreState(hist[hidx]);histUI()}
+$("undo").onclick=undo;$("redo").onclick=redo;
+document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+  const t=e.target,txt=t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&!/^(checkbox|radio|range|button|file|color)$/.test(t.type)));
+  if(txt)return;   // בשדה טקסט/מספר: ה-Undo של הדפדפן
+  const z=e.code==="KeyZ",y=e.code==="KeyY";
+  if(z&&!e.shiftKey){e.preventDefault();undo()}else if(y||(z&&e.shiftKey)){e.preventDefault();redo()}});
+if(typeof module==="undefined"){loadPricing();newBox({c:6,r:4});newBox({c:4,r:6});renderMntBtns();renderPal();renderGrids();renderTxKeys();renderFree();renderTabs();refresh();histNow()}
 </script>
 </body>
 </html>
