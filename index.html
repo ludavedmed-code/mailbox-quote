@@ -459,7 +459,7 @@ function dxf(E){
     E.A.forEach(k=>P(0,"ARC",8,k.ly,10,k.x,20,k.y,30,0,40,k.r,50,k.a1,51,k.a2));
     // "פונט רגיל": בלי Techno1.shx במחשב (הטקסט העברי יוצא סימנים מוזרים) - כותבים את אותו טקסט ב-Arial (סגנון KAT), בסדר רגיל, מיושר לימין כמו TECHNO1
     const safe=$("dxf_arial")&&$("dxf_arial").checked;
-    E.T.forEach(t=>{const sw=safe&&t.st==="TECHNO1";P(0,"TEXT",8,t.ly);if(t.col)P(62,t.col);P(10,t.x,20,t.y,30,0,40,t.h,1,sw?t.s:t.raw,50,t.rot);if(t.wf!=1)P(41,t.wf);P(7,sw?"KAT":t.st);
+    E.T.forEach(t=>{const sw=safe&&t.st==="TECHNO1";P(0,"TEXT",8,t.ly);if(t.col)P(62,t.col);P(10,t.x,20,t.y,30,0,40,sw?+(t.h*.8).toFixed(3):t.h,1,sw?t.s:t.raw,50,t.rot);if(sw)P(41,.85*(t.wf||1));else if(t.wf!=1)P(41,t.wf);   // Arial רחב וגבוה מ-Techno1: מקטינים כדי שייכנס באותם שדותP(7,sw?"KAT":t.st);
       if(t.j){P(72,t.j,73,0,11,t.ax!=null?t.ax:t.x,21,t.ay!=null?t.ay:t.y,31,0)}
       else if(sw){P(72,2,73,0,11,t.x,21,t.y,31,0)}});
   });
