@@ -714,7 +714,7 @@ function saveBlob(blob,name){const a=document.createElement("a");a.href=URL.crea
 // אזהרת תווים שלא קיימים בעברית של CAD (מצטברת מכל הגיליונות)
 function dlWarn(bad){const w=$("dl_warn");w.style.display=bad.size?"block":"none";
   if(bad.size)w.textContent="שים לב: התווים "+[...bad].map(ch=>"“"+ch+"”").join(" ")+" לא קיימים בעברית של CAD ויופיעו בקובץ כ-?. החלף אותם (למשל באות או בסימן רגיל) והורד שוב."}
-const arSfx=()=>$("dxf_arial")&&$("dxf_arial").checked?"_arial":"";   // שם הקובץ מראה באיזה מצב נוצר (כדי לא לפתוח בטעות קובץ ישן)
+const arSfx=()=>($("dxf_arial")&&$("dxf_arial").checked?"_arial":"")+"_"+new Date().toTimeString().slice(0,8).replace(/:/g,"");   // שעה בשם הקובץ: כל הורדה בשם חדש (CAD שמצא קובץ פתוח באותו שם רק עובר אליו ולא טוען את החדש)   // שם הקובץ מראה באיזה מצב נוצר (כדי לא לפתוח בטעות קובץ ישן)
 $("dl").onclick=()=>{const fn=($("fn").value||"quote")+arSfx(),ms=allSheetModels(),bad=new Set(),files=ms.map((m,k)=>{const data=dxf(m.E);(enc.bad||[]).forEach(c=>bad.add(c));return{name:fn+(ms.length>1?"_"+(k+1):"")+".dxf",data}});
   if(files.length===1)saveBlob(new Blob([files[0].data],{type:"application/dxf"}),files[0].name);else saveBlob(zipStore(files),fn+".zip");
   dlWarn(bad)};
