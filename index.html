@@ -122,7 +122,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <div class="info" id="scale_info"></div>
 <small>ריק = אוטומטי: התיבות מתכווצות עד שהן נכנסות לדף. מספר = קנה מידה ידני (100% = הגודל הרגיל).</small>
 <label>שם קובץ</label><input id="fn" value="הצעת_מחיר"><div style="height:10px"></div>
-<button id="pdf">הורד PDF</button><div style="height:8px"></div><button id="dl" style="background:#456">הורד קובץ DXF</button><div style="height:8px"></div><button id="dl1" style="background:#456;display:none">DXF של הגיליון הנוכחי בלבד</button><div class="info bad" id="dl_warn" style="display:none;margin-top:6px"></div>
+<button id="pdf">הורד PDF</button><div style="height:8px"></div><button id="dl" style="background:#456">הורד קובץ DXF</button><label style="display:block;margin-top:6px;font-size:12px"><input id="dxf_arial" type="checkbox" style="width:auto"> עברית בפונט Arial (אם ב-CAD שלך אין Techno1 והטקסט יוצא סימנים מוזרים)</label><div style="height:8px"></div><button id="dl1" style="background:#456;display:none">DXF של הגיליון הנוכחי בלבד</button><div class="info bad" id="dl_warn" style="display:none;margin-top:6px"></div>
 <small>ה-PDF נפתח בחלון ההדפסה של הדפדפן: בחר "שמור כ-PDF" (Save as PDF) בשדה היעד. ה-DXF: R12 עם קידוד עברית 1255 לפי התבנית.</small></div>
 </div>
 <div class="view"><svg id="svg" viewBox="-95 -632 521 771"></svg>
@@ -457,8 +457,11 @@ function dxf(E){
     E.P.forEach(p=>{P(0,"POLYLINE",8,p.ly,66,1,70,p.closed?1:0,10,0,20,0,30,0);for(let i=0;i<p.pts.length;i+=2)P(0,"VERTEX",8,p.ly,10,p.pts[i],20,p.pts[i+1],30,0);P(0,"SEQEND",8,p.ly)});
     E.C.forEach(k=>P(0,"CIRCLE",8,k.ly,10,k.x,20,k.y,30,0,40,k.r));
     E.A.forEach(k=>P(0,"ARC",8,k.ly,10,k.x,20,k.y,30,0,40,k.r,50,k.a1,51,k.a2));
-    E.T.forEach(t=>{P(0,"TEXT",8,t.ly);if(t.col)P(62,t.col);P(10,t.x,20,t.y,30,0,40,t.h,1,t.raw,50,t.rot);if(t.wf!=1)P(41,t.wf);P(7,t.st);
-      if(t.j){P(72,t.j,73,0,11,t.ax!=null?t.ax:t.x,21,t.ay!=null?t.ay:t.y,31,0)}});
+    // "פונט רגיל": בלי Techno1.shx במחשב (הטקסט העברי יוצא סימנים מוזרים) - כותבים את אותו טקסט ב-Arial (סגנון KAT), בסדר רגיל, מיושר לימין כמו TECHNO1
+    const safe=$("dxf_arial")&&$("dxf_arial").checked;
+    E.T.forEach(t=>{const sw=safe&&t.st==="TECHNO1";P(0,"TEXT",8,t.ly);if(t.col)P(62,t.col);P(10,t.x,20,t.y,30,0,40,t.h,1,sw?t.s:t.raw,50,t.rot);if(t.wf!=1)P(41,t.wf);P(7,sw?"KAT":t.st);
+      if(t.j){P(72,t.j,73,0,11,t.ax!=null?t.ax:t.x,21,t.ay!=null?t.ay:t.y,31,0)}
+      else if(sw){P(72,2,73,0,11,t.x,21,t.y,31,0)}});
   });
   const dimE=[];
   run(blk,()=>E.D.forEach(d=>{P(0,"BLOCK",8,0,2,d.n,70,1,10,0,20,0,30,0,3,d.n);
