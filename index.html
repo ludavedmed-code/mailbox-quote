@@ -30,7 +30,7 @@ svg{touch-action:none;cursor:grab;direction:ltr;user-select:none;-webkit-user-se
 small{opacity:.7;font-size:11px;line-height:1.4;display:block;margin-top:6px}
 .accrow{display:flex;gap:4px;align-items:center;margin-top:4px}
 .accrow input{width:70px;flex:none}.accrow select{flex:1;min-width:0}
-.accrow button{width:30px!important;flex:none;padding:5px 0!important;background:#b33!important;font-size:14px!important}
+.accrow button.mvb{background:#667!important}.accrow button{width:30px!important;flex:none;padding:5px 0!important;background:#b33!important;font-size:14px!important}
 .nudge{display:flex;gap:4px;margin-top:8px}.nudge .pb{flex:1;font-size:16px!important}
 svg text[data-k]{cursor:move}.shb{width:auto!important;padding:6px 10px!important;font-size:13px!important;margin:0!important;background:var(--bg)!important;color:var(--fg)!important;border:1px solid var(--bd)!important}.shb.sel{background:var(--ac)!important;color:#fff!important}
 svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharray:1.5 1;fill:rgba(0,170,255,.07)}svg text[data-f]{cursor:pointer}svg text[data-f]:hover{fill:#0af}svg .fhit{cursor:pointer}svg .fhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharray:1.5 1}
@@ -293,7 +293,7 @@ function build(){
   // טקסטים של התבנית + השדות
   const cells=opts.reduce((a,o)=>a+o.c*o.r,0);
   // סופרים רק תאים מיוחדים שעדיין בתוך הגריד (אחרי הקטנת עמודות/שורות נשארים מפתחות ישנים)
-  const nacc=opts.reduce((a,o)=>a+Object.keys(o.lab).filter(k=>{const[b,c]=k.split(",").map(Number);return b<o.r&&c<o.c}).length,0);
+  const nacc=opts.reduce((a,o)=>a+Math.min(o.c*o.r,accTotal(o.lab)),0);
   const val={date:v("date"),phone:v("phone"),cust:v("cust"),contact:v("contact"),email:v("email"),proj:v("proj"),
     price:v("price"),inst:v("inst"),mount:[...new Set(opts.map(o=>o.m.mount))].join(" / ")||(BX.length?mnt.mount:""),ral:v("ral"),qty:v("qty")||(!BX.length?"":(cells-nacc)+" תאים"+(nacc?("+ "+nacc+" נלווים"):""))};
   // טקסט שמגדילים לפי "גודל טקסט": כל מה שבגוף הדף. לא נוגעים בכותרת העליונה, בחותמות ובטבלת האישורים (צפופים).
@@ -333,17 +333,23 @@ function drawOption(E,o,s,TS){
   // גריד: קווים אנכיים בשני צדי כל תא, אופקיים בתחתית כל שורה ובראש הגריד
   const gx=x0+f.mx*s,gy=yB+f.my*s,gw=((o.c-1)*PITCHX+CELLW)*s,gh=((o.r-1)*f.ph+CELLH)*s;
   // כמו MAILBOX_v6.LSP: אנכיים לכל שורה בנפרד, אופקיים לכל תא בנפרד - הרווחים בין השורות והתאים נשארים ריקים
-  for(let k=0;k<o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=gy+k*f.ph*s;L("BLH-4",x,y,x,y+CELLH*s);L("BLH-4",x+CELLW*s,y,x+CELLW*s,y+CELLH*s)}
-  for(let k=0;k<=o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=k<o.r?gy+k*f.ph*s:gy+(o.r-1)*f.ph*s+CELLH*s;L("BLH-4",x,y,x+CELLW*s,y)}
+  // נלווה שתופס כמה תאים (am = מפת הנלווים): בלי הקו האנכי שבין התאים שלו, והקווים האופקיים נמשכים ברצף
+  const am=accMap(o.lab,o.c,o.r);
+  for(let k=0;k<o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=gy+k*f.ph*s,b=o.r-1-k;
+    if(!(j>0&&accR(am,b,j-1)))L("BLH-4",x,y,x,y+CELLH*s);if(!accR(am,b,j))L("BLH-4",x+CELLW*s,y,x+CELLW*s,y+CELLH*s)}
+  for(let k=0;k<=o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=k<o.r?gy+k*f.ph*s:gy+(o.r-1)*f.ph*s+CELLH*s;L("BLH-4",x,y,x+CELLW*s,y);
+    if(accR(am,k<o.r?o.r-1-k:0,j))L("BLH-4",x+CELLW*s,y,x+PITCHX*s,y)}
   // מספור משמאל לימין, מלמעלה למטה; נלווים מחליפים מספר
   const th=Math.min(TH,0.5*CELLH*s),ha=Math.min(6,0.45*CELLH*s);
   let n=o.s;
   for(let b=0;b<o.r;b++)for(let a=0;a<o.c;a++){
-    const cx=gx+a*PITCHX*s+CELLW*s/2,cy=gy+(o.r-1-b)*f.ph*s+CELLH*s/2,ql=o.lab[b+","+a];
-    if(ql&&ql.length){
-      const h1=ha*(ql.some(q=>q.length>6)?0.85:1);
-      if(ql.length===1)T("BLH-3","TECHNO1",h1,cx,cy,4,0,ql[0],rawOf("TECHNO1",ql[0]));
-      else{const h2=h1*0.65;ql.forEach((q,qi)=>T("BLH-3","TECHNO1",h2,cx,cy+(qi-(ql.length-1)/2)*h2*1.3,4,0,q,rawOf("TECHNO1",q)))}
+    const cy=gy+(o.r-1-b)*f.ph*s+CELLH*s/2,am0=am[b+","+a];
+    let cx=gx+a*PITCHX*s+CELLW*s/2;
+    if(am0){
+      if(a>0&&accR(am,b,a-1))continue;   // תא שני ואילך של אותו נלווה: התווית מצוירת פעם אחת, במרכז כל התאים שלו
+      let len=1;while(accR(am,b,a+len-1))len++;cx+=(len-1)*PITCHX*s/2;
+      const q=am0.t,h1=ha*(q.length>6?0.85:1);
+      T("BLH-3","TECHNO1",h1,cx,cy,4,0,q,rawOf("TECHNO1",q));
     }else{T("BLH-3","romans",th,cx,cy,4,0,""+n,""+n);n++}
   }
   drawMount(E,o,s,x0,xr,yB,yT);
@@ -500,32 +506,31 @@ function enc(s){const o=[];enc.bad=new Set();for(const ch of s){const c=ch.codeP
 
 /* ---------- נלווים: מקור אחד (lab) לגריד ולרשימה ----------
    lab[אופציה]["שורה,עמודה"] = [סוגים]. "מספר תא" = שורה*עמודות+עמודה+1 (1 = שמאל למעלה, שורה אחרי שורה, כמו ב-MBOX.LSP) */
-const posToKey=(i,p)=>{const{c}=gridDims(i);p--;return Math.floor(p/c)+","+(p%c)};
-function accList(i){const{c,r}=gridDims(i),out=[];
-  Object.keys(lab[i]).forEach(k=>{const[b,a]=k.split(",").map(Number);lab[i][k].forEach((t,idx)=>out.push({k,idx,pos:b*c+a+1,t,ok:b<r&&a<c}))});
-  return out.sort((x,y)=>x.pos-y.pos||x.idx-y.idx)}
-function removeAcc(i,k,idx){lab[i][k].splice(idx,1);if(!lab[i][k].length)delete lab[i][k]}
-// "נלווים זהים בכל האופציות": מעתיקים את הנלווים של אופציה i לכל השאר, לפי המרחק מסוף התיבה
-// (תא אחרון נשאר תא אחרון גם כשמספר התאים שונה). תא שכבר תפוס או לא קיים -> התא הפנוי הקודם.
+// lab[אופציה] = רשימה מסודרת [{t:סוג, n:כמה תאים}]. הנלווים תמיד רציפים בסוף הגריד (התאים האחרונים), לפי סדר הבחירה:
+// הראשון שנבחר = התא הכי מוקדם בבלוק. נלווה אחד יכול להתפרש על כמה תאים (n). מספור תאים: 1 = שמאל למעלה, שורה אחרי שורה
+const accTotal=l=>l.reduce((a,x)=>a+x.n,0);
+function accMap(l,c,r){const cells=c*r,map={};let p=cells-Math.min(cells,accTotal(l));
+  l.forEach((x,id)=>{for(let q=0;q<x.n&&p<cells;q++,p++)map[Math.floor(p/c)+","+(p%c)]={t:x.t,id}});return map}
+const accR=(m,b,a)=>{const x=m[b+","+a],y=m[b+","+(a+1)];return !!(x&&y&&x.id===y.id)};   // התא ממוזג עם הבא אחריו באותה שורה
+function accList(i){const{c,r}=gridDims(i),cells=c*r;let p=cells-Math.min(cells,accTotal(lab[i]));
+  return lab[i].map((x,idx)=>{const o={idx,t:x.t,n:x.n,pos:p+1,ok:p<cells};p+=x.n;return o})}
+function fitAcc(i){const{c,r}=gridDims(i);let left=c*r;const l=lab[i];
+  for(let k=0;k<l.length;k++){if(left<=0){l.length=k;break}l[k].n=Math.max(1,Math.min(left,Math.round(+l[k].n)||1));left-=l[k].n}}
+function removeAcc(i,idx){lab[i].splice(idx,1)}
+// "נלווים זהים בכל האופציות": אותה רשימה (באותו סדר ובאותו גודל) בסוף כל תיבה
 function syncAcc(i){
   if(!$("acc_all").checked)return;
-  const{c,r}=gridDims(i),cells=c*r,src=accList(i).filter(x=>x.ok);
-  BX.forEach(j=>{if(j===i)return;const g=gridDims(j),cj=g.c*g.r;lab[j]={};
-    const byPos={};src.forEach(x=>(byPos[x.pos]=byPos[x.pos]||[]).push(x.t));   // כמה סוגים באותו תא נשארים יחד
-    Object.keys(byPos).map(Number).sort((a,b)=>b-a).forEach(pos=>{let p=Math.max(1,cj-(cells-pos));
-      for(let n=0;n<cj&&lab[j][posToKey(j,p)];n++){p--;if(p<1)p=cj}
-      if(!lab[j][posToKey(j,p)])lab[j][posToKey(j,p)]=byPos[pos].slice()})})}
-// נקודה אחת לכל שינוי בנלווים: סנכרון לשאר האופציות, ציור הגרידים והשרטוט
-function accChanged(i){syncAcc(i);renderGrids();refresh()}
+  BX.forEach(j=>{if(j===i)return;lab[j]=clone(lab[i]);fitAcc(j)})}
+// נקודה אחת לכל שינוי בנלווים: התאמה לגודל התיבה, סנכרון לשאר האופציות, ציור הגרידים והשרטוט
+function accChanged(i){fitAcc(i);syncAcc(i);renderGrids();refresh()}
 function setAccCount(i,N){
-  const{c,r}=gridDims(i),cells=c*r;N=Math.max(0,Math.min(cells,N));
-  let list=accList(i).filter(x=>x.ok);
-  while(list.length>N){const x=list.pop();removeAcc(i,x.k,x.idx)}              // מורידים את אלה עם המספר הגבוה ביותר
-  for(let p=cells;p>=1&&list.length<N;p--){const k=posToKey(i,p);if(!lab[i][k]){lab[i][k]=[tool];list.push({})}}   // מוסיפים בתאים פנויים, מהסוף להתחלה
+  const{c,r}=gridDims(i),l=lab[i];N=Math.max(0,N);
+  while(l.length>N)l.pop();
+  while(l.length<N&&accTotal(l)<c*r)l.push({t:tool,n:1});
   accChanged(i)}
-// הוספה/הסרה של נלווה מסוג מסוים (כפתורי + / − לכל סוג): מוסיפים בתא הפנוי האחרון, מסירים את זה עם המספר הגבוה ביותר
-function addAcc(i,type){const{c,r}=gridDims(i);for(let p=c*r;p>=1;p--){const k=posToKey(i,p);if(!lab[i][k]){lab[i][k]=[type];break}}accChanged(i)}
-function dropAcc(i,type){const x=accList(i).filter(y=>y.ok&&y.t===type).pop();if(x)removeAcc(i,x.k,x.idx);accChanged(i)}
+// + / − לכל סוג: מוסיפים נלווה בסוף הרשימה (תא אחד, אפשר להגדיל אחר כך), מסירים את האחרון מהסוג הזה
+function addAcc(i,type,n){const{c,r}=gridDims(i);n=n||1;if(accTotal(lab[i])+n<=c*r)lab[i].push({t:type,n});accChanged(i)}
+function dropAcc(i,type){const l=lab[i];for(let k=l.length-1;k>=0;k--)if(l[k].t===type){l.splice(k,1);break}accChanged(i)}
 function renderAcc(i){
   const{c,r}=gridDims(i),cells=c*r,box=$("accl"+i);box.innerHTML="";
   const list=accList(i).filter(x=>x.ok);$("n"+i).value=list.length;$("n"+i).max=cells;
@@ -536,22 +541,24 @@ function renderAcc(i){
     const ct=document.createElement("b");ct.textContent=list.filter(x=>x.t===type).length;
     const pl=document.createElement("button");pl.textContent="+";pl.title="הוסף "+type;pl.onclick=()=>addAcc(i,type);
     w.append(nm,mi,ct,pl);st.appendChild(w)});
+  // שורה לכל נלווה לפי סדר הבחירה: סוג, כמה תאים הוא תופס, הזזה בסדר, הסרה
   list.forEach(x=>{
     const row=document.createElement("div");row.className="accrow";
-    const pos=document.createElement("input");pos.type="number";pos.min=1;pos.max=cells;pos.value=x.pos;pos.title="מספר תא (1 = שמאל למעלה, ממשיכים שורה אחרי שורה)";
-    pos.onchange=()=>{const np=Math.min(cells,Math.max(1,parseInt(pos.value)||x.pos)),t=lab[i][x.k][x.idx];removeAcc(i,x.k,x.idx);const nk=posToKey(i,np);(lab[i][nk]=lab[i][nk]||[]).push(t);accChanged(i)};
+    const ps=document.createElement("small");ps.style.flex="none";ps.style.minWidth="62px";ps.textContent=x.n>1?"תאים "+x.pos+"–"+(x.pos+x.n-1):"תא "+x.pos;
     const sel=document.createElement("select");PAL.forEach(p=>sel.add(new Option(p,p)));if(!PAL.includes(x.t))sel.add(new Option(x.t,x.t));sel.value=x.t;
-    sel.onchange=()=>{lab[i][x.k][x.idx]=sel.value;accChanged(i)};
-    const del=document.createElement("button");del.textContent="✕";del.title="הסר נלווה";del.onclick=()=>{removeAcc(i,x.k,x.idx);accChanged(i)};
-    row.append(pos,sel,del);box.appendChild(row)})}
+    sel.onchange=()=>{lab[i][x.idx].t=sel.value;accChanged(i)};
+    const sp=document.createElement("input");sp.type="number";sp.min=1;sp.max=cells;sp.value=x.n;sp.title="כמה תאים הנלווה הזה תופס";
+    sp.onchange=()=>{lab[i][x.idx].n=Math.max(1,parseInt(sp.value)||1);accChanged(i)};
+    const mv=(d,txt,ttl)=>{const b=document.createElement("button");b.textContent=txt;b.title=ttl;b.className="mvb";b.disabled=x.idx+d<0||x.idx+d>=lab[i].length;
+      b.onclick=()=>{const l=lab[i],t=l[x.idx];l[x.idx]=l[x.idx+d];l[x.idx+d]=t;accChanged(i)};return b};
+    const del=document.createElement("button");del.textContent="✕";del.title="הסר נלווה";del.onclick=()=>{removeAcc(i,x.idx);accChanged(i)};
+    row.append(ps,sel,sp,mv(-1,"↑","הקדם בסדר (תא מוקדם יותר)"),mv(1,"↓","אחר בסדר (תא מאוחר יותר)"),del);box.appendChild(row)})}
 function renderGrids(){BX.forEach(i=>{const{c,r}=gridDims(i),g=$("g"+i);if(!g||!g.style)return;
-  g.style.gridTemplateColumns=`repeat(${c},1fr)`;g.innerHTML="";
-  for(let b=0;b<r;b++)for(let a=0;a<c;a++){const k=b+","+a,e=document.createElement("b");
-    const arr=lab[i][k]||[];e.textContent=arr.join("/");if(arr.length)e.className="on";
-    e.onclick=()=>{
-      const idx=(lab[i][k]||[]).indexOf(tool);
-      if(idx>=0)removeAcc(i,k,idx);
-      else{if(!lab[i][k])lab[i][k]=[];lab[i][k]=[...lab[i][k],tool]}
+  g.style.gridTemplateColumns=`repeat(${c},1fr)`;g.innerHTML="";const am=accMap(lab[i],c,r);
+  for(let b=0;b<r;b++)for(let a=0;a<c;a++){const k=b+","+a,e=document.createElement("b"),x=am[k];
+    e.textContent=x?x.t:"";if(x)e.className="on";
+    e.onclick=()=>{   // לחיצה על תא של נלווה = מסירה; לחיצה על תא רגיל = מוסיפה את הסוג הנבחר בסוף הרשימה (הנלווים תמיד רציפים בסוף התיבה)
+      if(x)removeAcc(i,x.id);else if(accTotal(lab[i])<c*r)lab[i].push({t:tool,n:1});
       accChanged(i)};g.appendChild(e)}
   renderAcc(i)});renderAccAll()}
 // נלווים לכל התיבות בגיליון ביחד: + / − לכל סוג פועל על כל התיבה (בלי לדרוס את שאר הנלווים של כל תיבה, גם כשהסימון "זהים בכל האופציות" כבוי)
@@ -572,7 +579,7 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 function priceInfo(){
   let cells=0,acc=0,posts=0;
   BX.forEach(i=>{if(!$("on"+i).checked)return;const{c,r}=gridDims(i);cells+=c*r;
-    acc+=Object.keys(lab[i]).filter(k=>{const[b,a]=k.split(",").map(Number);return b<r&&a<c}).length;   // תאים מיוחדים שעדיין בתוך הגריד
+    acc+=Math.min(c*r,accTotal(lab[i]));   // תאים שתפוסים בנלווים
     posts+=postsCount(i)});
   const billable=$("p_acc").checked?cells:cells-acc,pc=nz("p_cell",0),pp=nz("p_post",0);
   return{cells,acc,posts,billable,pc,pp,cellsSum:billable*pc,postsSum:posts*pp,total:billable*pc+posts*pp}}
@@ -702,12 +709,12 @@ function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:fl
 <h2 style="margin-top:10px" id="at${i}"></h2>
 <div class="r" style="align-items:flex-end"><div><label>כמה נלווים</label><input id="n${i}" type="number" min="0" value="0"></div><div style="flex:none"><button class="pb" id="add${i}">+ הוסף נלווה</button></div></div>
 <div id="accty${i}" class="stp-wrap"></div><div id="accl${i}"></div>
-<label>או לחץ על תא (הסוג שנבחר למעלה)</label><div class="mini" id="g${i}"></div></div>`}
+<label>הנלווים תמיד רציפים בסוף התיבה לפי סדר הבחירה. לחיצה על תא רגיל מוסיפה נלווה, על תא של נלווה מסירה אותו</label><div class="mini" id="g${i}"></div></div>`}
 function renderTitles(){BX.forEach(i=>{$("ot"+i).placeholder=boxTitle(i).replace("'","");$("bt"+i).textContent=boxTitle(i);$("at"+i).textContent="נלווים ב"+boxTitle(i);$("rm"+i).style.display=""});
   const full=BX.length>=MAXBOX;$("box_add").disabled=full;$("box_hint").textContent=full?"אי אפשר יותר מ-"+MAXBOX+" תיבות בגיליון אחד (הן יהיו קטנות מדי לקריאה).":BX.length+" תיבות בגיליון. הן מסתדרות אוטומטית בדף."}
 function addBox(init){
   if(BX.length>=MAXBOX)return 0;
-  const i=nextBox++;BX.push(i);lab[i]={};dirty["w"+i]=0;dirty["h"+i]=0;
+  const i=nextBox++;BX.push(i);lab[i]=[];dirty["w"+i]=0;dirty["h"+i]=0;
   $("boxes").insertAdjacentHTML("beforeend",boxHTML(i));
   const o=Object.assign({c:4,r:3,mt:mnt.id},init||{});$("c"+i).value=o.c;$("r"+i).value=o.r;$("mt"+i).value=o.mt;
   return i}
@@ -747,7 +754,7 @@ function newSheetState(){return{title:"",eq:0,boxes:[],
   lay:{lay_gx:LAY0.gx,lay_gy:LAY0.gy,lay_dx:0,lay_dy:0},fld:{price:"",inst:"",qty:""},dp:0,di:0,free:[],fid:0}}
 function captureSheet(){const sh=sheets[curSheet];if(!sh)return;
   sh.title=$("sh_title").value;
-  sh.boxes=BX.map(i=>({on:$("on"+i).checked,v:Object.fromEntries(SH_BOXF.map(k=>[k,$(k+i).value])),dw:dirty["w"+i]||0,dh:dirty["h"+i]||0,lab:clone(lab[i]||{}),bpos:clone(bpos[i]||{dx:0,dy:0})}));
+  sh.boxes=BX.map(i=>({on:$("on"+i).checked,v:Object.fromEntries(SH_BOXF.map(k=>[k,$(k+i).value])),dw:dirty["w"+i]||0,dh:dirty["h"+i]||0,lab:clone(lab[i]||[]),bpos:clone(bpos[i]||{dx:0,dy:0})}));
   sh.lay=Object.fromEntries(SH_LAY.map(k=>[k,$(k).value]));sh.fld=Object.fromEntries(SH_FLD.map(k=>[k,$(k).value]));
   sh.dp=dirty.price;sh.di=dirty.inst;sh.free=clone(free);sh.fid=fid}
 function applySheet(k,quiet){curSheet=k;const sh=sheets[k];
@@ -755,7 +762,7 @@ function applySheet(k,quiet){curSheet=k;const sh=sheets[k];
   Object.keys(lab).forEach(x=>delete lab[x]);Object.keys(bpos).forEach(x=>delete bpos[x]);
   Object.keys(dirty).forEach(x=>{if(/^[wh]\d+$/.test(x))delete dirty[x]});
   (sh.boxes||[]).forEach(b=>{const i=addBox();wireBox(i);$("on"+i).checked=b.on;
-    SH_BOXF.forEach(kk=>$(kk+i).value=b.v[kk]??"");dirty["w"+i]=b.dw;dirty["h"+i]=b.dh;lab[i]=clone(b.lab);bpos[i]=clone(b.bpos);showPost(i)});
+    SH_BOXF.forEach(kk=>$(kk+i).value=b.v[kk]??"");dirty["w"+i]=b.dw;dirty["h"+i]=b.dh;lab[i]=Array.isArray(b.lab)?clone(b.lab):[];bpos[i]=clone(b.bpos);showPost(i)});
   const L=sh.lay||newSheetState().lay;SH_LAY.forEach(kk=>{$(kk).value=L[kk];$(kk+"_v").textContent=L[kk]});
   const F=sh.fld||newSheetState().fld;SH_FLD.forEach(kk=>$(kk).value=F[kk]);dirty.price=sh.dp||0;dirty.inst=sh.di||0;
   free.length=0;clone(sh.free||[]).forEach(f=>free.push(f));fid=sh.fid||0;$("sh_title").value=sh.title||"";
@@ -767,7 +774,7 @@ let virt=false;
 function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,curSheet,virt},real=$,def=newSheetState();
   const boxes=sh.boxes||(sh.boxes=[]),L=sh.lay||(sh.lay=def.lay),F=sh.fld||(sh.fld=def.fld);
   BX=boxes.map((_,j)=>j+1);lab={};bpos={};dirty={price:sh.dp||0,inst:sh.di||0};
-  boxes.forEach((b,j)=>{const i=j+1;lab[i]=b.lab;bpos[i]=b.bpos;dirty["w"+i]=b.dw;dirty["h"+i]=b.dh});
+  boxes.forEach((b,j)=>{const i=j+1;lab[i]=Array.isArray(b.lab)?b.lab:(b.lab=[]);bpos[i]=b.bpos;dirty["w"+i]=b.dw;dirty["h"+i]=b.dh});
   free=sh.free||(sh.free=[]);fid=sh.fid||0;curSheet=k;virt=true;
   $=id=>{const m=/^(on|mt|ph|plx|prx|c|r|w|h|d|s|ot|ox)(\d+)$/.exec(id);
     if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f]??"")},set value(x){b.v[f]=x}}}
