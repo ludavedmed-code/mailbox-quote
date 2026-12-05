@@ -216,7 +216,8 @@ function autoDims(){BX.forEach(i=>{const f=FORM[boxM(i).form],{c,r}=gridDims(i);
 /* ---------- פריסה: מה גודל כל אופציה, ואיזה קנה מידה נכנס לדף ---------- */
 function optGeom(o){const f=FORM[o.m.form],W=num(o.Wv,f.wc+PITCHX*o.c),H=num(o.Hv,f.hc+f.ph*o.r),D=num(o.Dv,DEPTH0);
   return{f,W,H,D,dx:D*0.5,dy:D*0.2886751346}}   // היטל 30 מעלות כמו ב-MBOX.LSP
-function ext(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,pm=postsMax(o),down=o.m.posts&&pm>0?pm*s+3:0,up=Math.max(18+cH,g.dy*s+12);
+const XL=7.5;   // גובה שורת טקסט נוספת מעל האופציה
+function ext(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,pm=postsMax(o),down=o.m.posts&&pm>0?pm*s+3:0,up=Math.max(18+cH,g.dy*s+12)+(o.ox||[]).length*XL;
   return{up,down,total:up+g.H*s+down}}
 // גובה שורה של תיבות (תיבות באותה שורה מיושרות בתחתית): החלק שמתחת לקו הבסיס + החלק שמעליו
 function rowExt(r,s){let d=0,u=0;r.forEach(o=>{const e=ext(o,s);d=Math.max(d,e.down);u=Math.max(u,o.g.H*s+e.up)});return{down:d,total:d+u}}
@@ -274,7 +275,7 @@ function build(){
   readLay();
   const opts=[];
   BX.forEach(i=>{if(!$("on"+i).checked)return;const{c,r}=gridDims(i);
-    const o={i,c,r,m:boxM(i),L:BX.indexOf(i),Wv:v("w"+i),Hv:v("h"+i),Dv:v("d"+i),s:+v("s"+i)||1,lab:lab[i],
+    const o={i,c,r,m:boxM(i),L:BX.indexOf(i),Wv:v("w"+i),Hv:v("h"+i),Dv:v("d"+i),s:+v("s"+i)||1,lab:lab[i],ot:v("ot"+i).trim(),ox:v("ox"+i).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
       ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i)};o.g=optGeom(o);opts.push(o)});
   // קנה מידה אחד לכל התיבות: אוטומטי (נכנס לדף) או ידני. הסליידר הרציף משלב בין שני סידורים שכנים
   const pct=parseFloat($("scale").value),manual=pct>0,sMan=S0*Math.min(150,Math.max(10,pct))/100;
@@ -345,8 +346,13 @@ function drawOption(E,o,s,TS){
     }else{T("BLH-3","romans",th,cx,cy,4,0,""+n,""+n);n++}
   }
   drawMount(E,o,s,x0,xr,yB,yT);
-  const optName="אופציה "+LET[o.L];
-  T("BLH-5","TECHNO1",6.416*TS,xr+dxu-2,yT+dyu+4.5,0,0,optName,optName);
+  // כותרת האופציה (אפשר לשנות) + שורות טקסט נוספות מעליה; לחיצה על טקסט בשרטוט קופצת לשדה שלו
+  const optName=o.ot||("אופציה "+LET[o.L]),oy=yT+dyu+4.5,oh=heb(optName)?"TECHNO1":"romans";
+  if(oh==="TECHNO1"){T("BLH-5","TECHNO1",6.416*TS,xr+dxu-2,oy,0,0,optName,rawOf("TECHNO1",o.ot?optName:optName));}
+  else{T("BLH-5","romans",6.416*TS,xr+dxu-25,oy,1,0,optName,optName);E.T[E.T.length-1].ax=xr+dxu-25;E.T[E.T.length-1].ay=oy}
+  E.T[E.T.length-1].f="ot"+o.i;
+  (o.ox||[]).forEach((ln,q)=>{const st=heb(ln)?"TECHNO1":"romans",X=xr+dxu-30,Y=oy+(q+1)*XL;
+    T("BLH-3",st,5.5*TS,X,Y,1,0,ln,rawOf(st,ln));const t=E.T[E.T.length-1];t.ax=X;t.ay=Y;t.f="ox"+o.i});
   // מידות: אורך (למעלה), גובה (משמאל), עומק (בהיטל 30 מעלות)
   const ov=[o.Wv||String(g.W),o.Dv||String(g.D),o.Hv||String(g.H)];
   const yd=yT+7.94+(o.m.canopy?CANOPY_H*s:0);
@@ -682,11 +688,13 @@ function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:fl
 <div class="r"><div><label>אורך</label><input id="w${i}" type="number"></div><div><label>גובה</label><input id="h${i}" type="number"></div><div><label>עומק</label><input id="d${i}" type="number" value="360"></div></div>
 <div class="r" style="align-items:center"><small id="wh${i}" style="flex:1"></small><div style="flex:none"><button class="pb rst" id="rs${i}">↺ חשב מהנוסחה</button></div></div>
 <div class="r"><div><label>מספר התחלה</label><input id="s${i}" type="number" value="1"></div><div></div></div>
+<label>כותרת האופציה בשרטוט (ריק = ברירת מחדל)</label><input id="ot${i}" type="text" placeholder="">
+<label>שורות טקסט נוספות מעל האופציה (כל שורה בשורה נפרדת)</label><textarea id="ox${i}" rows="2" placeholder="למשל: גוון RAL 9005 או: עם גגון"></textarea>
 <h2 style="margin-top:10px" id="at${i}"></h2>
 <div class="r" style="align-items:flex-end"><div><label>כמה נלווים</label><input id="n${i}" type="number" min="0" value="0"></div><div style="flex:none"><button class="pb" id="add${i}">+ הוסף נלווה</button></div></div>
 <div id="accty${i}" class="stp-wrap"></div><div id="accl${i}"></div>
 <label>או לחץ על תא (הסוג שנבחר למעלה)</label><div class="mini" id="g${i}"></div></div>`}
-function renderTitles(){BX.forEach(i=>{$("bt"+i).textContent=boxTitle(i);$("at"+i).textContent="נלווים ב"+boxTitle(i);$("rm"+i).style.display=""});
+function renderTitles(){BX.forEach(i=>{$("ot"+i).placeholder=boxTitle(i).replace("'","");$("bt"+i).textContent=boxTitle(i);$("at"+i).textContent="נלווים ב"+boxTitle(i);$("rm"+i).style.display=""});
   const full=BX.length>=MAXBOX;$("box_add").disabled=full;$("box_hint").textContent=full?"אי אפשר יותר מ-"+MAXBOX+" תיבות בגיליון אחד (הן יהיו קטנות מדי לקריאה).":BX.length+" תיבות בגיליון. הן מסתדרות אוטומטית בדף."}
 function addBox(init){
   if(BX.length>=MAXBOX)return 0;
@@ -695,7 +703,7 @@ function addBox(init){
   const o=Object.assign({c:4,r:3,mt:mnt.id},init||{});$("c"+i).value=o.c;$("r"+i).value=o.r;$("mt"+i).value=o.mt;
   return i}
 function wireBox(i){
-  $("box"+i).querySelectorAll("input,select").forEach(wireInput);
+  $("box"+i).querySelectorAll("input,select,textarea").forEach(wireInput);
   $("rs"+i).onclick=()=>{dirty["w"+i]=0;dirty["h"+i]=0;refresh()};
   $("n"+i).oninput=()=>{if($("n"+i).value!=="")setAccCount(i,parseInt($("n"+i).value)||0)};   // "כמה נלווים": פועל מיד בהקלדה; שדה ריק לא מוחק כלום
   $("add"+i).onclick=()=>setAccCount(i,accList(i).filter(x=>x.ok).length+1);
@@ -723,7 +731,7 @@ $("pdf").onclick=printPdf;
 /* ---------- גיליונות: כל גיליון = דף A4 עם תיבות משלו ----------
    ה-DOM תמיד מציג גיליון אחד (הנוכחי). captureSheet שומר אותו ל-sheets[curSheet], applySheet טוען גיליון אחר לתוך ה-DOM.
    כל מה שיוצא (PDF/DXF/מחיר) עובר דרך applySheet+build, כך שיש רק מסלול בנייה אחד. משותף לכל הגיליונות: פרטי לקוח, תמחור, מיקום טקסטים (tpos). */
-const SH_BOXF=["mt","ph","plx","prx","c","r","w","h","d","s"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
+const SH_BOXF=["mt","ph","plx","prx","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
 let sheets=[{title:"",eq:0}],curSheet=0;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function newSheetState(){return{title:"",eq:0,boxes:[],
@@ -738,7 +746,7 @@ function applySheet(k,quiet){curSheet=k;const sh=sheets[k];
   Object.keys(lab).forEach(x=>delete lab[x]);Object.keys(bpos).forEach(x=>delete bpos[x]);
   Object.keys(dirty).forEach(x=>{if(/^[wh]\d+$/.test(x))delete dirty[x]});
   (sh.boxes||[]).forEach(b=>{const i=addBox();wireBox(i);$("on"+i).checked=b.on;
-    SH_BOXF.forEach(kk=>$(kk+i).value=b.v[kk]);dirty["w"+i]=b.dw;dirty["h"+i]=b.dh;lab[i]=clone(b.lab);bpos[i]=clone(b.bpos);showPost(i)});
+    SH_BOXF.forEach(kk=>$(kk+i).value=b.v[kk]??"");dirty["w"+i]=b.dw;dirty["h"+i]=b.dh;lab[i]=clone(b.lab);bpos[i]=clone(b.bpos);showPost(i)});
   const L=sh.lay||newSheetState().lay;SH_LAY.forEach(kk=>{$(kk).value=L[kk];$(kk+"_v").textContent=L[kk]});
   const F=sh.fld||newSheetState().fld;SH_FLD.forEach(kk=>$(kk).value=F[kk]);dirty.price=sh.dp||0;dirty.inst=sh.di||0;
   free.length=0;clone(sh.free||[]).forEach(f=>free.push(f));fid=sh.fid||0;$("sh_title").value=sh.title||"";
@@ -752,8 +760,8 @@ function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,
   BX=boxes.map((_,j)=>j+1);lab={};bpos={};dirty={price:sh.dp||0,inst:sh.di||0};
   boxes.forEach((b,j)=>{const i=j+1;lab[i]=b.lab;bpos[i]=b.bpos;dirty["w"+i]=b.dw;dirty["h"+i]=b.dh});
   free=sh.free||(sh.free=[]);fid=sh.fid||0;curSheet=k;virt=true;
-  $=id=>{const m=/^(on|mt|ph|plx|prx|c|r|w|h|d|s)(\d+)$/.exec(id);
-    if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f])},set value(x){b.v[f]=x}}}
+  $=id=>{const m=/^(on|mt|ph|plx|prx|c|r|w|h|d|s|ot|ox)(\d+)$/.exec(id);
+    if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f]??"")},set value(x){b.v[f]=x}}}
     if(/^wh\d+$/.test(id))return{textContent:""};
     if(id in L)return{get value(){return String(L[id])},set value(x){L[id]=x}};
     if(id in F)return{get value(){return String(F[id])},set value(x){F[id]=x}};
