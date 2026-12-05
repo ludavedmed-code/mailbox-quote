@@ -216,8 +216,8 @@ function autoDims(){BX.forEach(i=>{const f=FORM[boxM(i).form],{c,r}=gridDims(i);
 /* ---------- פריסה: מה גודל כל אופציה, ואיזה קנה מידה נכנס לדף ---------- */
 function optGeom(o){const f=FORM[o.m.form],W=num(o.Wv,f.wc+PITCHX*o.c),H=num(o.Hv,f.hc+f.ph*o.r),D=num(o.Dv,DEPTH0);
   return{f,W,H,D,dx:D*0.5,dy:D*0.2886751346}}   // היטל 30 מעלות כמו ב-MBOX.LSP
-const XL=7.5;   // גובה שורת טקסט נוספת מעל האופציה
-function ext(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,pm=postsMax(o),down=o.m.posts&&pm>0?pm*s+3:0,up=Math.max(18+cH,g.dy*s+12)+(o.ox||[]).length*XL;
+const XLf=()=>6.416*(parseFloat($("tsz").value)||1)*1.3;   // מרווח שורות מעל האופציה (לפי גודל הטקסט)
+function ext(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,pm=postsMax(o),down=o.m.posts&&pm>0?pm*s+3:0,up=Math.max(18+cH,g.dy*s+12)+(o.ox||[]).length*XLf();
   return{up,down,total:up+g.H*s+down}}
 // גובה שורה של תיבות (תיבות באותה שורה מיושרות בתחתית): החלק שמתחת לקו הבסיס + החלק שמעליו
 function rowExt(r,s){let d=0,u=0;r.forEach(o=>{const e=ext(o,s);d=Math.max(d,e.down);u=Math.max(u,o.g.H*s+e.up)});return{down:d,total:d+u}}
@@ -346,13 +346,11 @@ function drawOption(E,o,s,TS){
     }else{T("BLH-3","romans",th,cx,cy,4,0,""+n,""+n);n++}
   }
   drawMount(E,o,s,x0,xr,yB,yT);
-  // כותרת האופציה (אפשר לשנות) + שורות טקסט נוספות מעליה; לחיצה על טקסט בשרטוט קופצת לשדה שלו
-  const optName=o.ot||("אופציה "+LET[o.L]),oy=yT+dyu+4.5,oh=heb(optName)?"TECHNO1":"romans";
-  if(oh==="TECHNO1"){T("BLH-5","TECHNO1",6.416*TS,xr+dxu-2,oy,0,0,optName,rawOf("TECHNO1",o.ot?optName:optName));}
-  else{T("BLH-5","romans",6.416*TS,xr+dxu-25,oy,1,0,optName,optName);E.T[E.T.length-1].ax=xr+dxu-25;E.T[E.T.length-1].ay=oy}
-  E.T[E.T.length-1].f="ot"+o.i;
-  (o.ox||[]).forEach((ln,q)=>{const st=heb(ln)?"TECHNO1":"romans",X=xr+dxu-30,Y=oy+(q+1)*XL;
-    T("BLH-3",st,5.5*TS,X,Y,1,0,ln,rawOf(st,ln));const t=E.T[E.T.length-1];t.ax=X;t.ay=Y;t.f="ox"+o.i});
+  // כותרת האופציה (אפשר לשנות) + שורות טקסט נוספות מעליה: כולן באותה שכבה, גודל ויישור (ימין) כמו הכותרת. לחיצה על טקסט בשרטוט קופצת לשדה שלו
+  const optName=o.ot||("אופציה "+LET[o.L]),oy=yT+dyu+4.5,ox0=xr+dxu-2,xl=XLf();
+  const optLine=(txt,y,f)=>{const st=heb(txt)?"TECHNO1":"romans";T("BLH-5",st,6.416*TS,ox0,y,st==="TECHNO1"?0:2,0,txt,rawOf(st,txt));const t=E.T[E.T.length-1];t.ax=ox0;t.ay=y;t.f=f};
+  optLine(optName,oy,"ot"+o.i);
+  (o.ox||[]).forEach((ln,q)=>optLine(ln,oy+(q+1)*xl,"ox"+o.i));
   // מידות: אורך (למעלה), גובה (משמאל), עומק (בהיטל 30 מעלות)
   const ov=[o.Wv||String(g.W),o.Dv||String(g.D),o.Hv||String(g.H)];
   const yd=yT+7.94+(o.m.canopy?CANOPY_H*s:0);
@@ -419,7 +417,7 @@ function sheetMarkup(E,print,passive){
     // טקסט ממורכז (j=4): נקודת העיגון האמיתית שמורה ב-ax/ay, לא ב-x/y
     const ctr=t.j==4||t.j==1;   // j=4 אמצע, j=1 מרכז על קו הבסיס (יישור "ממורכז")
     const X=ctr&&t.ax!=null?t.ax:t.x,Y=ctr&&t.ay!=null?t.ay:t.y;
-    const h=heb(t.s),anc=ctr?"middle":(t.st=="TECHNO1"?"end":"start"),sc=t.st=="NATA"?.8:1;   // TECHNO1 נכתב מימין לשמאל: נקודת ההכנסה בקצה הימני; שאר הפונטים משמאל
+    const h=heb(t.s),anc=ctr?"middle":(t.st=="TECHNO1"||t.j==2?"end":"start"),sc=t.st=="NATA"?.8:1;   // TECHNO1 נכתב מימין לשמאל: נקודת ההכנסה בקצה הימני; שאר הפונטים משמאל
     o+=`<text ${t.k&&!print&&!passive?`data-k="${t.k}" `:t.f&&!print&&!passive?`data-f="${t.f}" `:""}x="${X}" y="${-Y}" font-size="${t.h}" fill="${k(COL[t.col||LC[t.ly]]||"#fff")}" text-anchor="${anc}" dominant-baseline="${t.j==4?"central":"alphabetic"}" font-family="Arial" transform="rotate(${-t.rot} ${X} ${-Y})" ${t.s.length>3&&!h?`textLength="${t.s.length*t.h*.62*sc}" lengthAdjust="spacingAndGlyphs"`:""}>${(h?"‫"+t.s+"‬":t.s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</text>`});   /* RLE..PDF: מחרוזת עברית נקראת מימין גם כשהיא מתחילה בספרות; רק בתצוגה/PDF, לא ב-DXF */
   return o;
 }
