@@ -350,7 +350,7 @@ function drawOption(E,o,s,TS){
   const optName=o.ot||("אופציה "+LET[o.L]),oy=yT+dyu+4.5,ox0=xr+dxu-2,xl=XLf();
   const optLine=(txt,y,f)=>{const st=heb(txt)?"TECHNO1":"romans";T("BLH-5",st,6.416*TS,ox0,y,st==="TECHNO1"?0:2,0,txt,rawOf(st,txt));const t=E.T[E.T.length-1];t.ax=ox0;t.ay=y;t.f=f};
   optLine(optName,oy,"ot"+o.i);
-  (o.ox||[]).forEach((ln,q)=>optLine(ln,oy+(q+1)*xl,"ox"+o.i));
+  (o.ox||[]).forEach((ln,q,arr)=>optLine(ln,oy+(arr.length-q)*xl,"ox"+o.i));   // השורה הראשונה למעלה, האחרונה צמודה לכותרת
   // מידות: אורך (למעלה), גובה (משמאל), עומק (בהיטל 30 מעלות)
   const ov=[o.Wv||String(g.W),o.Dv||String(g.D),o.Hv||String(g.H)];
   const yd=yT+7.94+(o.m.canopy?CANOPY_H*s:0);
