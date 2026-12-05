@@ -68,6 +68,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <div id="pal" style="display:flex;flex-wrap:wrap;gap:5px"></div>
 <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px"><input id="acc_all" type="checkbox" checked style="width:auto"> נלווים זהים בכל האופציות</label>
 <small id="acc_all_hint" style="margin-top:2px">מסומן: כל נלווה שמוסיפים, מוחקים או מזיזים באופציה אחת מתעדכן גם בשאר האופציות (באותו מקום מסוף התיבה).</small>
+<label style="margin-top:10px">הוספה לכל התיבות בגיליון ביחד (+ מוסיף נלווה מהסוג בכל תיבה, − מסיר)</label><div id="acc_global" class="stp-wrap"></div>
 <div class="r" style="margin-top:8px"><div><input id="cust_t" placeholder="סוג אחר (טקסט חופשי)"></div><div style="flex:none"><button id="usec" style="margin:0;padding:6px 10px;font-size:13px">הוסף וסמן</button></div></div>
 <small>בכל אופציה (למטה): לכל סוג נלווה יש כפתורי + / − (מוסיפים בתאים האחרונים), או קובעים "כמה נלווים" בסך הכול, ואפשר לשנות לכל נלווה את מספר התא. או לוחצים ישירות על תאים בגריד עם הסוג שנבחר כאן. לחיצה שנייה על אותו תא מוחקת. תא מיוחד לא מקבל מספר, והמספור ממשיך בתאים האחרים.</small></div>
 <div class="card"><h2>סוג התקנה</h2>
@@ -552,8 +553,18 @@ function renderGrids(){BX.forEach(i=>{const{c,r}=gridDims(i),g=$("g"+i);if(!g||!
       if(idx>=0)removeAcc(i,k,idx);
       else{if(!lab[i][k])lab[i][k]=[];lab[i][k]=[...lab[i][k],tool]}
       accChanged(i)};g.appendChild(e)}
-  renderAcc(i)})}
-function renderPal(){const p=$("pal");if(!p||!p.style)return;p.innerHTML="";PAL.forEach(t=>{const e=document.createElement("button");e.className="pb"+(t===tool?" sel":"");e.textContent=t;e.onclick=()=>{tool=t;renderPal()};p.appendChild(e)})}
+  renderAcc(i)});renderAccAll()}
+// נלווים לכל התיבות בגיליון ביחד: + / − לכל סוג פועל על כל התיבה (בלי לדרוס את שאר הנלווים של כל תיבה, גם כשהסימון "זהים בכל האופציות" כבוי)
+function allBoxes(fn){const keep=$("acc_all").checked;$("acc_all").checked=false;try{BX.forEach(fn)}finally{$("acc_all").checked=keep}renderGrids();refresh()}
+function renderAccAll(){const w=$("acc_global");if(!w||!w.style)return;w.innerHTML="";
+  if(!BX.length){w.textContent="אין תיבות בגיליון";return}
+  PAL.forEach(type=>{const d=document.createElement("div");d.className="stp";
+    const nm=document.createElement("span");nm.textContent=type;
+    const mi=document.createElement("button");mi.textContent="−";mi.title="הסר "+type+" מכל התיבות";mi.onclick=()=>allBoxes(i=>dropAcc(i,type));
+    const ct=document.createElement("b");ct.textContent=BX.reduce((a,i)=>a+accList(i).filter(x=>x.ok&&x.t===type).length,0);ct.title="סה\"כ בכל התיבות";
+    const pl=document.createElement("button");pl.textContent="+";pl.title="הוסף "+type+" לכל התיבות";pl.onclick=()=>allBoxes(i=>addAcc(i,type));
+    d.append(nm,mi,ct,pl);w.appendChild(d)})}
+function renderPal(){const p=$("pal");if(!p||!p.style)return;p.innerHTML="";PAL.forEach(t=>{const e=document.createElement("button");e.className="pb"+(t===tool?" sel":"");e.textContent=t;e.onclick=()=>{tool=t;renderPal()};p.appendChild(e)});renderAccAll()}
 
 /* ---------- תמחור (הכללים שנקבעו: 220 ש"ח לתא, 900 ש"ח לעמוד, התקנה במרכז 1500-2000) ---------- */
 const nz=(id,d)=>{const n=parseFloat($(id).value);return isNaN(n)?d:Math.max(0,n)};
