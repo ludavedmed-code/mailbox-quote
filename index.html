@@ -278,17 +278,27 @@ function build(){
   const opts=[];
   BX.forEach(i=>{if(!$("on"+i).checked)return;const{c,r}=gridDims(i);
     const o={i,c,r,m:boxM(i),L:BX.indexOf(i),Wv:v("w"+i),Hv:v("h"+i),Dv:v("d"+i),s:+v("s"+i)||1,lab:lab[i],ot:v("ot"+i).trim(),ox:v("ox"+i).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
-      ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i)};o.g=optGeom(o);opts.push(o)});
+      ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i),jn:v("jn"+i)==="1"};o.g=optGeom(o);opts.push(o)});
   // קנה מידה אחד לכל התיבות: אוטומטי (נכנס לדף) או ידני. הסליידר הרציף משלב בין שני סידורים שכנים
   const pct=parseFloat($("scale").value),manual=pct>0,sMan=S0*Math.min(150,Math.max(10,pct))/100;
   // סליידר הסידור: 0 = אוטומטי (טבלת ROWS); 1..100 = סידור זורם (גדולות ... קטנות), ראה layoutFlow
   // מקום אוטומטי + הזזה ידנית (bpos). תיבה שהוזזה ידנית ונוגעת בתיבה אחרת נדחפת הצידה (למשל אחרי שהתווספה תיבה או השתנה קנה המידה)
-  const LL=placeLayout(opts,manual?sMan:0);
+  // תיבות מחוברות (jn=1 = מחוברת לתיבה הקודמת): שרשרת תיבות צמודות בלי רווח, ליחידת פריסה אחת (הראשונה מימין, הבאה משמאלה). היחידה נגררת ונדחפת כאחת
+  const groups=[];opts.forEach(o=>{if(o.jn&&groups.length)groups[groups.length-1].push(o);else groups.push([o])});
+  const U=groups.map(gr=>{if(gr.length===1)return gr[0];const A=gr[0];
+    return{i:A.i,L:A.L,members:gr,m:{canopy:gr.some(x=>x.m.canopy),posts:gr.some(x=>postsMax(x)>0)?1:0},ph:Math.max(...gr.map(postsMax)),
+      ox:gr.reduce((a,x)=>(x.ox||[]).length>a.length?x.ox:a,[]),g:{f:A.g.f,W:gr.reduce((a,x)=>a+x.g.W,0),H:Math.max(...gr.map(x=>x.g.H)),D:A.g.D,dx:A.g.dx,dy:A.g.dy}}});
+  const LL=placeLayout(U,manual?sMan:0);
   const s=LL.s,auto=LL.auto;
-  opts.forEach((o,k)=>{o.ax=LL.pos[k].xR+LAY.dx;o.ay=LL.pos[k].yB+LAY.dy;const f=bpos[o.i]||(bpos[o.i]={dx:0,dy:0});o.xR=o.ax+f.dx;o.yB=o.ay+f.dy});
-  opts.forEach(o=>{const f=bpos[o.i];if(!f.dx&&!f.dy)return;const r=resolveBox(o,opts,s,o.xR,o.yB);
+  U.forEach((o,k)=>{o.ax=LL.pos[k].xR+LAY.dx;o.ay=LL.pos[k].yB+LAY.dy;const f=bpos[o.i]||(bpos[o.i]={dx:0,dy:0});o.xR=o.ax+f.dx;o.yB=o.ay+f.dy});
+  U.forEach(o=>{const f=bpos[o.i];if(!f.dx&&!f.dy)return;const r=resolveBox(o,U,s,o.xR,o.yB);
     if(r){o.xR=r.x;o.yB=r.y;f.dx=r.x-o.ax;f.dy=r.y-o.ay}});
-  opts.forEach(o=>{o.yT=o.yB+o.g.H*s});
+  U.forEach(o=>{o.yT=o.yB+o.g.H*s;if(!o.members)return;
+    let xr=o.xR;o.members.forEach((m,k,arr)=>{m.xR=xr;m.yB=o.yB;m.yT=m.yB+m.g.H*s;
+      m.hideR=k>0&&Math.abs(arr[k-1].g.H-m.g.H)<.5;                    // יש שכנה מימין באותו גובה: הצד הימני שלי מוסתר
+      m.hideL=k<arr.length-1&&Math.abs(arr[k+1].g.H-m.g.H)<.5;         // יש שכנה משמאל באותו גובה: בלי מידות גובה/עומק משמאל (אצל השכנה)
+      const nx=arr[k+1];if(nx)xr=xr-(m.g.dx+m.g.W)*s+nx.g.dx*s})});
+  E.units=U;
   E.s=s;E.fit=opts.length?{s,auto,manual,over:manual&&s>auto*1.005}:null;
   E.boxes=opts;   // לבדיקות: מיקום סופי של כל תיבה (xR,yB,yT,g)
   // טקסטים של התבנית + השדות
@@ -328,9 +338,10 @@ function drawOption(E,o,s,TS){
   const g=o.g,f=g.f,x0=o.xR-(g.dx+g.W)*s,xr=x0+g.W*s,yB=o.yB,yT=o.yT,dxu=g.dx*s,dyu=g.dy*s;
   const L=(ly,a,b,c,d)=>E.L.push({ly,a,b,c,d}),T=(...a)=>addT(E,...a);
   // מסגרת קדמית + קצוות העומק הגלויים בלבד (כמו ב-MBOX.LSP)
-  L("BLH-5",x0,yB,xr,yB);L("BLH-5",xr,yB,xr,yT);L("BLH-5",xr,yT,x0,yT);L("BLH-5",x0,yT,x0,yB);
-  L("BLH-5",xr+dxu,yB+dyu,xr+dxu,yT+dyu);L("BLH-5",xr+dxu,yT+dyu,x0+dxu,yT+dyu);
-  L("BLH-5",xr,yB,xr+dxu,yB+dyu);L("BLH-5",xr,yT,xr+dxu,yT+dyu);L("BLH-5",x0,yT,x0+dxu,yT+dyu);
+  // תיבה מחוברת לשכנה מימין (hideR): הצד הימני שלה צמוד ומוסתר; ולשכנה משמאל (hideL): קו התפר העליון נצייר רק פעם אחת
+  L("BLH-5",x0,yB,xr,yB);if(!o.hideR)L("BLH-5",xr,yB,xr,yT);L("BLH-5",xr,yT,x0,yT);L("BLH-5",x0,yT,x0,yB);
+  if(!o.hideR)L("BLH-5",xr+dxu,yB+dyu,xr+dxu,yT+dyu);L("BLH-5",xr+dxu,yT+dyu,x0+dxu,yT+dyu);
+  if(!o.hideR)L("BLH-5",xr,yB,xr+dxu,yB+dyu);L("BLH-5",xr,yT,xr+dxu,yT+dyu);if(!o.hideL)L("BLH-5",x0,yT,x0+dxu,yT+dyu);
   // גריד: קווים אנכיים בשני צדי כל תא, אופקיים בתחתית כל שורה ובראש הגריד
   const gx=x0+f.mx*s,gy=yB+f.my*s,gw=((o.c-1)*PITCHX+CELLW)*s,gh=((o.r-1)*f.ph+CELLH)*s;
   // כמו MAILBOX_v6.LSP: אנכיים לכל שורה בנפרד, אופקיים לכל תא בנפרד - הרווחים בין השורות והתאים נשארים ריקים
@@ -370,9 +381,9 @@ function drawOption(E,o,s,TS){
   const ov=[o.Wv||String(g.W),o.Dv||String(g.D),o.Hv||String(g.H)];
   const yd=yT+7.94+(o.m.canopy?CANOPY_H*s:0);
   addDim(E,0,[xr,yd],[(x0+xr)/2,yd+4.04],[x0,yT],[xr,yT],0,[[x0,yT+.6,x0,yd+1.5],[xr,yT+.6,xr,yd+1.5],[x0,yd,xr,yd]],[AR(x0,yd,Math.PI),AR(xr,yd,0)],ov[0],0);E.D[E.D.length-1].k="w"+o.i;   // k = שדה ההזנה של המידה (לחיצה על המספר בשרטוט קופצת אליו)
-  dimVert(E,x0,yB,yT,ov[2],"h"+o.i);
+  if(!o.hideL)dimVert(E,x0,yB,yT,ov[2],"h"+o.i);   // בתיבות מחוברות: מידת הגובה והעומק רק בתיבה השמאלית ביותר
   const a=Math.PI/6,ux=-Math.sin(a),uy=Math.cos(a),of=9.67,x1=x0+ux*of,y1=yT+uy*of,x2=x0+dxu+ux*of,y2=yT+dyu+uy*of;
-  addDim(E,1,[x2,y2],[(x1+x2)/2+ux*4.04,(y1+y2)/2+uy*4.04],[x0,yT],[x0+dxu,yT+dyu],0,[[x0+ux*.6,yT+uy*.6,x1+ux*1.5,y1+uy*1.5],[x0+dxu+ux*.6,yT+dyu+uy*.6,x2+ux*1.5,y2+uy*1.5],[x1,y1,x2,y2]],[AR(x1,y1,a+Math.PI),AR(x2,y2,a)],ov[1],30);E.D[E.D.length-1].k="d"+o.i;
+  if(!o.hideL)addDim(E,1,[x2,y2],[(x1+x2)/2+ux*4.04,(y1+y2)/2+uy*4.04],[x0,yT],[x0+dxu,yT+dyu],0,[[x0+ux*.6,yT+uy*.6,x1+ux*1.5,y1+uy*1.5],[x0+dxu+ux*.6,yT+dyu+uy*.6,x2+ux*1.5,y2+uy*1.5],[x1,y1,x2,y2]],[AR(x1,y1,a+Math.PI),AR(x2,y2,a)],ov[1],30);if(!o.hideL)E.D[E.D.length-1].k="d"+o.i;
 }
 
 // עמודים / נישה / גגון. כל המידות במ"מ ומוכפלות ב-s
@@ -628,9 +639,11 @@ $("zin").onclick=()=>zoomCenter(.7);$("zout").onclick=()=>zoomCenter(1/.7);
 $("zreset").onclick=fitView;$("zsheet").onclick=()=>{vb=[curSheet*SHEET_W-95,-632,521,771];applyVB()};$("svg").ondblclick=$("zreset").onclick;
 $("svg").addEventListener("wheel",e=>{e.preventDefault();const p=toSvg(e.clientX,e.clientY);zoomAt(e.deltaY<0?.85:1/.85,p.x,p.y)},{passive:false});
 let drag=null,tdrag=null,bdrag=null,lastE=null,fclick=null;
+// היחידה (תיבה בודדת או שרשרת תיבות מחוברות) שהתיבה mi שייכת אליה
+const unitOf=mi=>((lastE&&lastE.units)||[]).find(u=>u.members?u.members.some(m=>m.i===mi):u.i===mi)||{i:mi};
 $("svg").addEventListener("pointerdown",e=>{
   const bh=e.target.closest&&e.target.closest(".bhit");   // גרירה על תיבה = הזזת התיבה (נדחפת הצידה אם נוגעת באחרת)
-  if(bh&&!(e.target.closest&&e.target.closest("[data-k]"))){const i=+bh.dataset.bi,f=bpos[i]||{dx:0,dy:0};bdrag={i,x:e.clientX,y:e.clientY,dx:f.dx,dy:f.dy,moved:false};$("svg").setPointerCapture(e.pointerId);return}
+  if(bh&&!(e.target.closest&&e.target.closest("[data-k]"))){const mi=+bh.dataset.bi,u=unitOf(mi),i=u.i,f=bpos[i]||{dx:0,dy:0};bdrag={i,mi,x:e.clientX,y:e.clientY,dx:f.dx,dy:f.dy,moved:false};$("svg").setPointerCapture(e.pointerId);return}
   const fe=e.target.closest&&e.target.closest("[data-f]");   // מספר מידה בשרטוט: לחיצה בלבד -> קופצים לשדה שלו
   if(fe){fclick={f:fe.dataset.f,x:e.clientX,y:e.clientY};return}
   const el=e.target.closest&&e.target.closest("[data-k]");   // לחיצה על טקסט = בחירה, וגרירה = הזזה שלו (לא של הדף)
@@ -639,8 +652,8 @@ $("svg").addEventListener("pointerdown",e=>{
   drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sheet:sg?+sg.dataset.sheet:null,moved:false};$("svg").setPointerCapture(e.pointerId);$("svg").classList.add("dragging")});
 $("svg").addEventListener("pointermove",e=>{
   if(bdrag){if(!bdrag.moved&&Math.hypot(e.clientX-bdrag.x,e.clientY-bdrag.y)<4)return;
-    bdrag.moved=true;const k=$("svg").getScreenCTM().a,E=lastE,o=E&&E.boxes.find(b=>b.i===bdrag.i);if(!o)return;
-    const r=resolveBox(o,E.boxes,E.s,o.ax+bdrag.dx+(e.clientX-bdrag.x)/k,o.ay+bdrag.dy-(e.clientY-bdrag.y)/k);
+    bdrag.moved=true;const k=$("svg").getScreenCTM().a,E=lastE,o=E&&E.units&&E.units.find(b=>b.i===bdrag.i);if(!o)return;
+    const r=resolveBox(o,E.units,E.s,o.ax+bdrag.dx+(e.clientX-bdrag.x)/k,o.ay+bdrag.dy-(e.clientY-bdrag.y)/k);
     if(r){bpos[bdrag.i]={dx:r.x-o.ax,dy:r.y-o.ay};refresh()}return}
   if(tdrag){if(!tdrag.moved&&Math.hypot(e.clientX-tdrag.x,e.clientY-tdrag.y)<4)return;   // עד 4 פיקסלים = לחיצה, לא גרירה
     tdrag.moved=true;const k=$("svg").getScreenCTM().a,tp=getTp(tdrag.k);
@@ -657,7 +670,7 @@ function fieldInput(k){
 function focusField(k){let el=fieldInput(k);if(!el)return;if(!el.offsetParent){const d=el.closest("details");if(d)d.open=true}
   el.scrollIntoView({block:"center",behavior:"smooth"});el.focus({preventScroll:true});
   el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
-$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag;endDrag();if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved)focusField(t.k);else if(fc)focusField(fc.f);else if(bd&&!bd.moved)flashBox(bd.i)});
+$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag;endDrag();if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved)focusField(t.k);else if(fc)focusField(fc.f);else if(bd&&!bd.moved)flashBox(bd.mi||bd.i)});
 function flashBox(i){const c=$("box"+i);if(!c)return;c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}$("svg").addEventListener("pointercancel",endDrag);
 
 /* ---------- חיבור ---------- */
@@ -711,6 +724,7 @@ $("acc_all").onchange=()=>{if($("acc_all").checked&&BX.length)accChanged(BX[0])}
 /* ---------- תיבות בגיליון: הוספה, הסרה, כרטיס לכל תיבה ---------- */
 const boxTitle=i=>"אופציה "+LET[BX.indexOf(i)]+"'";
 function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><label style="display:inline;font-size:15px"><input id="on${i}" type="checkbox" checked style="width:auto"> <span id="bt${i}"></span></label><span style="display:flex;gap:6px"><button class="pb" id="bp${i}" title="החזר את התיבה למקום האוטומטי שלה">↺ מקום</button><button class="pb rm" id="rm${i}" title="הסר תיבה זו מהגיליון">✕ הסר</button></span></h2>
+<div id="jnw${i}" style="display:none"><label>חיבור לתיבה הקודמת</label><select id="jn${i}"><option value="0">נפרדת (עם רווח)</option><option value="1">מחוברת לתיבה הקודמת (צמודות בלי רווח, גובה זהה מומלץ)</option></select></div>
 <label>סוג התקנה</label><select id="mt${i}">${MNTS.map(m=>`<option value="${m.id}">${m.lbl}</option>`).join("")}</select>
 <div id="pp${i}" style="display:none"><div id="pl1_${i}"><label>גובה עמוד (מ"מ)</label><input id="ph${i}" type="number" value="1000" step="50" min="0"></div>
 <div id="pl2_${i}" style="display:none"><label>גובה עמוד ימין (מ"מ, 0=ללא)</label><input id="prx${i}" type="number" value="1000" step="50" min="0">
@@ -725,7 +739,7 @@ function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:fl
 <div class="r" style="align-items:flex-end"><div><label>כמה נלווים</label><input id="n${i}" type="number" min="0" value="0"></div><div style="flex:none"><button class="pb" id="add${i}">+ הוסף נלווה</button></div></div>
 <div id="accty${i}" class="stp-wrap"></div><div id="accl${i}"></div>
 <label>לחצי על התאים שבהם יש נלווה (אפשר גם לגרור על כמה תאים). הסוג הוא זה שנבחר למעלה, וכמה תאים צמודים מאותו סוג מתאחדים לתא אחד</label><div class="mini" id="g${i}"></div></div>`}
-function renderTitles(){BX.forEach(i=>{$("ot"+i).placeholder=boxTitle(i).replace("'","");$("bt"+i).textContent=boxTitle(i);$("at"+i).textContent="נלווים ב"+boxTitle(i);$("rm"+i).style.display=""});
+function renderTitles(){BX.forEach((i,k)=>{$("jnw"+i).style.display=k?"":"none";if(!k)$("jn"+i).value="0";$("ot"+i).placeholder=boxTitle(i).replace("'","");$("bt"+i).textContent=boxTitle(i);$("at"+i).textContent="נלווים ב"+boxTitle(i);$("rm"+i).style.display=""});
   const full=BX.length>=MAXBOX;$("box_add").disabled=full;$("box_hint").textContent=full?"אי אפשר יותר מ-"+MAXBOX+" תיבות בגיליון אחד (הן יהיו קטנות מדי לקריאה).":BX.length+" תיבות בגיליון. הן מסתדרות אוטומטית בדף."}
 function addBox(init){
   if(BX.length>=MAXBOX)return 0;
@@ -739,7 +753,7 @@ function wireBox(i){
   $("n"+i).oninput=()=>{if($("n"+i).value!=="")setAccCount(i,parseInt($("n"+i).value)||0)};   // "כמה נלווים": פועל מיד בהקלדה; שדה ריק לא מוחק כלום
   $("add"+i).onclick=()=>setAccCount(i,accList(i).filter(x=>x.ok).length+1);
   $("rm"+i).onclick=()=>removeBox(i);
-  $("bp"+i).onclick=()=>{bpos[i]={dx:0,dy:0};refresh()};
+  $("bp"+i).onclick=()=>{bpos[unitOf(i).i]={dx:0,dy:0};refresh()};
   showPost(i)}
 function removeBox(i){
   if(!confirm("להסיר את "+boxTitle(i)+" מהגיליון? אי אפשר לבטל את זה."))return;
@@ -762,7 +776,7 @@ $("pdf").onclick=printPdf;
 /* ---------- גיליונות: כל גיליון = דף A4 עם תיבות משלו ----------
    ה-DOM תמיד מציג גיליון אחד (הנוכחי). captureSheet שומר אותו ל-sheets[curSheet], applySheet טוען גיליון אחר לתוך ה-DOM.
    כל מה שיוצא (PDF/DXF/מחיר) עובר דרך applySheet+build, כך שיש רק מסלול בנייה אחד. משותף לכל הגיליונות: פרטי לקוח, תמחור, מיקום טקסטים (tpos). */
-const SH_BOXF=["mt","ph","plx","prx","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
+const SH_BOXF=["jn","mt","ph","plx","prx","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
 let sheets=[{title:"",eq:0}],curSheet=0;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function newSheetState(){return{title:"",eq:0,boxes:[],
@@ -777,7 +791,7 @@ function applySheet(k,quiet){curSheet=k;const sh=sheets[k];
   Object.keys(lab).forEach(x=>delete lab[x]);Object.keys(bpos).forEach(x=>delete bpos[x]);
   Object.keys(dirty).forEach(x=>{if(/^[wh]\d+$/.test(x))delete dirty[x]});
   (sh.boxes||[]).forEach(b=>{const i=addBox();wireBox(i);$("on"+i).checked=b.on;
-    SH_BOXF.forEach(kk=>$(kk+i).value=b.v[kk]??"");dirty["w"+i]=b.dw;dirty["h"+i]=b.dh;lab[i]=clone(b.lab);bpos[i]=clone(b.bpos);showPost(i)});
+    SH_BOXF.forEach(kk=>$(kk+i).value=b.v[kk]??(kk==="jn"?"0":""));dirty["w"+i]=b.dw;dirty["h"+i]=b.dh;lab[i]=clone(b.lab);bpos[i]=clone(b.bpos);showPost(i)});
   const L=sh.lay||newSheetState().lay;SH_LAY.forEach(kk=>{$(kk).value=L[kk];$(kk+"_v").textContent=L[kk]});
   const F=sh.fld||newSheetState().fld;SH_FLD.forEach(kk=>$(kk).value=F[kk]);dirty.price=sh.dp||0;dirty.inst=sh.di||0;
   free.length=0;clone(sh.free||[]).forEach(f=>free.push(f));fid=sh.fid||0;$("sh_title").value=sh.title||"";
@@ -791,7 +805,7 @@ function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,
   BX=boxes.map((_,j)=>j+1);lab={};bpos={};dirty={price:sh.dp||0,inst:sh.di||0};
   boxes.forEach((b,j)=>{const i=j+1;lab[i]=b.lab;bpos[i]=b.bpos;dirty["w"+i]=b.dw;dirty["h"+i]=b.dh});
   free=sh.free||(sh.free=[]);fid=sh.fid||0;curSheet=k;virt=true;
-  $=id=>{const m=/^(on|mt|ph|plx|prx|c|r|w|h|d|s|ot|ox)(\d+)$/.exec(id);
+  $=id=>{const m=/^(on|mt|ph|plx|prx|c|r|w|h|d|s|ot|ox|jn)(\d+)$/.exec(id);
     if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f]??"")},set value(x){b.v[f]=x}}}
     if(/^wh\d+$/.test(id))return{textContent:""};
     if(id in L)return{get value(){return String(L[id])},set value(x){L[id]=x}};
