@@ -314,6 +314,7 @@ function build(){
   BX.forEach(i=>{if(!$("on"+i).checked)return;const{c,r}=gridDims(i);
     const o={i,c,r,m:boxM(i),L:BX.indexOf(i),Wv:v("w"+i),Hv:v("h"+i),Dv:v("d"+i),s:+v("s"+i)||1,lab:lab[i],ot:v("ot"+i).trim(),ox:v("ox"+i).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
       ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i),pmx:postMm("pmx"+i),pmp:midPos(i),jn:v("jn"+i)==="1"};o.g=optGeom(o);opts.push(o)});
+  opts.forEach((o,k)=>{if(o.jn&&k>0){const q=opts[k-1];o.s=q.s+q.c*q.r}});   /* תיבה מחוברת: המספור ממשיך מהתיבה הקודמת כאילו זו תיבה אחת */
   // קנה מידה אחד לכל התיבות: אוטומטי (נכנס לדף) או ידני. הסליידר הרציף משלב בין שני סידורים שכנים
   const pct=parseFloat($("scale").value),manual=pct>0,sMan=S0*Math.min(150,Math.max(10,pct))/100;
   // סליידר הסידור: 0 = אוטומטי (טבלת ROWS); 1..100 = סידור זורם (גדולות ... קטנות), ראה layoutFlow
@@ -804,7 +805,7 @@ $("acc_all").onchange=()=>{if($("acc_all").checked&&BX.length)accChanged(BX[0])}
 /* ---------- תיבות בגיליון: הוספה, הסרה, כרטיס לכל תיבה ---------- */
 const boxTitle=i=>"אופציה "+LET[BX.indexOf(i)]+"'";
 function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><label style="display:inline;font-size:15px"><input id="on${i}" type="checkbox" checked style="width:auto"> <span id="bt${i}"></span></label><span style="display:flex;gap:6px"><button class="pb" id="bp${i}" title="החזר את התיבה למקום האוטומטי שלה">↺ מקום</button><button class="pb rm" id="rm${i}" title="הסר תיבה זו מהגיליון">✕ הסר</button></span></h2>
-<div id="jnw${i}" style="display:none"><label>חיבור לתיבה הקודמת</label><select id="jn${i}"><option value="0">נפרדת (עם רווח)</option><option value="1">מחוברת לתיבה הקודמת (צמודות בלי רווח, גובה זהה מומלץ)</option></select></div>
+<div id="jnw${i}" style="display:none"><label>חיבור לתיבה הקודמת</label><select id="jn${i}"><option value="0">נפרדת (עם רווח)</option><option value="1">מחוברת לתיבה הקודמת (צמודות בלי רווח, גובה זהה מומלץ; המספור ממשיך)</option></select></div>
 <label>סוג התקנה</label><select id="mt${i}">${MNTS.map(m=>`<option value="${m.id}">${m.lbl}</option>`).join("")}</select>
 <div id="pp${i}" style="display:none"><div id="pl1_${i}"><label>גובה עמוד (מ"מ)</label><input id="ph${i}" type="number" value="1000" step="50" min="0"></div>
 <div id="pl2_${i}" style="display:none"><label>גובה עמוד ימין (מ"מ, 0=ללא)</label><input id="prx${i}" type="number" value="1000" step="50" min="0">
