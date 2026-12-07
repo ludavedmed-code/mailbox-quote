@@ -167,6 +167,7 @@ const FORM={
   wall:{n:"על הקיר",wc:60,hc:82,ph:115,mx:30,my:41},
   niche:{n:"בנישה",wc:20,hc:42,ph:115,mx:10,my:21},
   showcase:{n:"ויטרינה",wc:20,hc:40,ph:123,mx:10,my:20},
+  detail:{n:"תיבה מפורטת",wc:40,hc:90,ph:150,mx:20,my:20,px:280,cw:260,ch:132,detail:1},   // כמו התיבה הכפולה 3960x1140 ב-Drawing7: 14 עמודות x 7 שורות, בכל תא פס חריץ מקווקו, מנעול וידית
   small:{n:"תאים קטנים",wc:24,hc:30,ph:96,mx:12,my:15,px:125,cw:115,ch:88}};   // תיבה צפופה כמו 2274x1640 ב-Drawing7: 18 עמודות x 10 שורות. px/cw/ch = מרחק בין תאים / רוחב תא / גובה תא (ברירת מחדל 280/260/115)
 let $=id=>document.getElementById(id);   // let: withSheet() מחליף אותו זמנית כדי לבנות גיליון אחר בלי לגעת ב-DOM
 const PAL=["ועד","ד.חוזר","אשפתון","נגישות","בקטון","חנות 1","חנות 2"];let tool=PAL[0];let lab={};
@@ -228,6 +229,7 @@ const MNTS=[
   {id:'s2c',lbl:'שני עמודים + גגון',mount:'שני עמודים + גגון',posts:2,canopy:true,form:'wall'},
   {id:'s3',lbl:'שלושה עמודים',mount:'על שלושה עמודים',posts:3,canopy:false,form:'wall'},
   {id:'s3c',lbl:'שלושה עמודים + גגון',mount:'שלושה עמודים + גגון',posts:3,canopy:true,form:'wall'},
+  {id:'detail',lbl:'תיבה מפורטת (תאים עם חריץ, מנעול וידית)',mount:'על הקיר (תיבה מפורטת)',posts:0,canopy:false,form:'detail'},
   {id:'smallwall',lbl:'תאים קטנים - על הקיר',mount:'על הקיר (תאים קטנים)',posts:0,canopy:false,form:'small'},
   {id:'smallplinth',lbl:'תאים קטנים - על מסד',mount:'על מסד (תאים קטנים)',posts:0,canopy:false,form:'small',xm:'plinth'},
   {id:'plinth',lbl:'על מסד (עומדת על הרצפה)',mount:'על מסד',posts:0,canopy:false,form:'wall',xm:'plinth'},
@@ -411,16 +413,27 @@ function drawOption(E,o,s,TS){
   const gx=x0+f.mx*s,gy=yB+(f.my+(o.m.xm==='plinth'?o.xm:0))*s,gw=((o.c-1)*PITCHX+CELLW)*s,gh=((o.r-1)*f.ph+CELLH)*s;
   // כמו MAILBOX_v6.LSP: אנכיים לכל שורה בנפרד, אופקיים לכל תא בנפרד - הרווחים בין השורות והתאים נשארים ריקים
   // תאים שמתאחדים (am): בלי הקווים שביניהם; הקווים נמשכים ברצף גם מעל הרווחים בין התאים
+  const CL=f.detail?"BLH2":"BLH-4";   // תיבה מפורטת: קווי התאים בסגול
   const am=accMap(o.lab,o.c,o.r),yb=k=>gy+k*f.ph*s;
   for(let k=0;k<o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=yb(k),b=o.r-1-k;
-    if(!(j>0&&accR(am,b,j-1)))L("BLH-4",x,y,x,y+CELLH*s);if(!accR(am,b,j))L("BLH-4",x+CELLW*s,y,x+CELLW*s,y+CELLH*s);
+    if(!(j>0&&accR(am,b,j-1)))L(CL,x,y,x,y+CELLH*s);if(!accR(am,b,j))L(CL,x+CELLW*s,y,x+CELLW*s,y+CELLH*s);
     if(accD(am,b,j)&&f.ph>CELLH){
       const y0=yb(k)+CELLH*s,y1=yb(k+1);
-      if(!(j>0&&accR(am,b,j-1)))L("BLH-4",x,y0,x,y1);if(!accR(am,b,j))L("BLH-4",x+CELLW*s,y0,x+CELLW*s,y1)}}
+      if(!(j>0&&accR(am,b,j-1)))L(CL,x,y0,x,y1);if(!accR(am,b,j))L(CL,x+CELLW*s,y0,x+CELLW*s,y1)}}
   for(let k=0;k<=o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=k<o.r?yb(k):gy+(o.r-1)*f.ph*s+CELLH*s,rb=k<o.r?o.r-1-k:0;
     if(k<o.r&&accD(am,rb,j))continue;
-    L("BLH-4",x,y,x+CELLW*s,y);
-    if(accR(am,rb,j))L("BLH-4",x+CELLW*s,y,x+PITCHX*s,y)}
+    L(CL,x,y,x+CELLW*s,y);
+    if(accR(am,rb,j))L(CL,x+CELLW*s,y,x+PITCHX*s,y)}
+  if(f.detail){   // פרטי תא (כמו Drawing7): פס חריץ עם קווקו אדום בראש התא, מנעול עגול וידית מלבנית
+    const circ=(cx0,cy0,r0)=>{for(let q=0;q<16;q++){const a1=q*Math.PI/8,a2=(q+1)*Math.PI/8;L("BLH-TXT1-5",cx0+r0*Math.cos(a1),cy0+r0*Math.sin(a1),cx0+r0*Math.cos(a2),cy0+r0*Math.sin(a2))}};
+    for(let k=0;k<o.r;k++)for(let j=0;j<o.c;j++){
+      if(am[(o.r-1-k)+","+j])continue;   // תא ממוזג / נלווה: בלי פרטים
+      const x=gx+j*PITCHX*s,y=yb(k),yS=y+(CELLH-26)*s,w1=CELLW*s;
+      L("BLH2",x,yS,x+w1,yS);L("BLH2",x,y+(CELLH-49)*s,x+w1,y+(CELLH-49)*s);L("BLH2",x,y+19*s,x+w1,y+19*s);
+      for(let t=0;t<CELLW-8;t+=40){const xa=x+t*s,xb=Math.min(x+(t+26)*s,x+w1);L("BLH-TXT1-5",xa,yS,xb,y+CELLH*s)}   // קווקו אלכסוני
+      const ym=y+61*s;circ(x+CELLW*0.42*s,ym,9*s);
+      const hx0=x+CELLW*0.63*s,hx1=x+CELLW*0.87*s;L("BLH-TXT1-5",hx0,ym-8*s,hx1,ym-8*s);L("BLH-TXT1-5",hx1,ym-8*s,hx1,ym+8*s);L("BLH-TXT1-5",hx1,ym+8*s,hx0,ym+8*s);L("BLH-TXT1-5",hx0,ym+8*s,hx0,ym-8*s)}
+  }
   // מספור משמאל לימין, מלמעלה למטה; נלווים מחליפים מספר
   const cv=parseFloat($("cellh").value),th=Math.min(cv>=1&&cv<=20?cv:TH,0.5*CELLH*s),ha=Math.min(6,0.45*CELLH*s);   // ספרות התאים: 7.2 אלא אם המשתמש קבע אחרת (1-20), ומוגבלות לגובה התא
   let n=o.s;
@@ -434,7 +447,7 @@ function drawOption(E,o,s,TS){
       const h1=ha*(ql.some(q=>q.length>6)?0.85:1);
       if(ql.length===1)T("BLH-3","TECHNO1",h1,cx,cy,4,0,ql[0],rawOf("TECHNO1",ql[0]));
       else{const h2=h1*0.65;ql.forEach((q,qi)=>T("BLH-3","TECHNO1",h2,cx,cy+(qi-(ql.length-1)/2)*h2*1.3,4,0,q,rawOf("TECHNO1",q)))}
-    }else{T("BLH-3","romans",th,cx,cy,4,0,""+n,""+n);n++}
+    }else{T(f.detail?"BLH2":"BLH-3","romans",th*(f.detail?.75:1),f.detail?cx-CELLW*s*0.24:cx,f.detail?cy-5*s:cy,4,0,""+n,""+n);n++}
   }
   drawMount(E,o,s,x0,xr,yB,yT);
   // כותרת האופציה (אפשר לשנות) + שורות טקסט נוספות מעליה: כולן באותה שכבה, גודל ויישור (ימין) כמו הכותרת. לחיצה על טקסט בשרטוט קופצת לשדה שלו
