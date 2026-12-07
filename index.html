@@ -80,7 +80,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <small>בכל אופציה (למטה): לכל סוג נלווה יש כפתורי + / − (מוסיפים בתאים האחרונים), או קובעים "כמה נלווים" בסך הכול, ואפשר לשנות לכל נלווה את מספר התא. או לוחצים ישירות על תאים בגריד עם הסוג שנבחר כאן. לחיצה שנייה על אותו תא מוחקת. תא מיוחד לא מקבל מספר, והמספור ממשיך בתאים האחרים.</small></div>
 <div class="card" data-sec="details"><h2>סוג התקנה</h2>
 <div class="r" style="flex-wrap:wrap;gap:6px" id="mnt_btns"></div>
-<label style="margin-top:8px">סוג עמוד (כמו בקובץ הדוגמה)</label><select id="post_t"><option value="A">עמוד 208 - לבן (כמו 800 בדוגמה)</option><option value="B">עמוד 148 - לבן (כמו 700 בדוגמה)</option><option value="D">עמוד 168 - צהוב (כמו 1000 בדוגמה)</option></select>
+<label style="margin-top:8px">סוג עמוד (כמו בקובץ הדוגמה)</label><select id="post_t"><option value="A">עמוד 208 - לבן (כמו 800 בדוגמה)</option><option value="B">עמוד 148 - לבן (כמו 700 בדוגמה)</option><option value="D">עמוד 168 - צהוב (כמו 1000 בדוגמה)</option><option value="E">עמוד עם בסיס עגול (כמו 887 בדוגמה)</option></select>
 <label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input id="post_dim" type="checkbox" checked style="width:auto"> הצג מידת גובה לכל עמוד</label>
 <small>לחיצה על כפתור כאן קובעת את סוג ההתקנה לכל התיבות. בכל תיבה (למטה) אפשר לשנות סוג התקנה בנפרד.</small></div><div class="card" data-sec="details"><h2>פרטי הצעה</h2>
 <div class="r"><div><label>תאריך</label><input id="date"></div><div><label>טלפון</label><input id="phone"></div></div>
@@ -160,6 +160,7 @@ const S0=43.07/280,RIGHT=318.78,YMIN=62,YMAX=462,GAP=8,TH=7.2,AS=8;
    רוחב = wc + 280*עמודות ; גובה = hc + ph*שורות ; mx,my = שוליים משמאל ומלמטה עד הגריד ; ph = מרחק בין שורות ===== */
 // עמודים כמו בקובץ Drawing7: חתך קדמי (שני קווים אנכיים) + ציר קו-נקודה אדום + לוחית בסיס + קו קרקע. רוחב/לוחית/עובי/קרקע במ"מ.
 const POST_T={A:{n:'עמוד 208 (לבן, כמו בדוגמה 800)',w:208,pl:305,pt:26,gr:392,ly:'BLH-DIM3-5'},B:{n:'עמוד 148 (לבן, כמו בדוגמה 700)',w:148,pl:217,pt:19,gr:280,ly:'BLH-DIM3-5'},D:{n:'עמוד 168 (צהוב, כמו בדוגמה 1000)',w:168,pl:270,pt:27.5,gr:362,ly:'BLH-4'}};
+POST_T.E={n:'עמוד עם בסיס עגול',w:170,pl:390,pt:25,gr:0,ly:'BLH-4',round:1};   // כמו התיבה הימנית התחתונה ב-Drawing7: צהוב, בסיס אליפטי
 const postT=()=>POST_T[($("post_t")||{}).value]||POST_T.A;
 const PITCHX=280,CELLW=260,CELLH=115,CANOPY_H=150,CANOPY_OVH=50,DEPTH0=360;
 const FORM={
@@ -226,11 +227,17 @@ const MNTS=[
   {id:'s2c',lbl:'שני עמודים + גגון',mount:'שני עמודים + גגון',posts:2,canopy:true,form:'wall'},
   {id:'s3',lbl:'שלושה עמודים',mount:'על שלושה עמודים',posts:3,canopy:false,form:'wall'},
   {id:'s3c',lbl:'שלושה עמודים + גגון',mount:'שלושה עמודים + גגון',posts:3,canopy:true,form:'wall'},
+  {id:'plinth',lbl:'על מסד (עומדת על הרצפה)',mount:'על מסד',posts:0,canopy:false,form:'wall',xm:'plinth'},
+  {id:'legs',lbl:'עם דפנות צד עד הרצפה',mount:'עם דפנות צד',posts:0,canopy:false,form:'wall',xm:'legs'},
 ];
+const XM={plinth:{lbl:'גובה המסד מתחת לתאים (מ"מ)',def:650},legs:{lbl:'אורך הדפנות מתחת לתיבה (מ"מ)',def:700}};   // מידה נוספת לסוגי ההתקנה החדשים
+const xmOf=i=>{const m=boxM(i);if(!m.xm)return 0;const n=parseFloat($("xm"+i).value);return n>=0?n:XM[m.xm].def};
 let mnt=MNTS[0];   // ברירת המחדל: לתיבות חדשות, ולכפתורי "לכל התיבות". לכל תיבה יש סוג התקנה משלה (select mt<i>)
 const mntById=id=>MNTS.find(m=>m.id===id)||MNTS[0];
 const boxM=i=>mntById($("mt"+i)?$("mt"+i).value:mnt.id);
-function showPost(i){const m=boxM(i);$('pp'+i).style.display=m.posts?'block':'none';$('pl1_'+i).style.display=m.posts===1?'block':'none';$('pl2_'+i).style.display=m.posts>=2?'block':'none';$('pl3_'+i).style.display=m.posts===3?'block':'none'}
+function showPost(i){const m=boxM(i);
+  $('xmw'+i).style.display=m.xm?'block':'none';if(m.xm){$('xml'+i).textContent=XM[m.xm].lbl;if($('xm'+i).value==="")$('xm'+i).value=XM[m.xm].def}
+  $('pp'+i).style.display=m.posts?'block':'none';$('pl1_'+i).style.display=m.posts===1?'block':'none';$('pl2_'+i).style.display=m.posts>=2?'block':'none';$('pl3_'+i).style.display=m.posts===3?'block':'none'}
 function renderMntBtns(){
   const p=$('mnt_btns');if(!p)return;p.innerHTML='';
   MNTS.forEach(m=>{const b=document.createElement('button');b.className='pb'+(m===mnt?' sel':'');b.textContent=m.lbl;
@@ -247,14 +254,14 @@ let dirty={price:0,inst:0};   // + w<i>,h<i> לכל תיבה (נוצרים ב-ad
 const gridDims=i=>({c:Math.min(40,Math.max(1,parseInt($("c"+i).value)||1)),r:Math.min(40,Math.max(1,parseInt($("r"+i).value)||1))});
 function autoDims(){BX.forEach(i=>{const f=FORM[boxM(i).form],{c,r}=gridDims(i);
   if(!dirty["w"+i])$("w"+i).value=f.wc+PITCHX*c;
-  if(!dirty["h"+i])$("h"+i).value=f.hc+f.ph*r;
+  if(!dirty["h"+i])$("h"+i).value=f.hc+f.ph*r+(boxM(i).xm==="plinth"?xmOf(i):0);
   $("wh"+i).textContent=(dirty["w"+i]||dirty["h"+i])?"מידות שהוזנו ידנית":"מחושב אוטומטית (נוסחת "+f.n+")"})}
 
 /* ---------- פריסה: מה גודל כל אופציה, ואיזה קנה מידה נכנס לדף ---------- */
 function optGeom(o){const f=FORM[o.m.form],W=num(o.Wv,f.wc+PITCHX*o.c),H=num(o.Hv,f.hc+f.ph*o.r),D=num(o.Dv,DEPTH0);
   return{f,W,H,D,dx:D*0.5,dy:D*0.2886751346}}   // היטל 30 מעלות כמו ב-MBOX.LSP
 const XLf=()=>6.416*(parseFloat($("tsz").value)||1)*1.3;   // מרווח שורות מעל האופציה (לפי גודל הטקסט)
-function ext(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,pm=postsMax(o),down=Math.max(o.m.posts&&pm>0?pm*s+3:0,o.members&&o.members.length>1?14:0),up=Math.max(18+cH,g.dy*s+12)+(o.ox||[]).length*XLf();
+function ext(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,pm=postsMax(o),down=Math.max(o.m.posts&&pm>0?pm*s+3:0,o.m.xm==='legs'?o.xm*s+3:0,o.members&&o.members.length>1?14:0),up=Math.max(18+cH,g.dy*s+12)+(o.ox||[]).length*XLf();
   return{up,down,total:up+g.H*s+down}}
 // גובה שורה של תיבות (תיבות באותה שורה מיושרות בתחתית): החלק שמתחת לקו הבסיס + החלק שמעליו
 function rowExt(r,s){let d=0,u=0;r.forEach(o=>{const e=ext(o,s);d=Math.max(d,e.down);u=Math.max(u,o.g.H*s+e.up)});return{down:d,total:d+u}}
@@ -313,7 +320,7 @@ function build(){
   const opts=[];
   BX.forEach(i=>{if(!$("on"+i).checked)return;const{c,r}=gridDims(i);
     const o={i,c,r,m:boxM(i),L:BX.indexOf(i),Wv:v("w"+i),Hv:v("h"+i),Dv:v("d"+i),s:+v("s"+i)||1,lab:lab[i],ot:v("ot"+i).trim(),ox:v("ox"+i).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
-      ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i),pmx:postMm("pmx"+i),pmp:midPos(i),jn:v("jn"+i)==="1"};o.g=optGeom(o);opts.push(o)});
+      ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i),pmx:postMm("pmx"+i),pmp:midPos(i),xm:xmOf(i),jn:v("jn"+i)==="1"};o.g=optGeom(o);opts.push(o)});
   opts.forEach((o,k)=>{if(o.jn&&k>0){const q=opts[k-1];o.s=q.s+q.c*q.r}});   /* תיבה מחוברת: המספור ממשיך מהתיבה הקודמת כאילו זו תיבה אחת */
   // קנה מידה אחד לכל התיבות: אוטומטי (נכנס לדף) או ידני. הסליידר הרציף משלב בין שני סידורים שכנים
   const pct=parseFloat($("scale").value),manual=pct>0,sMan=S0*Math.min(150,Math.max(10,pct))/100;
@@ -384,8 +391,20 @@ function drawOption(E,o,s,TS){
   L("BLH-5",x0,yB,xr,yB);if(!o.hideR)L("BLH-5",xr,yB,xr,yT);L("BLH-5",xr,yT,x0,yT);L("BLH-5",x0,yT,x0,yB);
   if(!o.hideR)L("BLH-5",xr+dxu,yB+dyu,xr+dxu,yT+dyu);L("BLH-5",xr+dxu,yT+dyu,x0+dxu,yT+dyu);
   if(!o.hideR)L("BLH-5",xr,yB,xr+dxu,yB+dyu);L("BLH-5",xr,yT,xr+dxu,yT+dyu);if(!o.hideL)L("BLH-5",x0,yT,x0+dxu,yT+dyu);
+  if(o.m.xm==='plinth'&&o.xm>0){   // מסד: פס ריק מתחת לתאים עם כיתוב, ושתי רגליות עגולות בפינות התחתונות (כמו ב-Drawing7)
+    const tx=`מסד ${Math.round(o.xm)} מ"מ`,cxm=(x0+xr)/2,cym=yB+o.xm*s/2;
+    T("BLH-2","TECHNO1",6.416*TS,cxm,cym,4,0,tx,rawOf("TECHNO1",tx));E.T[E.T.length-1].ax=cxm;E.T[E.T.length-1].ay=cym;
+    [x0,xr].forEach(fx=>{for(let q=0;q<16;q++){const a1=q*Math.PI/8,a2=(q+1)*Math.PI/8,r0=20*s;L("BLH-5",fx+r0*Math.cos(a1),yB+r0*Math.sin(a1),fx+r0*Math.cos(a2),yB+r0*Math.sin(a2))}})}
+  if(o.m.xm==='legs'&&o.xm>0){   // דפנות צד עד הרצפה: לוחות בעובי 40 מ"מ משני הצדדים, עם העומק שלהם בהיטל
+    const t=40*s,yF=yB-o.xm*s;
+    L("BLH-5",x0,yB,x0,yF);L("BLH-5",x0,yF,x0+t,yF);L("BLH-5",x0+t,yF,x0+t,yB);
+    L("BLH-5",xr,yB,xr,yF);L("BLH-5",xr-t,yF,xr,yF);L("BLH-5",xr-t,yF,xr-t,yB);
+    L("BLH-5",xr,yF,xr+dxu,yF+dyu);L("BLH-5",xr+dxu,yF+dyu,xr+dxu,yB+dyu);
+    L("BLH-5",x0+t,yF,x0+t+dxu,yF+dyu);L("BLH-5",x0+t+dxu,yF+dyu,x0+t+dxu,yB+dyu);
+    const xd0=x0+t,xd1=xr-t,yw=yB-7;   // המידה הפנימית בין הדפנות
+    addDim(E,0,[xd1,yw],[(xd0+xd1)/2,yw-4.04],[xd0,yB],[xd1,yB],0,[[xd0,yB-.6,xd0,yw-1.5],[xd1,yB-.6,xd1,yw-1.5],[xd0,yw,xd1,yw]],[AR(xd0,yw,Math.PI),AR(xd1,yw,0)],String(Math.round(g.W-80)),0)}
   // גריד: קווים אנכיים בשני צדי כל תא, אופקיים בתחתית כל שורה ובראש הגריד
-  const gx=x0+f.mx*s,gy=yB+f.my*s,gw=((o.c-1)*PITCHX+CELLW)*s,gh=((o.r-1)*f.ph+CELLH)*s;
+  const gx=x0+f.mx*s,gy=yB+(f.my+(o.m.xm==='plinth'?o.xm:0))*s,gw=((o.c-1)*PITCHX+CELLW)*s,gh=((o.r-1)*f.ph+CELLH)*s;
   // כמו MAILBOX_v6.LSP: אנכיים לכל שורה בנפרד, אופקיים לכל תא בנפרד - הרווחים בין השורות והתאים נשארים ריקים
   // תאים שמתאחדים (am): בלי הקווים שביניהם; הקווים נמשכים ברצף גם מעל הרווחים בין התאים
   const am=accMap(o.lab,o.c,o.r),yb=k=>gy+k*f.ph*s;
@@ -423,7 +442,7 @@ function drawOption(E,o,s,TS){
   const ov=[o.Wv||String(g.W),o.Dv||String(g.D),o.Hv||String(g.H)];
   const yd=yT+7.94+(o.m.canopy?CANOPY_H*s:0);
   addDim(E,0,[xr,yd],[(x0+xr)/2,yd+4.04],[x0,yT],[xr,yT],0,[[x0,yT+.6,x0,yd+1.5],[xr,yT+.6,xr,yd+1.5],[x0,yd,xr,yd]],[AR(x0,yd,Math.PI),AR(xr,yd,0)],ov[0],0);E.D[E.D.length-1].k="w"+o.i;   // k = שדה ההזנה של המידה (לחיצה על המספר בשרטוט קופצת אליו)
-  if(!o.hideL)dimVert(E,x0,yB,yT,ov[2],"h"+o.i);   // בתיבות מחוברות: מידת הגובה והעומק רק בתיבה השמאלית ביותר
+  if(!o.hideL){if(o.m.xm==='legs')dimVert(E,x0,yB-o.xm*s,yT,String(Math.round((parseFloat(ov[2])||g.H)+o.xm)),"h"+o.i);else dimVert(E,x0,yB,yT,ov[2],"h"+o.i)}   // בתיבות מחוברות: מידת הגובה והעומק רק בתיבה השמאלית ביותר
   const a=Math.PI/6,ux=-Math.sin(a),uy=Math.cos(a),of=9.67,x1=x0+ux*of,y1=yT+uy*of,x2=x0+dxu+ux*of,y2=yT+dyu+uy*of;
   if(!o.hideL)addDim(E,1,[x2,y2],[(x1+x2)/2+ux*4.04,(y1+y2)/2+uy*4.04],[x0,yT],[x0+dxu,yT+dyu],0,[[x0+ux*.6,yT+uy*.6,x1+ux*1.5,y1+uy*1.5],[x0+dxu+ux*.6,yT+dyu+uy*.6,x2+ux*1.5,y2+uy*1.5],[x1,y1,x2,y2]],[AR(x1,y1,a+Math.PI),AR(x2,y2,a)],ov[1],30);if(!o.hideL)E.D[E.D.length-1].k="d"+o.i;
 }
@@ -438,8 +457,12 @@ function drawMount(E,o,s,x0,xr,yB,yT){
     if(!(hMm>0))return;               // 0 = בלי עמוד
     const yTp=yB,yG=yB-hMm*s,h2=pw/2,pl2=PT.pl*s/2,ptk=PT.pt*s,gr2=PT.gr*s/2,ly=PT.ly;
     L(ly,cxp-h2,yTp,cxp-h2,yG);L(ly,cxp+h2,yTp,cxp+h2,yG);                        // שני קווי העמוד
+    if(PT.round){   // בסיס עגול (אליפסה בהיטל): טבעת עליונה, טבעת תחתונה בעובי הבסיס, ועיגול פנימי
+      const ell=(yc,rx,ry)=>{for(let q=0;q<32;q++){const a1=q*Math.PI/16,a2=(q+1)*Math.PI/16;L(ly,cxp+rx*Math.cos(a1),yc+ry*Math.sin(a1),cxp+rx*Math.cos(a2),yc+ry*Math.sin(a2))}};
+      const rx=pl2,ry=pl2*0.4;ell(yG,rx,ry);ell(yG-ptk,rx,ry);L(ly,cxp-rx,yG,cxp-rx,yG-ptk);L(ly,cxp+rx,yG,cxp+rx,yG-ptk);ell(yG,h2*1.1,h2*0.45);
+    }else{
     L(ly,cxp-pl2,yG,cxp+pl2,yG);L(ly,cxp+pl2,yG,cxp+pl2,yG+ptk);L(ly,cxp+pl2,yG+ptk,cxp-pl2,yG+ptk);L(ly,cxp-pl2,yG+ptk,cxp-pl2,yG);   // לוחית בסיס
-    L(ly,cxp-gr2,yG,cxp-pl2,yG);L(ly,cxp+pl2,yG,cxp+gr2,yG);                      // קו הקרקע משני צדי הלוחית
+    L(ly,cxp-gr2,yG,cxp-pl2,yG);L(ly,cxp+pl2,yG,cxp+gr2,yG);}                     // קו הקרקע משני צדי הלוחית
     L('BLH-axis',cxp,yG+2*s,cxp,yTp);                                              // ציר העמוד
     if($("post_dim").checked)dimVert(E,cxp+h2,yG,yTp,String(Math.round(hMm)),key,1);   // מידת גובה העמוד (במ"מ), מימין לעמוד
     return {px:cxp-h2,px2:cxp+h2,yTp,yBt:yG};
@@ -796,7 +819,7 @@ function wireInput(i){if(i.id.startsWith("tx_")||i.dataset.wired)return;i.datase
   if(i.id.startsWith("p_"))savePricing();
   if(/^[cr]\d+$/.test(i.id))renderGrids();
   if(/^lay_(gx|gy|dx|dy)$/.test(i.id))$(i.id+"_v").textContent=i.value;
-  if(/^mt\d+$/.test(i.id))showPost(+i.id.slice(2));
+  if(/^mt\d+$/.test(i.id)){const n=+i.id.slice(2),m=boxM(n);if(m.xm&&$("xm"+n).dataset.k!==m.xm){$("xm"+n).value=XM[m.xm].def;$("xm"+n).dataset.k=m.xm}showPost(n)}
   refresh()})}
 document.querySelectorAll("input,textarea,select").forEach(wireInput);
 $("p_reset").onclick=()=>{dirty.price=0;dirty.inst=0;refresh()};
@@ -807,6 +830,7 @@ const boxTitle=i=>"אופציה "+LET[BX.indexOf(i)]+"'";
 function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><label style="display:inline;font-size:15px"><input id="on${i}" type="checkbox" checked style="width:auto"> <span id="bt${i}"></span></label><span style="display:flex;gap:6px"><button class="pb" id="bp${i}" title="החזר את התיבה למקום האוטומטי שלה">↺ מקום</button><button class="pb rm" id="rm${i}" title="הסר תיבה זו מהגיליון">✕ הסר</button></span></h2>
 <div id="jnw${i}" style="display:none"><label>חיבור לתיבה הקודמת</label><select id="jn${i}"><option value="0">נפרדת (עם רווח)</option><option value="1">מחוברת לתיבה הקודמת (צמודות בלי רווח, גובה זהה מומלץ; המספור ממשיך)</option></select></div>
 <label>סוג התקנה</label><select id="mt${i}">${MNTS.map(m=>`<option value="${m.id}">${m.lbl}</option>`).join("")}</select>
+<div id="xmw${i}" style="display:none"><label id="xml${i}"></label><input id="xm${i}" type="number" step="10" min="0"></div>
 <div id="pp${i}" style="display:none"><div id="pl1_${i}"><label>גובה עמוד (מ"מ)</label><input id="ph${i}" type="number" value="1000" step="50" min="0"></div>
 <div id="pl2_${i}" style="display:none"><label>גובה עמוד ימין (מ"מ, 0=ללא)</label><input id="prx${i}" type="number" value="1000" step="50" min="0">
 <label>גובה עמוד שמאל (מ"מ, 0=ללא)</label><input id="plx${i}" type="number" value="1000" step="50" min="0">
@@ -864,7 +888,7 @@ $("pdf").onclick=printPdf;
 /* ---------- גיליונות: כל גיליון = דף A4 עם תיבות משלו ----------
    ה-DOM תמיד מציג גיליון אחד (הנוכחי). captureSheet שומר אותו ל-sheets[curSheet], applySheet טוען גיליון אחר לתוך ה-DOM.
    כל מה שיוצא (PDF/DXF/מחיר) עובר דרך applySheet+build, כך שיש רק מסלול בנייה אחד. משותף לכל הגיליונות: פרטי לקוח, תמחור, מיקום טקסטים (tpos). */
-const SH_BOXF=["jn","mt","ph","plx","prx","pmx","pmp","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
+const SH_BOXF=["jn","mt","ph","plx","prx","pmx","pmp","xm","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
 let sheets=[{title:"",eq:0}],curSheet=0;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function newSheetState(){return{title:"",eq:0,boxes:[],
@@ -893,7 +917,7 @@ function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,
   BX=boxes.map((_,j)=>j+1);lab={};bpos={};dirty={price:sh.dp||0,inst:sh.di||0};
   boxes.forEach((b,j)=>{const i=j+1;lab[i]=b.lab;bpos[i]=b.bpos;dirty["w"+i]=b.dw;dirty["h"+i]=b.dh});
   free=sh.free||(sh.free=[]);fid=sh.fid||0;curSheet=k;virt=true;
-  $=id=>{const m=/^(on|mt|ph|plx|prx|pmx|pmp|c|r|w|h|d|s|ot|ox|jn)(\d+)$/.exec(id);
+  $=id=>{const m=/^(on|mt|ph|plx|prx|pmx|pmp|xm|c|r|w|h|d|s|ot|ox|jn)(\d+)$/.exec(id);
     if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f]??"")},set value(x){b.v[f]=x}}}
     if(/^wh\d+$/.test(id))return{textContent:""};
     if(id in L)return{get value(){return String(L[id])},set value(x){L[id]=x}};
