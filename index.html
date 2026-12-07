@@ -119,8 +119,10 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <div style="height:8px"></div><button class="pb" id="p_reset">↺ חשב מחיר מחדש</button>
 <small>המחיר ומחיר ההתקנה נכנסים אוטומטית לשדות "מחיר" ו"הובלה והתקנה" שבפרטי ההצעה. אם תשנה אותם ידנית הם לא יידרסו עד שתלחץ ↺. עמוד = כל עמוד שגובהו מעל 0. גגון לא מתומחר.</small></div>
 <div id="boxes" data-sec="boxes"></div>
-<div class="card" data-sec="boxes"><button class="pb" id="box_add">+ הוסף תיבה</button><small id="box_hint"></small></div>
+<div class="card" data-sec="boxes"><button class="pb" id="box_add">+ הוסף תיבה</button><button class="pb" id="box_join" style="margin-top:6px">+ הוסף תיבה מחוברת (תיבה כפולה)</button><small id="box_hint"></small><small>תיבה מחוברת נצמדת לתיבה שלפניה בלי רווח, והמידה הכוללת (למשל 3960) מופיעה מתחתיהן.</small></div>
 <div class="card" data-sec="layout"><h2>מיקום התיבות בגיליון</h2>
+<label>גודל כל התיבות ביחד: <b id="scale_r_v">אוטומטי</b></label><input id="scale_r" data-wired="1" type="range" min="10" max="150" step="1" value="100" style="padding:0">
+<button class="pb" id="scale_auto" style="margin-bottom:8px">↺ גודל אוטומטי (נכנס לדף)</button>
 <div class="info" style="margin-top:0">גרור כל תיבה בתצוגה (העכבר הופך לצלב-חצים מעליה) כדי למקם אותה איפה שרוצים. תיבה לא יכולה לשבת על תיבה אחרת: אם היא נוגעת באחרת, היא נדחפת הצידה למקום הפנוי הקרוב ביותר.</div>
 <label>רווח אופקי בין תיבות: <b id="lay_gx_v">24</b></label><input id="lay_gx" type="range" min="0" max="80" step="1" value="24" style="padding:0">
 <label>רווח אנכי בין שורות: <b id="lay_gy_v">8</b></label><input id="lay_gy" type="range" min="0" max="60" step="1" value="8" style="padding:0">
@@ -221,11 +223,13 @@ const MNTS=[
   {id:'s1c',lbl:'סטנד ח\' + גגון',mount:'סטנד ח\' + גגון',posts:1,canopy:true,form:'wall'},
   {id:'s2',lbl:'שני עמודים',mount:'על שני עמודים',posts:2,canopy:false,form:'wall'},
   {id:'s2c',lbl:'שני עמודים + גגון',mount:'שני עמודים + גגון',posts:2,canopy:true,form:'wall'},
+  {id:'s3',lbl:'שלושה עמודים',mount:'על שלושה עמודים',posts:3,canopy:false,form:'wall'},
+  {id:'s3c',lbl:'שלושה עמודים + גגון',mount:'שלושה עמודים + גגון',posts:3,canopy:true,form:'wall'},
 ];
 let mnt=MNTS[0];   // ברירת המחדל: לתיבות חדשות, ולכפתורי "לכל התיבות". לכל תיבה יש סוג התקנה משלה (select mt<i>)
 const mntById=id=>MNTS.find(m=>m.id===id)||MNTS[0];
 const boxM=i=>mntById($("mt"+i)?$("mt"+i).value:mnt.id);
-function showPost(i){const m=boxM(i);$('pp'+i).style.display=m.posts?'block':'none';$('pl1_'+i).style.display=m.posts===1?'block':'none';$('pl2_'+i).style.display=m.posts===2?'block':'none'}
+function showPost(i){const m=boxM(i);$('pp'+i).style.display=m.posts?'block':'none';$('pl1_'+i).style.display=m.posts===1?'block':'none';$('pl2_'+i).style.display=m.posts>=2?'block':'none';$('pl3_'+i).style.display=m.posts===3?'block':'none'}
 function renderMntBtns(){
   const p=$('mnt_btns');if(!p)return;p.innerHTML='';
   MNTS.forEach(m=>{const b=document.createElement('button');b.className='pb'+(m===mnt?' sel':'');b.textContent=m.lbl;
@@ -233,8 +237,9 @@ function renderMntBtns(){
 }
 // גובה עמוד במ"מ: שדה ריק/לא-מספר = 1000 (ברירת מחדל), 0 = בלי עמוד (לא להפוך ל-1000)
 const postMm=id=>{const n=parseFloat($(id).value);return isNaN(n)?1000:Math.max(0,n)};
-const postsMax=o=>o.m.posts===1?o.ph:o.m.posts===2?Math.max(o.plx,o.prx):0;
-const postsCount=i=>{const m=boxM(i);return m.posts===1?(postMm("ph"+i)>0?1:0):m.posts===2?(postMm("plx"+i)>0)+(postMm("prx"+i)>0):0};
+const postsMax=o=>o.m.posts===1?o.ph:o.m.posts===2?Math.max(o.plx,o.prx):o.m.posts===3?Math.max(o.plx,o.prx,o.pmx):0;
+const postsCount=i=>{const m=boxM(i);return m.posts===1?(postMm("ph"+i)>0?1:0):m.posts===2?(postMm("plx"+i)>0)+(postMm("prx"+i)>0):m.posts===3?(postMm("plx"+i)>0)+(postMm("prx"+i)>0)+(postMm("pmx"+i)>0):0};
+const midPos=i=>{const n=parseFloat($("pmp"+i).value);return n>0?n:0};   /* מרחק העמוד האמצעי מהקצה השמאלי במ"מ; ריק/0 = באמצע */
 
 /* ---------- מידות אוטומטיות מהנוסחה (נשארות ידניות אם המשתמש הקליד בעצמו) ---------- */
 let dirty={price:0,inst:0};   // + w<i>,h<i> לכל תיבה (נוצרים ב-addBox)
@@ -248,7 +253,7 @@ function autoDims(){BX.forEach(i=>{const f=FORM[boxM(i).form],{c,r}=gridDims(i);
 function optGeom(o){const f=FORM[o.m.form],W=num(o.Wv,f.wc+PITCHX*o.c),H=num(o.Hv,f.hc+f.ph*o.r),D=num(o.Dv,DEPTH0);
   return{f,W,H,D,dx:D*0.5,dy:D*0.2886751346}}   // היטל 30 מעלות כמו ב-MBOX.LSP
 const XLf=()=>6.416*(parseFloat($("tsz").value)||1)*1.3;   // מרווח שורות מעל האופציה (לפי גודל הטקסט)
-function ext(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,pm=postsMax(o),down=o.m.posts&&pm>0?pm*s+3:0,up=Math.max(18+cH,g.dy*s+12)+(o.ox||[]).length*XLf();
+function ext(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,pm=postsMax(o),down=Math.max(o.m.posts&&pm>0?pm*s+3:0,o.members&&o.members.length>1?14:0),up=Math.max(18+cH,g.dy*s+12)+(o.ox||[]).length*XLf();
   return{up,down,total:up+g.H*s+down}}
 // גובה שורה של תיבות (תיבות באותה שורה מיושרות בתחתית): החלק שמתחת לקו הבסיס + החלק שמעליו
 function rowExt(r,s){let d=0,u=0;r.forEach(o=>{const e=ext(o,s);d=Math.max(d,e.down);u=Math.max(u,o.g.H*s+e.up)});return{down:d,total:d+u}}
@@ -307,7 +312,7 @@ function build(){
   const opts=[];
   BX.forEach(i=>{if(!$("on"+i).checked)return;const{c,r}=gridDims(i);
     const o={i,c,r,m:boxM(i),L:BX.indexOf(i),Wv:v("w"+i),Hv:v("h"+i),Dv:v("d"+i),s:+v("s"+i)||1,lab:lab[i],ot:v("ot"+i).trim(),ox:v("ox"+i).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
-      ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i),jn:v("jn"+i)==="1"};o.g=optGeom(o);opts.push(o)});
+      ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i),pmx:postMm("pmx"+i),pmp:midPos(i),jn:v("jn"+i)==="1"};o.g=optGeom(o);opts.push(o)});
   // קנה מידה אחד לכל התיבות: אוטומטי (נכנס לדף) או ידני. הסליידר הרציף משלב בין שני סידורים שכנים
   const pct=parseFloat($("scale").value),manual=pct>0,sMan=S0*Math.min(150,Math.max(10,pct))/100;
   // סליידר הסידור: 0 = אוטומטי (טבלת ROWS); 1..100 = סידור זורם (גדולות ... קטנות), ראה layoutFlow
@@ -357,6 +362,9 @@ function build(){
   if(stt){const tp=tpos.stitle||{dx:0,dy:0,center:1},st=heb(stt)?"TECHNO1":"romans",X=165.6+tp.dx,Y=521+tp.dy;
     T("BLH-5",st,9*TS,X,Y,tp.center?1:0,0,stt,rawOf(st,stt),null,1,"stitle");E.T[E.T.length-1].ax=X;E.T[E.T.length-1].ay=Y}
   opts.forEach(o=>drawOption(E,o,s,TS));
+  U.forEach(u=>{if(!u.members||u.members.length<2)return;   // תיבות מחוברות: מידת האורך הכולל מתחת, כמו 3960 ב-Drawing7
+    const A=u.members[0],Z=u.members[u.members.length-1],xr=A.xR-A.g.dx*s,x0=Z.xR-(Z.g.dx+Z.g.W)*s,yB=u.yB,yd=yB-6.23,tot=Math.round(u.members.reduce((a,m)=>a+m.g.W,0));
+    addDim(E,0,[xr,yd],[(x0+xr)/2,yd-4.04],[x0,yB],[xr,yB],0,[[x0,yB-.6,x0,yd-1.5],[xr,yB-.6,xr,yd-1.5],[x0,yd,xr,yd]],[AR(x0,yd,Math.PI),AR(xr,yd,0)],String(tot),0)});
   return E;
 }
 
@@ -437,9 +445,11 @@ function drawMount(E,o,s,x0,xr,yB,yT){
   // נישה/ויטרינה: בלי קווים נוספים, כמו ב-MBOX.LSP (ההבדל הוא רק בנוסחת המידות)
   if(o.m.posts===1){
     post(cx,o.ph,"ph"+o.i);
-  }else if(o.m.posts===2){
+  }else if(o.m.posts===2||o.m.posts===3){
     post(x0+pw/2,o.plx,"plx"+o.i);       // עמוד שמאלי (בצד x0)
     post(xr-pw/2,o.prx,"prx"+o.i);       // עמוד ימני
+    if(o.m.posts===3){const lo=x0+pw*1.5,hi=xr-pw*1.5,mx=o.pmp>0?x0+o.pmp*s:cx;   // האמצעי: במרחק מהשמאל, לא נוגע בשני הקצוות
+      post(Math.min(Math.max(mx,lo),Math.max(lo,hi)),o.pmx,"pmx"+o.i)}
   }
   if(o.m.canopy){
     const ch=CANOPY_H*s,ov=CANOPY_OVH*s,odx=ov*Math.cos(ang),ody=ov*Math.sin(ang),cT=yT,cB=yT+ch;
@@ -739,6 +749,7 @@ function flashBox(i){const c=$("box"+i);if(!c)return;c.scrollIntoView({block:"ce
 function updateInfo(E){const f=E.fit,el=$("scale_info");
   if(!f){el.textContent="";el.className="info";return}
   const pct=Math.round(f.s/S0*100),auto=Math.round(f.auto/S0*100);
+  $("scale_r").value=Math.min(150,Math.max(10,pct));$("scale_r_v").textContent=pct+"%"+(f.manual?"":" (אוטומטי)");
   el.className="info"+(f.over?" bad":"");
   el.textContent=f.over?`קנה מידה ${pct}% (ידני): התיבות חורגות מהדף. המקסימום שנכנס: ${auto}%`
     :`קנה מידה ${pct}% ${f.manual?"(ידני)":(pct<100?"(אוטומטי - הוקטן כדי להיכנס לדף)":"(אוטומטי)")}`}
@@ -796,7 +807,9 @@ function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:fl
 <label>סוג התקנה</label><select id="mt${i}">${MNTS.map(m=>`<option value="${m.id}">${m.lbl}</option>`).join("")}</select>
 <div id="pp${i}" style="display:none"><div id="pl1_${i}"><label>גובה עמוד (מ"מ)</label><input id="ph${i}" type="number" value="1000" step="50" min="0"></div>
 <div id="pl2_${i}" style="display:none"><label>גובה עמוד ימין (מ"מ, 0=ללא)</label><input id="prx${i}" type="number" value="1000" step="50" min="0">
-<label>גובה עמוד שמאל (מ"מ, 0=ללא)</label><input id="plx${i}" type="number" value="1000" step="50" min="0"></div></div>
+<label>גובה עמוד שמאל (מ"מ, 0=ללא)</label><input id="plx${i}" type="number" value="1000" step="50" min="0">
+<div id="pl3_${i}" style="display:none"><label>גובה עמוד אמצעי (מ"מ, 0=ללא)</label><input id="pmx${i}" type="number" value="1000" step="50" min="0">
+<label>מרחק העמוד האמצעי מהקצה השמאלי (מ"מ, ריק = באמצע)</label><input id="pmp${i}" type="number" step="10" min="0"></div></div></div>
 <div class="r"><div><label>עמודות</label><input id="c${i}" type="number" value="4" min="1" max="40"></div><div><label>שורות</label><input id="r${i}" type="number" value="3" min="1" max="40"></div></div>
 <div class="r"><div><label>אורך</label><input id="w${i}" type="number"></div><div><label>גובה</label><input id="h${i}" type="number"></div><div><label>עומק</label><input id="d${i}" type="number" value="360"></div></div>
 <div class="r" style="align-items:center"><small id="wh${i}" style="flex:1"></small><div style="flex:none"><button class="pb rst" id="rs${i}">↺ חשב מהנוסחה</button></div></div>
@@ -808,7 +821,7 @@ function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:fl
 <div id="accty${i}" class="stp-wrap"></div><div id="accl${i}"></div>
 <label>לחצי על התאים שבהם יש נלווה (אפשר גם לגרור על כמה תאים). הסוג הוא זה שנבחר למעלה, וכמה תאים צמודים מאותו סוג מתאחדים לתא אחד</label><div class="mini" id="g${i}"></div></div>`}
 function renderTitles(){BX.forEach((i,k)=>{$("jnw"+i).style.display=k?"":"none";if(!k)$("jn"+i).value="0";$("ot"+i).placeholder=boxTitle(i).replace("'","");$("bt"+i).textContent=boxTitle(i);$("at"+i).textContent="נלווים ב"+boxTitle(i);$("rm"+i).style.display=""});
-  const full=BX.length>=MAXBOX;$("box_add").disabled=full;$("box_hint").textContent=full?"אי אפשר יותר מ-"+MAXBOX+" תיבות בגיליון אחד (הן יהיו קטנות מדי לקריאה).":BX.length+" תיבות בגיליון. הן מסתדרות אוטומטית בדף."}
+  const full=BX.length>=MAXBOX;$("box_add").disabled=full;$("box_join").disabled=full;$("box_hint").textContent=full?"אי אפשר יותר מ-"+MAXBOX+" תיבות בגיליון אחד (הן יהיו קטנות מדי לקריאה).":BX.length+" תיבות בגיליון. הן מסתדרות אוטומטית בדף."}
 function addBox(init){
   if(BX.length>=MAXBOX)return 0;
   const i=nextBox++;BX.push(i);lab[i]={};dirty["w"+i]=0;dirty["h"+i]=0;
@@ -828,8 +841,13 @@ function removeBox(i){
   $("box"+i).remove();BX=BX.filter(x=>x!==i);delete lab[i];delete bpos[i];delete dirty["w"+i];delete dirty["h"+i];
   renderTitles();if(BX.length)accChanged(BX[0]);else{renderGrids();refresh()}}
 function newBox(init){const i=addBox(init);if(!i)return 0;wireBox(i);renderTitles();return i}
+$("scale_r").addEventListener("input",()=>{$("scale").value=$("scale_r").value;refresh()});
+$("scale_auto").onclick=()=>{$("scale").value="";refresh()};
 $("lay_reset").onclick=()=>{["gx","gy","dx","dy"].forEach(k=>{$("lay_"+k).value=LAY0[k];$("lay_"+k+"_v").textContent=LAY0[k]});BX.forEach(i=>{bpos[i]={dx:0,dy:0}});refresh()};
 $("box_add").onclick=()=>{if(newBox())accChanged(BX[0])};
+$("box_join").onclick=()=>{const prev=BX[BX.length-1],i=newBox();if(!i)return;   // תיבה כפולה: אותה מידה כמו הקודמת, מחוברת אליה
+  if(prev){["c","r","d","w","h","mt"].forEach(k=>{$(k+i).value=$(k+prev).value});showPost(i)}
+  $("jn"+i).value="1";["c","w","h"].forEach(k=>$(k+i).dispatchEvent(new Event("input",{bubbles:true})));accChanged(BX[0])};
 $("usec").onclick=()=>{const t=$("cust_t").value.trim();if(t){tool=t;if(!PAL.includes(t)){PAL.push(t)}renderPal();renderGrids()}};
 function saveBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 // אזהרת תווים שלא קיימים בעברית של CAD (מצטברת מכל הגיליונות)
@@ -844,7 +862,7 @@ $("pdf").onclick=printPdf;
 /* ---------- גיליונות: כל גיליון = דף A4 עם תיבות משלו ----------
    ה-DOM תמיד מציג גיליון אחד (הנוכחי). captureSheet שומר אותו ל-sheets[curSheet], applySheet טוען גיליון אחר לתוך ה-DOM.
    כל מה שיוצא (PDF/DXF/מחיר) עובר דרך applySheet+build, כך שיש רק מסלול בנייה אחד. משותף לכל הגיליונות: פרטי לקוח, תמחור, מיקום טקסטים (tpos). */
-const SH_BOXF=["jn","mt","ph","plx","prx","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
+const SH_BOXF=["jn","mt","ph","plx","prx","pmx","pmp","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
 let sheets=[{title:"",eq:0}],curSheet=0;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function newSheetState(){return{title:"",eq:0,boxes:[],
@@ -873,7 +891,7 @@ function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,
   BX=boxes.map((_,j)=>j+1);lab={};bpos={};dirty={price:sh.dp||0,inst:sh.di||0};
   boxes.forEach((b,j)=>{const i=j+1;lab[i]=b.lab;bpos[i]=b.bpos;dirty["w"+i]=b.dw;dirty["h"+i]=b.dh});
   free=sh.free||(sh.free=[]);fid=sh.fid||0;curSheet=k;virt=true;
-  $=id=>{const m=/^(on|mt|ph|plx|prx|c|r|w|h|d|s|ot|ox|jn)(\d+)$/.exec(id);
+  $=id=>{const m=/^(on|mt|ph|plx|prx|pmx|pmp|c|r|w|h|d|s|ot|ox|jn)(\d+)$/.exec(id);
     if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f]??"")},set value(x){b.v[f]=x}}}
     if(/^wh\d+$/.test(id))return{textContent:""};
     if(id in L)return{get value(){return String(L[id])},set value(x){L[id]=x}};
