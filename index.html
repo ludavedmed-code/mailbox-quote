@@ -14,6 +14,9 @@ body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--fg);
 #secbar{flex:0 0 100%;position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 #secbar button{width:auto;margin:0;padding:6px 14px;border:0;border-radius:10px;background:transparent;color:var(--fg);font:700 14px Arial,sans-serif;cursor:pointer}
 #secbar button:hover{background:rgba(0,120,255,.12)}#secbar button.on{background:#1a56db;color:#fff}
+#secbar #bar_add{background:#16a34a;color:#fff;font-size:15px;padding:6px 16px}#secbar #bar_add:hover{background:#15803d}#secbar #bar_phone{background:#7c3aed;color:#fff;padding:6px 14px}#secbar #bar_phone:hover{background:#6d28d9}#secbar #bar_phone:disabled{background:#9ca3af;cursor:not-allowed}
+#secbar #bar_add:disabled{background:#9ca3af;cursor:not-allowed}
+#secbar #build_ver{font:11px Arial,sans-serif;color:#888;margin-inline-start:6px;white-space:nowrap}
 #secbar .hide{margin-inline-start:auto;border:1px solid var(--bd);font-weight:400;font-size:12px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
 h2{font-size:15px;margin:0 0 6px}
@@ -25,6 +28,8 @@ button{width:100%;padding:11px;font-size:16px;border:0;border-radius:6px;backgro
 .view{flex:1;min-width:320px;background:#000;border-radius:10px;border:1px solid var(--bd);position:sticky;top:72px;align-self:flex-start}
 svg{width:100%;height:calc(100vh - 88px);display:block}
 .mini{display:grid;gap:2px;direction:ltr}.mini b{font-weight:400;font-size:9px;height:20px;border:1px solid var(--bd);border-radius:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;white-space:nowrap}.mini b.on{background:var(--ac);color:#fff}.pb{width:auto!important;padding:5px 8px!important;font-size:12px!important;margin:0!important;background:var(--bg)!important;color:var(--fg)!important;border:1px solid var(--bd)!important}.pb.sel{background:var(--ac)!important;color:#fff!important}
+#instpick{position:absolute;z-index:5;flex-direction:column;gap:3px;padding:5px;background:#111;border:1px solid #0af;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.5)}#instpick .ph{padding:4px 8px;background:#0a3d62;color:#9cf;font:700 12px Arial,sans-serif;border-radius:6px;cursor:move;user-select:none;text-align:right}#instpick .pi{display:flex;flex-direction:column;gap:3px}#instpick button{width:auto!important;margin:0;padding:6px 12px;border:0;border-radius:6px;background:#222;color:#fff;font:700 13px Arial,sans-serif;text-align:right;cursor:pointer;white-space:nowrap}#instpick button:hover{background:#0af}#instpick button.on{background:#1a56db}
+#flipbtn{width:30px!important;height:30px;position:absolute;z-index:5;padding:0;border:0;border-radius:50%;background:#0af;color:#fff;font:700 17px/30px Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}#flipbtn:hover{background:#08c}
 .zoom{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:38px;height:38px;padding:0;font-size:22px;line-height:1;border:1px solid #666;background:rgba(40,40,40,.85);color:#fff}
 .zoom button:hover{background:var(--ac)}
@@ -40,6 +45,7 @@ small{opacity:.7;font-size:11px;line-height:1.4;display:block;margin-top:6px}
 svg text[data-k],svg g[data-k]{cursor:move}.shb{width:auto!important;padding:6px 10px!important;font-size:13px!important;margin:0!important;background:var(--bg)!important;color:var(--fg)!important;border:1px solid var(--bd)!important}.shb.sel{background:var(--ac)!important;color:#fff!important}
 svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharray:1.5 1;fill:rgba(0,170,255,.07)}svg text[data-f],svg g[data-f]{cursor:pointer}svg text[data-f]:hover{fill:#0af}svg g[data-f]:hover path{stroke:#0af}svg .fhit{cursor:pointer}svg .fhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharray:1.5 1}
 .flash{outline:3px solid #0af !important;outline-offset:1px;transition:outline-color .3s}
+.selField{outline:3px solid #0af !important;outline-offset:1px;background:#e6f6ff !important;box-shadow:0 0 0 5px rgba(0,170,255,.25)}
 .stp-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .stp{display:flex;align-items:center;gap:4px;border:1px solid var(--bd);border-radius:6px;padding:2px 4px;font-size:12px}
 .stp button{width:26px!important;height:26px;padding:0!important;font-size:16px!important;line-height:1}
@@ -51,7 +57,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 @page{size:A4 portrait;margin:0}
 @media print{
   body{display:block;padding:0;margin:0;background:#fff}
-  .panel,.view{display:none!important}
+  .panel,.view,#secbar,#flipbtn,#instpick{display:none!important}   /* #secbar (סרגל הניווט) הדפיס עמוד ראשון ריק עם הסרגל */
   #printArea{display:block}
   #printArea svg{width:210mm;height:297mm;display:block;background:#fff;cursor:auto;break-after:page;page-break-after:always}#printArea svg:last-child{break-after:auto;page-break-after:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -111,6 +117,9 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <div id="fl_list"></div>
 <small>כל שורה מופיעה ממורכזת בדף (בין הכותרת לשדות). כדי למקם אותה: לחץ וגרור בתצוגה, או השתמש בחצים. שורה בעברית נכתבת בפונט העברי של התבנית.</small></div>
 <div class="card" data-sec="price"><h2>תמחור</h2>
+<div class="r"><div><label>טלפונים: מחיר לתא בלי טעינה</label><input id="p_cell_ph" type="number" value="180" min="0"></div><div><label>טלפונים: מחיר לתא עם טעינה</label><input id="p_cell_phc" type="number" value="290" min="0"></div></div>
+<label>תיבת טלפונים - לחשב מחיר</label><select id="ph_chg"><option value="0">בלי טעינה</option><option value="1">עם טעינה</option></select>
+<small>שני המחירים נועדו לחישוב בלבד ולא מודפסים בשרטוט.</small>
 <div class="r"><div><label>מחיר לתא (ש"ח)</label><input id="p_cell" type="number" value="220" min="0"></div><div><label>תוספת לעמוד (ש"ח)</label><input id="p_post" type="number" value="900" min="0"></div></div>
 <label>מיקום ההתקנה</label><select id="p_reg"><option value="center">מרכז הארץ (1500-2000)</option><option value="other">מקום אחר (הזנה ידנית)</option><option value="pickup">איסוף ממפעלנו</option><option value="incl">כולל הובלה והתקנה</option></select>
 <div id="p_inst_row"><label>מחיר הובלה והתקנה במרכז (בין 1500 ל-2000)</label><input id="p_inst" type="number" value="1500" min="1500" max="2000" step="50"></div>
@@ -118,7 +127,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <div class="info" id="pbreak" style="white-space:pre-line"></div>
 <div style="height:8px"></div><button class="pb" id="p_reset">↺ חשב מחיר מחדש</button>
 <small>המחיר ומחיר ההתקנה נכנסים אוטומטית לשדות "מחיר" ו"הובלה והתקנה" שבפרטי ההצעה. אם תשנה אותם ידנית הם לא יידרסו עד שתלחץ ↺. עמוד = כל עמוד שגובהו מעל 0. גגון לא מתומחר.</small></div>
-<div class="card" data-sec="boxes"><h2>תיבות</h2><button class="pb" id="box_add">+ הוסף תיבה</button><button class="pb" id="box_join" style="margin-top:6px">+ הוסף תיבה מחוברת (תיבה כפולה)</button><small id="box_hint"></small><small>תיבה מחוברת נצמדת לתיבה שלפניה בלי רווח, והמידה הכוללת (למשל 3960) מופיעה מתחתיהן.</small></div>
+<div class="card" data-sec="boxes"><h2>תיבות</h2><button class="pb" id="box_add">+ הוסף תיבה</button><button class="pb" id="phone_add" style="margin-top:6px">+ הוסף תיבת טלפונים סלולריים</button><button class="pb" id="opt_add" style="margin-top:6px">+ הוסף אופציה (חלופה - לא נספרת במחיר)</button><button class="pb" id="box_join" style="margin-top:6px">+ הוסף תיבה מחוברת (תיבה כפולה)</button><small id="box_hint"></small><small>תיבה מחוברת נצמדת לתיבה שלפניה בלי רווח, והמידה הכוללת (למשל 3960) מופיעה מתחתיהן.</small></div>
 <div id="boxes" data-sec="boxes"></div>
 
 <div class="card" data-sec="layout"><h2>מיקום התיבות בגיליון</h2>
@@ -138,12 +147,13 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <div class="info" id="scale_info"></div>
 <small>ריק = אוטומטי: התיבות מתכווצות עד שהן נכנסות לדף. מספר = קנה מידה ידני (100% = הגודל הרגיל).</small>
 <label>שם קובץ</label><input id="fn" value="הצעת_מחיר"><div style="height:10px"></div>
-<button id="pdf">הורד PDF</button><div style="height:8px"></div><button id="dl" style="background:#456">הורד קובץ DXF</button><label style="display:block;margin-top:6px;font-size:12px"><input id="dxf_arial" type="checkbox" checked style="width:auto"> עברית בפונט Arial (נראה תקין בכל מחשב). להסיר את הסימון רק אם ב-CAD קיים Techno1 ורוצים את הפונט של שיר</label><div style="height:8px"></div><button id="dl1" style="background:#456;display:none">DXF של הגיליון הנוכחי בלבד</button><div class="info bad" id="dl_warn" style="display:none;margin-top:6px"></div>
+<button id="pdf">הורד PDF</button><div style="height:8px"></div><button id="dl" style="background:#456">הורד קובץ DXF</button><label style="display:block;margin-top:6px;font-size:12px"><input id="dxf_arial" type="checkbox" style="width:auto"> עברית בפונט Arial במקום Techno1 (רק אם ב-CAD אין Techno1.shx והעברית יוצאת סימנים מוזרים; אחרת השאר לא מסומן כדי שהקובץ יראה בדיוק כמו התצוגה)</label><label style="display:block;margin-top:6px;font-size:12px"><input id="dxf_diment" type="checkbox" style="width:auto"> מידות כאובייקט DIMENSION של CAD (לא מומלץ: בהעתקה לקובץ אחר סגנון המידות עלול להשתנות; בלי הסימון המידות נשמרות כקווים וטקסט רגילים ונראות זהה בכל קובץ)</label><div style="height:8px"></div><button id="dl1" style="background:#456;display:none">DXF של הגיליון הנוכחי בלבד</button><div class="info bad" id="dl_warn" style="display:none;margin-top:6px"></div>
 <small>ה-PDF נפתח בחלון ההדפסה של הדפדפן: בחר "שמור כ-PDF" (Save as PDF) בשדה היעד. ה-DXF: R12 עם קידוד עברית 1255 לפי התבנית.</small></div>
 </div>
 <div class="view"><svg id="svg" viewBox="-95 -632 521 771"></svg>
+<button id="flipbtn" style="display:none"></button><div id="instpick" style="display:none"></div>
 <div class="zoom"><button id="zin" title="הגדל">+</button><button id="zout" title="הקטן">−</button><button id="zreset" title="כל הגיליונות בתצוגה אחת">⟲</button><button id="zsheet" title="הגדל לגיליון הפתוח" style="font-size:17px">▣</button><button id="undo" title="בטל (Ctrl+Z)" disabled>↶</button><button id="redo" title="שחזר (Ctrl+Y)" disabled>↷</button></div>
-<div class="zhint">גלגלת העכבר = זום · גרירה = הזזה · לחיצה כפולה = איפוס</div></div>
+<div class="zhint">לחיצה על מידה = כפתור היפוך · גלגלת העכבר = זום · גרירה = הזזה · לחיצה כפולה = איפוס</div></div>
 <div id="printArea"></div>
 <script>
 const ST={"L":[["BLH2",369.116,487.369,273.953,487.369],["BLH2",23.018,471.867,-35.44,471.867],["BLH2",369.116,504.119,273.515,504.119],["BLH2",369.116,470.758,228.625,470.758],["BLH-TXT1-5",350.77,570.074,369.694,580.999],["BLH-TXT1-5",400.543,570.074,419.467,580.999],["BLH-TXT1-5",350.77,570.074,400.543,570.074],["BLH-TXT1-5",369.694,580.999,419.467,580.999],["BLH-TXT1-5",350.77,570.074,350.77,545.248],["BLH-TXT1-5",350.77,545.248,400.543,545.248],["BLH-TXT1-5",400.543,570.074,400.543,545.248],["BLH-TXT1-5",419.467,580.999,419.467,556.174],["BLH-TXT1-5",400.543,545.248,419.467,556.174],["BLH-TXT1-5",367.341,570.074,367.341,545.248],["BLH-TXT1-5",383.911,570.074,383.911,545.248],["BLH-TXT1-5",350.77,561.819,383.911,561.819],["BLH-TXT1-5",350.77,553.563,383.911,553.563],["BLH-TXT1-5",393.913,567.489,393.913,566.02],["BLH-TXT1-5",393.07,567.825,393.07,565.684],["BLH-TXT1-5",392.227,568.16,392.227,565.349],["BLH-TXT1-5",391.385,567.825,391.385,565.684],["BLH-TXT1-5",390.542,567.489,390.542,566.02],["BLH2",27.857,495.388,-35.67,495.388],["BLH-TXT1-5",-80.259,581.383,-42.018,581.383],["BLH-TXT1-5",-80.259,581.383,-80.259,543.142],["BLH-TXT1-5",-80.259,543.142,-79.892,543.142],["BLH-TXT1-5",-79.892,581.015,-79.892,543.142],["BLH-TXT1-5",-79.892,581.015,-42.386,581.015],["BLH-TXT1-5",-79.892,581.015,-80.259,581.383],["BLH-TXT1-5",-42.018,581.383,-42.018,543.142],["BLH-TXT1-5",-42.018,543.142,-42.386,543.142],["BLH-TXT1-5",-42.386,581.015,-42.386,543.142],["BLH-TXT1-5",-42.386,581.015,-42.018,581.383],["BLH-TXT1-5",-79.8,580.924,-61.185,580.924],["BLH-TXT1-5",-79.8,580.924,-79.8,543.326],["BLH-TXT1-5",-79.8,543.326,-61.185,543.326],["BLH-TXT1-5",-78.393,579.516,-78.393,543.326],["BLH-TXT1-5",-78.393,579.516,-62.316,579.516],["BLH-TXT1-5",-78.393,579.516,-79.8,580.924],["BLH-TXT1-5",-61.185,580.924,-61.185,543.326],["BLH-TXT1-5",-62.316,579.516,-62.316,562.73],["BLH-TXT1-5",-62.316,579.516,-61.185,580.924],["BLH-TXT1-5",-78.393,545.941,-62.316,545.941],["BLH-TXT1-5",-63.326,550.974,-62.867,550.974],["BLH-TXT1-5",-63.326,566.27,-63.326,550.974],["BLH-TXT1-5",-62.867,566.27,-62.867,550.974],["BLH-TXT1-5",-63.326,566.27,-62.867,566.27],["BLH-TXT1-5",-42.477,543.326,-61.093,543.326],["BLH-TXT1-5",-61.093,580.924,-61.093,543.326],["BLH-TXT1-5",-59.961,579.516,-59.961,562.73],["BLH-TXT1-5",-43.885,545.941,-59.961,545.941],["BLH-TXT1-5",-58.951,550.974,-59.41,550.974],["BLH-TXT1-5",-58.951,566.27,-58.951,550.974],["BLH-TXT1-5",-59.41,566.27,-59.41,550.974],["BLH-TXT1-5",-42.477,580.924,-61.093,580.924],["BLH-TXT1-5",-42.477,580.924,-42.477,543.326],["BLH-TXT1-5",-43.885,579.516,-43.885,543.326],["BLH-TXT1-5",-43.885,579.516,-59.961,579.516],["BLH-TXT1-5",-43.885,579.516,-42.477,580.924],["BLH-TXT1-5",-59.961,579.516,-61.093,580.924],["BLH-TXT1-5",-58.951,566.27,-59.41,566.27],["BLH-TXT1-5",-62.867,554.82,-62.018,554.82],["BLH-TXT1-5",-62.867,554.514,-62.018,554.514],["BLH-TXT1-5",-62.867,562.424,-62.018,562.424],["BLH-TXT1-5",-62.867,562.73,-62.018,562.73],["BLH-TXT1-5",-59.41,554.82,-60.259,554.82],["BLH-TXT1-5",-59.41,554.514,-60.259,554.514],["BLH-TXT1-5",-59.41,562.424,-60.259,562.424],["BLH-TXT1-5",-59.41,562.73,-60.259,562.73],["BLH-TXT1-5",-62.316,562.424,-62.316,554.82],["BLH-TXT1-5",-59.961,562.424,-59.961,554.82],["BLH-TXT1-5",-62.316,554.514,-62.316,543.326],["BLH-TXT1-5",-59.961,554.514,-59.961,543.326],["BLH-TXT1-5",393.913,549.313,393.913,547.844],["BLH-TXT1-5",393.07,549.649,393.07,547.508],["BLH-TXT1-5",392.227,549.984,392.227,547.173],["BLH-TXT1-5",391.385,549.649,391.385,547.508],["BLH-TXT1-5",390.542,549.313,390.542,547.844],["BLH-2",230.638,-58.078,421.043,-58.078],["BLH-2",230.638,-74.538,421.043,-74.538],["BLH-2",-89.389,4.816,421.043,4.816],["BLH-2",-89.389,-12.011,1.043,-12.011],["BLH-2",1.043,-12.011,135.044,-12.011],["BLH-2",-89.794,-42.357,421.043,-42.357],["BLH-2",-89.389,50.816,421.043,50.816],["BLH-4",421.043,539.043,-89.795,539.043],["BLH-4",-89.795,-88.791,421.043,-88.791],["BLH-4",230.638,4.815,230.638,-88.791],["BLH-4",136.043,50.815,136.043,-42.358],["BLH-4",-50.957,4.815,-50.957,-42.358],["BLH-4",-6.957,4.815,-6.957,-42.358],["BLH-4",39.043,4.815,39.043,-42.358],["BLH-4",276.638,50.815,276.638,4.815],["BLH-4",-43.18,-43.12,-43.18,-88.791],["BLH-4",-6.957,-43.12,-6.957,-88.791],["BLH-4",-25.016,-43.12,-25.016,-88.791],["BLH-4",8.83,-42.358,8.83,-87.973],["BLH-4",-85.172,-60.106,-79.943,-54.002],["BLH-4",-85.172,-60.106,-88.275,-57.447],["BLH-3",61,33.4,105,33.4],["BLH-3",15,9.5,75,9.5]],"T":[["BLH-5","romans",8,64.47,36.365,64.47,36.365,0,0,1,"5280",null,"price"],["BLH-4","romans",7.772,275.536,489.184,275.536,489.184,0,0,1,"054-2248466",null,"phone"],["BLH2","TECHNO1",5.592,399.653,503.696,399.653,503.696,0,0,1,"לכבוד:",null,null],["BLH2","TECHNO1",5.592,400.16,487.269,400.16,487.269,0,0,1,"טל':",null,null],["BLH2","TECHNO1",5.592,72.101,471.45,72.101,471.45,0,0,1,"איש קשר:",null,null],["BLH2","TECHNO1",5.592,399.727,471.482,399.727,471.482,0,0,1,"אימייל:",null,null],["BLH-TXT1-5","romans",2.124,357.606,564.467,358.466,565.529,4,0,1,"1",null,null],["BLH-TXT1-5","romans",2.124,373.901,564.462,374.912,565.524,4,0,1,"2",null,null],["BLH-TXT1-5","romans",2.124,373.85,547.891,374.912,548.953,4,0,1,"6",null,null],["BLH-TXT1-5","romans",1.214,394.9,562.64,395.391,563.247,4,0,1,"1",null,null],["BLH-TXT1-5","romans",1.214,394.784,551.528,395.391,552.135,4,0,1,"6",null,null],["BLH2","TECHNO1",5.592,57.764,496.002,57.764,496.002,0,0,1,"תאריך:",null,null],["BLH-5","NATA",7.116,307.348,593.412,307.348,593.412,0,0,1,"INDUSTRIES LTD",null,null],["BLH-8","romans",12.097,180.778,593.412,180.778,593.412,0,0,1,"A. BLEICHER",30,null],["BLH-5","TECHNO1",7.827,51.798,593.838,51.798,593.838,0,0,1.1,"תעשיות בע\"מ",null,null],["BLH-8","KAT",11.894,-35.562,565.81,-35.562,565.81,0,0,1,"מפעלי מתכת לייצור תיבות דואר + אינטרקום, קירות מסך",30,null],["BLH-8","KAT",11.894,-15.201,547.173,-15.201,547.173,0,0,1,"דלתות כניסה, דלתות 4900 ודלתות סטרקטורליות",30,null],["BLH-TXT1-5","romans",2.124,357.454,556.212,358.466,557.274,4,0,1,"3",null,null],["BLH-TXT1-5","romans",2.124,373.85,556.207,374.912,557.269,4,0,1,"4",null,null],["BLH-TXT1-5","romans",2.124,357.454,547.896,358.466,548.958,4,0,1,"5",null,null],["BLH-TXT1-5","romans",1.214,394.813,560.396,395.391,561.003,4,0,1,"2",null,null],["BLH-TXT1-5","romans",1.214,394.813,558.172,395.391,558.779,4,0,1,"3",null,null],["BLH-TXT1-5","romans",1.214,394.784,555.952,395.391,556.559,4,0,1,"4",null,null],["BLH-TXT1-5","romans",1.214,394.813,553.732,395.391,554.339,4,0,1,"5",null,null],["BLH2","TECHNO1",2.42,393.553,-107.552,393.553,-107.552,0,306.06,1,"מכון",null,null],["BLH2","TECHNO1",2.42,384.464,-95.619,384.464,-95.619,0,0,1,"התקנים ",null,null],["BLH2","TECHNO1",2.42,368.778,-97.341,368.778,-97.341,0,60.326,1,"הישראלי ",null,null],["BLH-3","TECHNO1",3.388,381.071,-108.314,381.071,-108.314,0,0,1,"ת\"י",null,null],["BLH2","NATA",1.936,370.627,-112.771,370.627,-112.771,0,0,0.8,"ISO",null,null],["BLH2","NATA",1.936,379.064,-112.771,379.064,-112.771,0,0,0.8,"9002",null,null],["BLH2","TECHNO1",2.42,396.345,-114.014,396.345,-114.014,0,53.94,1,"מערכת",null,null],["BLH2","TECHNO1",2.42,383.235,-126.635,383.235,-126.635,0,0,1,"איכות",null,null],["BLH2","TECHNO1",2.42,367.383,-126.897,367.383,-126.897,0,299.674,1,"מאושרת",null,null],["BLH-3","TECHNO1",6.99,415.908,37.834,415.908,37.834,0,0,1,"אתר/ שם פרויקט :",null,null],["BLH-3","TECHNO1",6.99,271.996,38.104,271.996,38.104,0,0,1,"כמות :",null,null],["BLH-3","TECHNO1",4.033,4.484,-45.191,4.484,-45.191,0,90,1,"שרטט:",null,null],["BLH-3","TECHNO1",3.226,4.484,-66.132,4.484,-66.132,0,90,1,"לודה. ו",null,null],["BLH-3","TECHNO1",4.033,-11.953,-45.191,-11.953,-45.191,0,90,1,"בודק:",null,null],["BLH-3","TECHNO1",4.033,-30.807,-45.191,-30.807,-45.191,0,90,1,"אישור:",null,null],["BLH-3","TECHNO1",3.226,-12.678,-66.132,-12.678,-66.132,0,90,1,"יוסי",null,null],["BLH-3","TECHNO1",3.226,-31.533,-66.132,-31.533,-66.132,0,90,1,"רפי",null,null],["BLH-3","TECHNO1",4.84,-49.347,-51.586,-49.347,-51.586,0,0,1,"לעיון",null,null],["BLH-3","TECHNO1",4.84,-49.347,-62.01,-49.347,-62.01,0,0,1,"לאישור",null,null],["BLH-3","TECHNO1",4.84,-49.347,-73.592,-49.347,-73.592,0,0,1,"למכרז",null,null],["BLH-3","TECHNO1",4.84,-49.347,-83.63,-49.347,-83.63,0,0,1,"לבצוע",null,null],["BLH2","TECHNO1",3.764,-44.082,-112.294,-44.082,-112.294,0,0,1,"בלייכר",null,null],["BLH2","TECHNO1",3.764,-48.922,-102.819,-48.922,-102.819,0,0,1,"בלי",null,null],["BLH2","TECHNO1",2.957,-42.534,-119.836,-42.534,-119.836,0,0,1,"אין כניסה",null,null],["BLH-3","TECHNO1",5.377,317.058,-101.505,165.624,-98.834,4,0,1,"רחוב החופר 43, אזור התעשיה חולון 0785885 טל' רב קווי: 3017655-30",null,null],["BLH-3","TECHNO1",5.377,307.072,-113.537,165.373,-110.784,4,0,1,"פקס: מח' תיבות דואר 4017655-30  מח' דלתות כניסה 8994955-30",null,null],["BLH-3","TECHNO1",5.377,312.239,-123.902,312.239,-123.902,0,0,1,"אתר באינטרנט: ",null,null],["BLH-3","romans",5.377,166.813,-123.902,166.813,-123.902,0,0,1,"www.a-bleicher.co.il",null,null],["BLH-3","TECHNO1",6.184,59.299,-123.902,59.299,-123.902,0,0,1,":liam-E",null,null],["BLH-3","romans",5.322,61.281,-123.888,61.281,-123.888,0,0,1,"mailbox@a-bleicher.co.il",null,null],["BLH-3","TECHNO1",5.377,30.147,-7.941,30.147,-7.941,0,0,1,"פתיחה",null,null],["BLH-3","TECHNO1",5.377,-13.548,-7.719,-13.548,-7.719,0,0,1,"מידות",null,null],["BLH-4","TECHNO1",5.581,415.951,-38.477,415.951,-38.477,0,0,1,"הערות:",null,null],["BLH-3","TECHNO1",4,418.503,-87.259,418.503,-87.259,0,0,1,"העסקה, יתרת התשלום במועד התקנה/ איסוף",null,null],["BLH-3","TECHNO1",4,418.905,-56.769,418.905,-56.769,0,0,1,"-ההצעה תקפה ל03 יום",null,null],["BLH-3","TECHNO1",4,419.048,-73.057,419.048,-73.057,0,0,1,"-פתיחת ההזמנה מותנית בתשלום מקדמה של %05 מסכום ",null,null],["BLH-8","TECHNO1",12.097,151.748,593.412,151.748,593.412,0,0,1,"א. בלייכר",30,null],["BLH-4","romans",7.772,-77.068,-9.351,-77.068,-9.351,0,0,1,"RAL ",null,null],["BLH-3","TECHNO1",5.377,115.367,-6.799,115.367,-6.799,0,0,1,"מקום",null,null],["BLH-3","TECHNO1",5.377,89.598,-7.01,89.598,-7.01,0,0,1,"תיבות",null,null],["BLH-3","TECHNO1",5.377,221.265,-38.501,221.265,-38.501,0,0,1,"תיבות: אלומיניום",null,null],["BLH-3","TECHNO1",4,187.058,-54.513,187.058,-54.513,0,0,1,"*אין תיבות ואינטרקום אטומים למים",null,null],["BLH-3","TECHNO1",4,206.347,-70.383,206.347,-70.383,0,0,1,"* זכויות הפרטים והתוכניות שמורות, ואין להשתמש בהם ",null,null],["BLH-3","TECHNO1",4,183.96,-84.404,183.96,-84.404,0,0,1,"ללא אישור חב' א' בלייכר תעשיות בע\"מ",null,null],["BLH-4","TECHNO1",6.5,128.706,37.246,128.706,37.246,0,0,1,"מחיר :",null,null],["BLH-4","TECHNO1",5.5,58.369,36.375,58.369,36.375,0,0,1,"ש\"ח + מע\"מ",null,null],["BLH-4","romans",6.453,-36.723,498.001,-4.921,500.766,4,0,1,"11/11/2026",null,"date"],["BLH-4","TECHNO1",6.5,128.618,13.34,128.618,13.34,0,0,1,"הובלה והתקנה :",null,null],["BLH-5","TECHNO1",7.259,415.703,23.441,415.703,23.441,0,0,1,"יעקוב רוזן 6 רמת גן",null,"proj"],["BLH-4","TECHNO1",6.5,272.193,23.179,272.193,23.179,0,0,1,"42 תאים",null,"qty"],["BLH-5","TECHNO1",6.416,20.725,475.438,20.725,475.438,0,0,1,"דורון עברי",null,"contact"],["BLH-5","TECHNO1",7.259,115.383,-29.112,115.383,-29.112,0,0,1,"על הקיר",null,"mount"],["BLH-4","romans",7.772,228.915,473.498,228.915,473.498,0,0,1,"doron@accountants.co.il",null,"email"],["BLH-5","romans",8,18.045,12.459,18.045,12.459,0,0,1,"1200",null,"inst"],["BLH-4","TECHNO1",5.5,11.944,12.469,11.944,12.469,0,0,1,"ש\"ח + מע\"מ",null,null],["BLH-5","TECHNO1",6.416,365.88,506.924,365.88,506.924,0,0,1,"דורון עברי",null,"cust"],["BLH-5","TECHNO1",7.259,-64.005,-29.112,-64.005,-29.112,0,0,1,"?",null,"ral"]],"A":[["BLH-TXT1-5",-60.494,556.426,0.327,286.973,253.027],["BLH-TXT1-5",-60.494,555.894,0.24,113.458,66.542],["BLH-TXT1-5",-62.018,554.667,0.153,270,90],["BLH-TXT1-5",-62.018,562.577,0.153,270,90],["BLH-TXT1-5",-60.259,554.667,0.153,90,270],["BLH-TXT1-5",-60.259,562.577,0.153,90,270]],"C":[["BLH-3",377.659,-110.165,13.362],["BLH-3",377.514,-110.29,10.174],["BLH-4",-85.171,-48.805,1.835],["BLH-4",-85.171,-60.105,1.835],["BLH-4",-85.171,-82.401,1.835],["BLH-4",-85.171,-71.939,1.835],["BLH-3",-53.726,-109.244,16.881]],"P":[["BLH-TXT1-5",1,[390.542,562.795,393.913,562.795,393.913,563.497,390.542,563.497]],["BLH-TXT1-5",1,[390.542,560.561,393.913,560.561,393.913,561.264,390.542,561.264]],["BLH-TXT1-5",1,[390.542,558.338,393.913,558.338,393.913,559.04,390.542,559.04]],["BLH-TXT1-5",1,[390.542,556.117,393.913,556.117,393.913,556.819,390.542,556.819]],["BLH-TXT1-5",1,[390.542,553.897,393.913,553.897,393.913,554.599,390.542,554.599]],["BLH-TXT1-5",1,[390.542,551.682,393.913,551.682,393.913,552.384,390.542,552.384]],["BLH-3",1,[-65.863,-106.726,-42.737,-106.726,-42.737,-113.81,-65.863,-113.81]],["BLH-4",1,[-89.794,-129.392,-89.794,587.515,421.043,587.515,421.043,-129.392]]]};
@@ -155,7 +165,7 @@ const LC={"BLH-3":3,"BLH-4":2,"BLH-5":4,"BLH-8":11,"BLH2":6,"BLH-2":6,"BLH-TXT1-
 /* ===== הגדרות הציור =====
    יחידת שרטוט = ס"מ-דף. הדף (A4) הוא 511x716 יחידות. כל המידות של התיבות באות במ"מ אמיתיים ומוכפלות בקנה מידה s (יחידות למ"מ).
    S0 = קנה המידה "הרגיל" (כמו בתבנית המקורית); הוא קטן אוטומטית כשהתיבות לא נכנסות. */
-const S0=43.07/280,RIGHT=318.78,YMIN=62,YMAX=462,GAP=8,TH=7.2,AS=8;
+const S0=43.07/280,RIGHT=318.78,YMIN=62,YMAX=462,GAP=8,TH=7.2,AS=8,DTO=5.8;   // DTO = מרחק מרכז מספר המידה מקו המידה (גובה הספרות 7.2: 3.6 חצי גובה + רווח)
 /* ===== הנתונים מ-MAILBOX_v2.LSP של שיר (מ"מ): תא 260x115, מרחק בין עמודות 280.
    רוחב = wc + 280*עמודות ; גובה = hc + ph*שורות ; mx,my = שוליים משמאל ומלמטה עד הגריד ; ph = מרחק בין שורות ===== */
 // עמודים כמו בקובץ Drawing7: חתך קדמי (שני קווים אנכיים) + ציר קו-נקודה אדום + לוחית בסיס + קו קרקע. רוחב/לוחית/עובי/קרקע במ"מ.
@@ -168,6 +178,7 @@ const FORM={
   niche:{n:"בנישה",wc:20,hc:42,ph:115,mx:10,my:21},
   showcase:{n:"ויטרינה",wc:20,hc:40,ph:123,mx:10,my:20},
   detail:{n:"תיבה מפורטת",wc:40,hc:90,ph:150,mx:20,my:20,px:280,cw:260,ch:132,detail:1},   // כמו התיבה הכפולה 3960x1140 ב-Drawing7: 14 עמודות x 7 שורות, בכל תא פס חריץ מקווקו, מנעול וידית
+  phone:{n:"תיבת טלפונים סלולריים",wc:40,hc:90,ph:120,mx:20,my:20,px:123,cw:123,ch:100,dpt:200,phone:1},   // נמדד מ-tel-exapels10.dwg של שיר: רוחב=40+123*עמודות, גובה=90+120*שורות, תא 123x100, עומק 200, פס כותרת למעלה; מחיר לתא בנפרד
   small:{n:"תאים קטנים",wc:24,hc:30,ph:96,mx:12,my:15,px:125,cw:115,ch:88}};   // תיבה צפופה כמו 2274x1640 ב-Drawing7: 18 עמודות x 10 שורות. px/cw/ch = מרחק בין תאים / רוחב תא / גובה תא (ברירת מחדל 280/260/115)
 let $=id=>document.getElementById(id);   // let: withSheet() מחליף אותו זמנית כדי לבנות גיליון אחר בלי לגעת ב-DOM
 const PAL=["ועד","ד.חוזר","אשפתון","נגישות","בקטון","חנות 1","חנות 2"];let tool=PAL[0];let lab={};
@@ -198,9 +209,30 @@ const XF={open:{x:30.147,y:-29.112,j:0},dims:{x:-29,y:-29.112,j:1}};
 const getTp=k=>tpos[k]||(tpos[k]={dx:0,dy:0,center:(String(k).startsWith("free:")||k==="stitle")?1:0});
 const nzf=x=>{const n=parseFloat(x);return isNaN(n)?0:n};
 // אזור כל שדה מילוי [שמאל,ימין] (נמדד מהקו התחתון / המפרידים בתבנית): ליישור ימין / שמאל בתוך השדה (tpos.al = 2 ימין, 3 שמאל)
-const SLOT={price:[61,105],phone:[274,369],date:[-35.7,27.9],contact:[-35.4,23],email:[228.6,369],cust:[273.5,369],inst:[15,75],proj:[279,416],qty:[139,272],mount:[42,134],ral:[-85,-52]},SLOT_PAD=1.5;
+/* SLOT = אזור הטקסט בפועל, לא הקו התחתון: מסתיים לפני התווית שלידו (מחיר/הובלה/כמות/פרויקט: התווית מימין, ב-CAD רחבה כ-30/72/32/90 יחידות). מדוד מצילום ה-CAD: ":" של "מחיר :" ישב על הספרה האחרונה כשהאזור היה עד 105 */
+const SLOT={price:[61,96],phone:[274,369],date:[-35.7,27.9],contact:[-35.4,23],email:[228.6,369],cust:[273.5,366],inst:[15,54],proj:[279,330],qty:[139,238],mount:[42,134],ral:[-85,-52]},SLOT_PAD=1.5;
 // רוחב טקסט בפונט ה-SHX (כמו שהתצוגה מציירת אותו). TECHNO1 מימין לשמאל: נקודת ההכנסה בקצה הימני; romans: בקצה השמאלי
 const textW=(st,raw,h)=>{const F=SHX[st];if(!F)return null;let w=0;for(const ch of raw){const g=F.g[cp1255(ch)];w+=g?g[0]:12}return w*h/F.cap*SHX_W};
+/* CADW: ב-GstarCAD הטקסט יוצא רחב בכ-10% ממה שהתצוגה מחשבת (נמדד מצילומי ה-CAD: תווית "מחיר :" 30 מול 27, מספר טלפון 93 מול 91). שדות שורה אחת מתכווצים לפי הרוחב הזה כדי שלא ייגעו בתווית */
+const CADW=1.1;
+/* תווית של שדה מילוי: הקצה השמאלי שלה (כולל הגדלת "גודל טקסט" בבלוק העליון והרוחב ב-CAD). ערך שורה אחת חייב להסתיים לפני הנקודה הזאת */
+const LABEL_OF={cust:"לכבוד:",phone:"טל':",email:"אימייל:",contact:"איש קשר:",date:"תאריך:",price:"מחיר :",inst:"הובלה והתקנה :"};
+function labelLeft(k){const nm=LABEL_OF[k];if(!nm)return null;const t=ST.T.find(t=>!t[12]&&rawOf(t[1],t[10]).trim()===nm);if(!t)return null;
+  const g=t[4]>400&&t[4]<520&&t[0]!=="BLH-TXT1-5"&&t[2]<9?(parseFloat($("tsz").value)||1):1;return t[3]-(textW(t[1],t[10],t[2]*g)||0)*CADW}
+/* טקסט ארוך שגולש מהמשבצת: קודם מקטינים, ובתאי הטבלה (WRAP) גם שוברים ל-2-3 שורות. מחזיר {lines,f} (f = מקדם הקטנה) או null אם נכנס */
+const WRAP={mount:1,qty:1,ral:1},FIT_MIN=.4;
+function fitField(k,st,txt,h){const sl=k==="inst"&&instMode()!=="price"?[20,INST_X+SLOT_PAD]:SLOT[k];if(!sl||!txt)return null;
+  const lim=labelLeft(k),end=lim==null?sl[1]:Math.min(sl[1],lim-SLOT_PAD),sz=(tpos[k]&&tpos[k].sz)||1,avail0=end-sl[0]-2*SLOT_PAD,avail=k==="date"&&lim!=null?Math.min(avail0,2*(lim-SLOT_PAD-SLOTC.date)):avail0,cons=WRAP[k]?1:CADW,W=t=>(textW(st,rawOf(st,t),h*sz)||0)*cons,w0=textW(st,rawOf(st,txt),h*sz)==null?null:W(txt);   /* cons: רוחב שמרני (בלי מקדם ה-0.8 של התצוגה) לשדות שורה אחת - ב-CAD של המשתמש הטקסט יצא רחב יותר ונגע בתווית שלידו */
+  if(w0==null||w0<=avail)return null;
+  if(!WRAP[k])return{lines:[txt],f:Math.max(FIT_MIN,avail/w0)};
+  const words=txt.split(" ").filter(Boolean);if(words.length<2)return{lines:[txt],f:Math.max(FIT_MIN,avail/w0)};
+  let best=null;
+  for(let n=2;n<=Math.min(3,words.length);n++){let bn=null;   // כל חלוקות המילים ל-n שורות; בוחרים את זו שהשורה הרחבה בה הכי צרה
+    const rec=(start,left,acc)=>{if(left===1){const L=[...acc,words.slice(start).join(" ")],m=Math.max(...L.map(W));if(!bn||m<bn.m)bn={L,m};return}
+      for(let e=start+1;e<=words.length-left+1;e++)rec(e,left-1,[...acc,words.slice(start,e).join(" ")])};
+    rec(0,n,[]);const f=Math.min(1,avail/bn.m);best={lines:bn.L,f:Math.max(FIT_MIN,f)};if(f>=.8)break}
+  best.f=Math.max(FIT_MIN,Math.min(best.f,22/(1.3*best.lines.length*h*sz)));   // גובה כל השורות ביחד לא יותר מגובה תא הטבלה (~22)
+  return best}
 function alignedX(k,st,raw,h){const tp=k&&tpos[k],sl=k==="inst"&&instMode()!=="price"?[20,INST_X+SLOT_PAD]:SLOT[k];   /* הובלה והתקנה כטקסט: האזור נגמר לפני התווית "הובלה והתקנה:" */if(!tp||!(tp.al>=2)||!sl)return null;
   const W=textW(st,raw,h*(tp.sz||1));if(W==null)return null;
   const rtl=st==="TECHNO1",L=sl[0]+SLOT_PAD,R=sl[1]-SLOT_PAD;
@@ -229,6 +261,7 @@ const MNTS=[
   {id:'s2c',lbl:'שני עמודים + גגון',mount:'שני עמודים + גגון',posts:2,canopy:true,form:'wall'},
   {id:'s3',lbl:'שלושה עמודים',mount:'על שלושה עמודים',posts:3,canopy:false,form:'wall'},
   {id:'s3c',lbl:'שלושה עמודים + גגון',mount:'שלושה עמודים + גגון',posts:3,canopy:true,form:'wall'},
+  {id:'phone',lbl:'תיבת טלפונים סלולריים (איסוף ממפעלנו כברירת מחדל)',mount:'על הקיר',posts:0,canopy:false,form:'phone'},
   {id:'detail',lbl:'תיבה מפורטת (תאים עם חריץ, מנעול וידית)',mount:'על הקיר (תיבה מפורטת)',posts:0,canopy:false,form:'detail'},
   {id:'smallwall',lbl:'תאים קטנים - על הקיר',mount:'על הקיר (תאים קטנים)',posts:0,canopy:false,form:'small'},
   {id:'smallplinth',lbl:'תאים קטנים - על מסד',mount:'על מסד (תאים קטנים)',posts:0,canopy:false,form:'small',xm:'plinth'},
@@ -243,10 +276,13 @@ const boxM=i=>mntById($("mt"+i)?$("mt"+i).value:mnt.id);
 function showPost(i){const m=boxM(i);
   $('xmw'+i).style.display=m.xm?'block':'none';if(m.xm){$('xml'+i).textContent=XM[m.xm].lbl;if($('xm'+i).value==="")$('xm'+i).value=XM[m.xm].def}
   $('pp'+i).style.display=m.posts?'block':'none';$('pl1_'+i).style.display=m.posts===1?'block':'none';$('pl2_'+i).style.display=m.posts>=2?'block':'none';$('pl3_'+i).style.display=m.posts===3?'block':'none'}
+let regUser=false,regAuto=false;   // regUser = השתמש ידנית בבחירת ההובלה: מאז לא דורסים
+function syncPhoneReg(){if(regUser||!BX.some(i=>boxM(i).form==="phone")||$("p_reg").value==="pickup")return;regAuto=true;setSel($("p_reg"),"pickup");regAuto=false}   // תיבות טלפונים כמעט תמיד איסוף ממפעלנו: ברירת מחדל, אפשר לשנות
+function setMountAll(m){mnt=m;BX.forEach(i=>{$('mt'+i).value=m.id;showPost(i)});syncPhoneReg();renderMntBtns();refresh()}   // נקודה אחת: כפתורי הכרטיס והבורר שעל המסך
 function renderMntBtns(){
   const p=$('mnt_btns');if(!p)return;p.innerHTML='';
   MNTS.forEach(m=>{const b=document.createElement('button');b.className='pb'+(m===mnt?' sel':'');b.textContent=m.lbl;
-    b.onclick=()=>{mnt=m;BX.forEach(i=>{$('mt'+i).value=m.id;showPost(i)});renderMntBtns();refresh()};p.appendChild(b)});
+    b.onclick=()=>setMountAll(m);p.appendChild(b)});
 }
 // גובה עמוד במ"מ: שדה ריק/לא-מספר = 1000 (ברירת מחדל), 0 = בלי עמוד (לא להפוך ל-1000)
 const postMm=id=>{const n=parseFloat($(id).value);return isNaN(n)?1000:Math.max(0,n)};
@@ -260,14 +296,23 @@ const gridDims=i=>({c:Math.min(40,Math.max(1,parseInt($("c"+i).value)||1)),r:Mat
 function autoDims(){BX.forEach(i=>{const f=FORM[boxM(i).form],{c,r}=gridDims(i);
   if(!dirty["w"+i])$("w"+i).value=f.wc+(f.px||PITCHX)*c;
   if(!dirty["h"+i])$("h"+i).value=f.hc+f.ph*r+(boxM(i).xm==="plinth"?xmOf(i):0);
+  $("d"+i).placeholder=String(f.dpt||DEPTH0);   // עומק: ריק = ברירת המחדל של סוג התיבה (360, ובתיבת טלפונים 200)
   $("wh"+i).textContent=(dirty["w"+i]||dirty["h"+i])?"מידות שהוזנו ידנית":"מחושב אוטומטית (נוסחת "+f.n+")"})}
 
 /* ---------- פריסה: מה גודל כל אופציה, ואיזה קנה מידה נכנס לדף ---------- */
-function optGeom(o){const f=FORM[o.m.form],W=num(o.Wv,f.wc+(f.px||PITCHX)*o.c),H=num(o.Hv,f.hc+f.ph*o.r),D=num(o.Dv,DEPTH0);
+function optGeom(o){const f=FORM[o.m.form],W=num(o.Wv,f.wc+(f.px||PITCHX)*o.c),H=num(o.Hv,f.hc+f.ph*o.r),D=num(o.Dv,f.dpt||DEPTH0);
   return{f,W,H,D,dx:D*0.5,dy:D*0.2886751346}}   // היטל 30 מעלות כמו ב-MBOX.LSP
 const XLf=()=>6.416*(parseFloat($("tsz").value)||1)*1.3;   // מרווח שורות מעל האופציה (לפי גודל הטקסט)
-function ext(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,pm=postsMax(o),down=Math.max(o.m.posts&&pm>0?pm*s+3:0,o.m.xm==='legs'?o.xm*s+3:0,o.members&&o.members.length>1?14:0),up=Math.max(18+cH,g.dy*s+12)+(o.ox||[]).length*XLf();
-  return{up,down,total:up+g.H*s+down}}
+/* תיבה צרה: מידת הרוחב, מידת העומק (באלכסון) וכותרת התיבה נופלות אחת על השנייה. מרימים את מידת הרוחב ואת הכותרת רק כשיש התנגשות; הכול מחושב מאותו מקום (ext + drawOption) */
+const narrowDepth=(o,s)=>{const g=o.g,dxu=g.dx*s,Ws=g.W*s,wd=String(o.Wv||g.W).length*TH*.8;return !o.hideL&&Math.abs(Ws/2-(dxu/2-7))<wd/2+18};   // תיבה צרה: מידת העומק (למעלה-שמאל) ומידת הרוחב נופלות זו על זו
+const depthPos=(o,s)=>o.dp==="tl"||o.dp==="br"||o.dp==="bl"?o.dp:(narrowDepth(o,s)?"br":"tl");
+function topClash(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,dxu=g.dx*s,Ws=g.W*s,wd=String(o.Wv||g.W).length*TH*.8;
+  const wdR=!o.hideL&&depthPos(o,s)==="tl"&&narrowDepth(o,s),yd=(wdR?g.dy*s+o.dpo*.866+9:7.94)+cH;   // מורמת מעל כל מידת העומק האלכסונית (קצה עליון + הטקסט שלה)
+  const nm=o.ot||((o.cnt?"תיבה ":"אופציה ")+LET[kindIdx(o.i)]),stN=heb(nm)?"TECHNO1":"romans",wN=textW(stN,rawOf(stN,nm),6.416*(parseFloat($("tsz").value)||1))||30;
+  const titleR=wN>dxu+Ws/2-wd/2-13;   // הכותרת (צמודה לקצה הימני) מגיעה עד למספר הרוחב
+  return{wdR,titleR,yd,oy:titleR?yd+TH+3:g.dy*s+4.5,up:Math.max(18+cH,g.dy*s+12,wdR?yd+TH+2:0,titleR?yd+TH+3+6.5+2:0)}}
+function ext(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,pm=postsMax(o),down0=Math.max(depthPos(o,s)==="br"||depthPos(o,s)==="bl"?o.dpo*.866+10:0,o.m.posts&&pm>0?pm*s+3:0,o.m.xm==='legs'?o.xm*s+3:0,o.members&&o.members.length>1?14:0),jx=o.members&&o.members.length>1?9:0,down=down0+(o.wb?12+jx:0),up=topClash(o,s).up+(o.ox||[]).length*XLf();
+  return{up,down,down0,jx,total:up+g.H*s+down}}
 // גובה שורה של תיבות (תיבות באותה שורה מיושרות בתחתית): החלק שמתחת לקו הבסיס + החלק שמעליו
 function rowExt(r,s){let d=0,u=0;r.forEach(o=>{const e=ext(o,s);d=Math.max(d,e.down);u=Math.max(u,o.g.H*s+e.up)});return{down:d,total:d+u}}
 function fitScale(rows){
@@ -294,7 +339,7 @@ function placeLayout(opts,sFix){
 /* ---------- הזזת תיבות בעכבר: תיבה לא יכולה לשבת על תיבה אחרת, היא נדחפת הצידה למקום הפנוי הקרוב ביותר ----------
    boxBBox = המלבן שתיבה תופסת (חזית+עומק+גגון+עמודים+מקום למידות) יחסית לנקודת העיגון שלה (xR,yB). PG = השטח שבין הכותרת לטבלה. */
 const PG={x0:-88,x1:420,y0:53,y1:468};
-function boxBBox(o,s){const e=ext(o,s);return{l:-(o.g.W+o.g.dx)*s-(o.m.canopy?CANOPY_OVH*s:0)-16,r:0,b:-e.down,t:o.g.H*s+e.up}}
+function boxBBox(o,s){const e=ext(o,s);return{l:-(o.g.W+o.g.dx)*s-(o.m.canopy?CANOPY_OVH*s:0)-16,r:Math.max(o.hr&&!o.hideR?18:0,depthPos(o,s)==="br"?o.dpo*.5+8:0),b:-e.down,t:o.g.H*s+e.up}}
 const rectOf=(o,s,x,y)=>{const q=boxBBox(o,s);return{x0:x+q.l,x1:x+q.r,y0:y+q.b,y1:y+q.t}};
 const rectsHit=(a,c)=>a.x0<c.x1-.01&&c.x0<a.x1-.01&&a.y0<c.y1-.01&&c.y0<a.y1-.01;
 // המקום החוקי (בתוך הדף ובלי חפיפה) הקרוב ביותר ל-(x,y). המועמדים: המקום הרצוי, וצמוד לכל תיבה אחרת / לקצוות הדף בכל ציר
@@ -325,7 +370,7 @@ function build(){
   const opts=[];
   BX.forEach(i=>{if(!$("on"+i).checked)return;const{c,r}=gridDims(i);
     const o={i,c,r,m:boxM(i),L:BX.indexOf(i),Wv:v("w"+i),Hv:v("h"+i),Dv:v("d"+i),s:+v("s"+i)||1,lab:lab[i],ot:v("ot"+i).trim(),ox:v("ox"+i).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
-      ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i),pmx:postMm("pmx"+i),pmp:midPos(i),xm:xmOf(i),jn:v("jn"+i)==="1"};o.g=optGeom(o);opts.push(o)});
+      ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i),pmx:postMm("pmx"+i),pmp:midPos(i),xm:xmOf(i),jn:v("jn"+i)==="1",cnt:v("cnt"+i)!=="0",wb:v("wb"+i)==="1",hr:v("hr"+i)==="1",dp:["tl","br","bl"].includes(v("dp"+i))?v("dp"+i):"auto",dpo:Math.min(40,Math.max(4,parseFloat(v("dpo"+i))||9.67))};o.g=optGeom(o);opts.push(o)});
   opts.forEach((o,k)=>{if(o.jn&&k>0){const q=opts[k-1];o.s=q.s+q.c*q.r}});   /* תיבה מחוברת: המספור ממשיך מהתיבה הקודמת כאילו זו תיבה אחת */
   // קנה מידה אחד לכל התיבות: אוטומטי (נכנס לדף) או ידני. הסליידר הרציף משלב בין שני סידורים שכנים
   const pct=parseFloat($("scale").value),manual=pct>0,sMan=S0*Math.min(150,Math.max(10,pct))/100;
@@ -350,21 +395,23 @@ function build(){
   E.s=s;E.fit=opts.length?{s,auto,manual,over:manual&&s>auto*1.005}:null;
   E.boxes=opts;   // לבדיקות: מיקום סופי של כל תיבה (xR,yB,yT,g)
   // טקסטים של התבנית + השדות
-  const cells=opts.reduce((a,o)=>a+o.c*o.r,0);
+  const cells=opts.reduce((a,o)=>a+(o.cnt?o.c*o.r:0),0);
   // סופרים רק תאים מיוחדים שעדיין בתוך הגריד (אחרי הקטנת עמודות/שורות נשארים מפתחות ישנים)
-  const nacc=opts.reduce((a,o)=>a+Object.keys(o.lab).filter(k=>{const[b,c]=k.split(",").map(Number);return b<o.r&&c<o.c}).length,0);
+  const nacc=opts.reduce((a,o)=>a+(!o.cnt?0:Object.keys(o.lab).filter(k=>{const[b,c]=k.split(",").map(Number);return b<o.r&&c<o.c}).length),0);
   const val={date:v("date"),phone:v("phone"),cust:v("cust"),contact:v("contact"),email:v("email"),proj:v("proj"),
     price:v("price"),inst:instMode()==="price"?v("inst"):INST_TXT[instMode()],mount:[...new Set(opts.map(o=>o.m.mount))].join(" / ")||(BX.length?mnt.mount:""),ral:v("ral"),qty:v("qty")||(!BX.length?"":(cells-nacc)+" תאים"+(nacc?("+ "+nacc+" נלווים"):""))};
   // טקסט שמגדילים לפי "גודל טקסט": כל מה שבגוף הדף. לא נוגעים בכותרת העליונה, בחותמות ובטבלת האישורים (צפופים).
-  const grow=t=>t[4]<520&&t[0]!=="BLH-TXT1-5"&&t[2]<9&&!(t[4]<-30&&t[3]<12)&&!(t[4]<-90&&t[3]>360);
+  const grow=t=>t[4]>400&&t[4]<520&&t[0]!=="BLH-TXT1-5"&&t[2]<9;   // גודל הטקסט הכללי חל רק על בלוק הפרטים העליון (לכבוד, טל', תאריך...). טבלת התחתית (מחיר, הובלה, מקום תיבות, הערות) נשארת בגודל התבנית של שיר - בגודל 125% היא גלשה ונכנסה אחת בתוך השנייה ב-CAD
   const im=instMode();
   ST.T.forEach(t=>{let s2=t[10],raw=t[10];
     if(im!=="price"&&!t[12]&&((Math.abs(t[3]-INST_UNIT[0])<.01&&Math.abs(t[4]-INST_UNIT[1])<.01)||(Math.abs(t[3]-INST_LABEL[0])<.01&&Math.abs(t[4]-INST_LABEL[1])<.01)))return;   // היחידה "ש"ח + מע"מ" והתווית "הובלה והתקנה :" לא מוצגות כשהשדה הוא טקסט
     const txt=im!=="price"&&t[12]==="inst",st=txt?"TECHNO1":t[1],X0=txt?INST_X:t[3],X5=txt?INST_X:t[5];
     if(t[12]){if(!(t[12] in val))return;const n=val[t[12]];if(n==='')return;s2=n;raw=rawOf(st,n);}
     else s2=rawOf(t[1],s2);  // טקסט התבנית שמור כבר הפוך (raw); לתצוגה מחזירים לסדר רגיל
-    const p=placeText(t[12],X0,t[4],X5,t[6],t[7]),hh=txt?INST_H*TS:t[2]*(grow(t)?TS:1),ax=t[12]?alignedX(t[12],st,raw,hh):null,px=ax!=null?ax+tpos[t[12]].dx:p.x;
-    T(t[0],st,hh,px,p.y,ax!=null?0:p.j,t[8],s2,raw,t[11],t[9],t[12]);E.T[E.T.length-1].ax=ax!=null?px:p.ax;E.T[E.T.length-1].ay=p.ay});
+    const p=placeText(t[12],X0,t[4],X5,t[6],t[7]),hh=txt?INST_H:t[2]*(grow(t)?TS:1),ax=t[12]?alignedX(t[12],st,raw,hh):null,px=ax!=null?ax+tpos[t[12]].dx:p.x;
+    const ft=t[12]&&!txt?fitField(t[12],st,s2,hh):t[12]&&txt?fitField(t[12],st,s2,hh):null,L=ft?ft.lines:[s2],h1=ft?hh*ft.f:hh,lh=h1*((t[12]&&tpos[t[12]]&&tpos[t[12]].sz)||1)*1.3;
+    L.forEach((ln,li)=>{const dy=(L.length-1)/2*lh-li*lh,rw=ft?rawOf(st,ln):raw,ax1=ft?alignedX(t[12],st,rw,h1):ax,px0=ft?(ax1!=null?ax1+tpos[t[12]].dx:p.x):px,lim=t[12]&&st==="TECHNO1"&&ax1==null&&!(tpos[t[12]]&&tpos[t[12]].center)?labelLeft(t[12]):null,dxk=(tpos[t[12]]&&tpos[t[12]].dx)||0,px1=lim==null?px0:px0+Math.min(0,lim-SLOT_PAD-(px0-dxk));   // ערך TECHNO1 (מעוגן בקצה הימני) לא נכנס מתחת לתווית שלידו; כמה שורות: ממורכזות סביב השורה המקורית
+      T(t[0],st,h1,px1,p.y+dy,ax1!=null?0:p.j,t[8],ln,rw,t[11],t[9],t[12]);E.T[E.T.length-1].ax=ax1!=null?px1:p.ax;E.T[E.T.length-1].ay=p.ay+dy})});
   // פתיחה / מידות: עברית ב-TECHNO1, אחרת (למשל "mm" או מספרים) ב-romans
   Object.keys(XF).forEach(k=>{const s=v(k);if(!s)return;const f=XF[k],p=placeText(k,f.x,f.y,f.x,f.y,f.j),st=heb(s)?"TECHNO1":"romans";
     T("BLH-5",st,7.259*TS,p.x,p.y,p.j,0,s,rawOf(st,s),null,1,k);E.T[E.T.length-1].ax=p.ax;E.T[E.T.length-1].ay=p.ay});
@@ -378,7 +425,7 @@ function build(){
   opts.forEach(o=>drawOption(E,o,s,TS));
   U.forEach(u=>{if(!u.members||u.members.length<2)return;   // תיבות מחוברות: מידת האורך הכולל מתחת, כמו 3960 ב-Drawing7
     const A=u.members[0],Z=u.members[u.members.length-1],xr=A.xR-A.g.dx*s,x0=Z.xR-(Z.g.dx+Z.g.W)*s,yB=u.yB,yd=yB-6.23,tot=Math.round(u.members.reduce((a,m)=>a+m.g.W,0));
-    addDim(E,0,[xr,yd],[(x0+xr)/2,yd-4.04],[x0,yB],[xr,yB],0,[[x0,yB-.6,x0,yd-1.5],[xr,yB-.6,xr,yd-1.5],[x0,yd,xr,yd]],[AR(x0,yd,Math.PI),AR(xr,yd,0)],String(tot),0)});
+    addDim(E,0,[xr,yd],[(x0+xr)/2,yd-DTO],[x0,yB],[xr,yB],0,[[x0,yB-.6,x0,yd-1.5],[xr,yB-.6,xr,yd-1.5],[x0,yd,xr,yd]],[AR(x0,yd,Math.PI),AR(xr,yd,0)],String(tot),0)});
   return E;
 }
 
@@ -386,15 +433,15 @@ function build(){
 const AR=(x,y,t)=>{const bx=x-AS*Math.cos(t),by=y-AS*Math.sin(t),nx=-Math.sin(t)*AS/6,ny=Math.cos(t)*AS/6;return[[x,y],[bx+nx,by+ny],[bx-nx,by-ny],[bx-nx,by-ny]]};
 const addDim=(E,typ,def,mid,p13,p14,rot,lines,arr,txt,trot)=>E.D.push({n:"*D"+(E.D.length+1),typ,def,mid,p13,p14,rot,lines,arr,txt,trot});
 // מידה אנכית משמאל לאלמנט שקצהו השמאלי ב-x, מ-yB עד yT
-function dimVert(E,x,yB,yT,txt,key,side=-1){const xd=x+side*6.23;   /* side -1 = משמאל לקו המדוד (כמו תמיד), +1 = מימין */
-  addDim(E,0,[xd,yT],[xd+side*4.04,(yT+yB)/2],[x,yB],[x,yT],90,[[x+side*.6,yB,xd+side*1.5,yB],[x+side*.6,yT,xd+side*1.5,yT],[xd,yB,xd,yT]],[AR(xd,yB,-Math.PI/2),AR(xd,yT,Math.PI/2)],txt,90);E.D[E.D.length-1].k=key}
+function dimVert(E,x,yB,yT,txt,key,side=-1,xo=0){const xd=x+side*(6.23+xo);   /* side -1 = משמאל לקו המדוד (כמו תמיד), +1 = מימין */
+  addDim(E,0,[xd,yT],[xd+side*DTO,(yT+yB)/2],[x,yB],[x,yT],90,[[x+side*.6,yB,xd+side*1.5,yB],[x+side*.6,yT,xd+side*1.5,yT],[xd,yB,xd,yT]],[AR(xd,yB,-Math.PI/2),AR(xd,yT,Math.PI/2)],txt,90);E.D[E.D.length-1].k=key}
 function drawOption(E,o,s,TS){
-  const g=o.g,f=g.f,x0=o.xR-(g.dx+g.W)*s,xr=x0+g.W*s,yB=o.yB,yT=o.yT,dxu=g.dx*s,dyu=g.dy*s;
+  const g=o.g,f=g.f,x0=o.xR-(g.dx+g.W)*s,xr=x0+g.W*s,yB=o.yB,yT=o.yT,dxu=g.dx*s,dyu=g.dy*s,tc=topClash(o,s);
   const PITCHX=f.px||280,CELLW=f.cw||260,CELLH=f.ch||115;   // מידות התא לפי סוג התיבה (בצל על הקבועים הכלליים)
   const L=(ly,a,b,c,d)=>E.L.push({ly,a,b,c,d}),T=(...a)=>addT(E,...a);
   // מסגרת קדמית + קצוות העומק הגלויים בלבד (כמו ב-MBOX.LSP)
   // תיבה מחוברת לשכנה מימין (hideR): הצד הימני שלה צמוד ומוסתר; ולשכנה משמאל (hideL): קו התפר העליון נצייר רק פעם אחת
-  L("BLH-5",x0,yB,xr,yB);if(!o.hideR)L("BLH-5",xr,yB,xr,yT);L("BLH-5",xr,yT,x0,yT);L("BLH-5",x0,yT,x0,yB);
+  if(!f.phone){L("BLH-5",x0,yB,xr,yB);if(!o.hideR)L("BLH-5",xr,yB,xr,yT);L("BLH-5",xr,yT,x0,yT);L("BLH-5",x0,yT,x0,yB)}   // תיבת טלפונים: מסגרת מעוגלת משלה (למטה)
   if(!o.hideR)L("BLH-5",xr+dxu,yB+dyu,xr+dxu,yT+dyu);L("BLH-5",xr+dxu,yT+dyu,x0+dxu,yT+dyu);
   if(!o.hideR)L("BLH-5",xr,yB,xr+dxu,yB+dyu);L("BLH-5",xr,yT,xr+dxu,yT+dyu);if(!o.hideL)L("BLH-5",x0,yT,x0+dxu,yT+dyu);
   if(o.m.xm==='plinth'&&o.xm>0){   // מסד: פס ריק מתחת לתאים עם כיתוב, ושתי רגליות עגולות בפינות התחתונות (כמו ב-Drawing7)
@@ -408,19 +455,22 @@ function drawOption(E,o,s,TS){
     L("BLH-5",xr,yF,xr+dxu,yF+dyu);L("BLH-5",xr+dxu,yF+dyu,xr+dxu,yB+dyu);
     L("BLH-5",x0+t,yF,x0+t+dxu,yF+dyu);L("BLH-5",x0+t+dxu,yF+dyu,x0+t+dxu,yB+dyu);
     const xd0=x0+t,xd1=xr-t,yw=yB-7;   // המידה הפנימית בין הדפנות
-    addDim(E,0,[xd1,yw],[(xd0+xd1)/2,yw-4.04],[xd0,yB],[xd1,yB],0,[[xd0,yB-.6,xd0,yw-1.5],[xd1,yB-.6,xd1,yw-1.5],[xd0,yw,xd1,yw]],[AR(xd0,yw,Math.PI),AR(xd1,yw,0)],String(Math.round(g.W-80)),0)}
+    addDim(E,0,[xd1,yw],[(xd0+xd1)/2,yw-DTO],[xd0,yB],[xd1,yB],0,[[xd0,yB-.6,xd0,yw-1.5],[xd1,yB-.6,xd1,yw-1.5],[xd0,yw,xd1,yw]],[AR(xd0,yw,Math.PI),AR(xd1,yw,0)],String(Math.round(g.W-80)),0)}
+  if(f.phone){   // כותרת "ארון הפקדה לטלפונים סלולריים" בפס שמעל התאים (כמו בקובץ של שיר), בשכבה BLH-2
+    const tx="ארון הפקדה לטלפונים סלולריים",rw=rawOf("TECHNO1",tx),w1=textW("TECHNO1",rw,1)||20,hT=Math.max(1.2,Math.min(6.416*TS,0.9*g.W*s/w1,50*s*0.5)),cxT=(x0+xr)/2,cyT=yT-45*s;
+    T("BLH-2","TECHNO1",hT,cxT,cyT,4,0,tx,rw);E.T[E.T.length-1].ax=cxT;E.T[E.T.length-1].ay=cyT}
   // גריד: קווים אנכיים בשני צדי כל תא, אופקיים בתחתית כל שורה ובראש הגריד
   const gx=x0+f.mx*s,gy=yB+(f.my+(o.m.xm==='plinth'?o.xm:0))*s,gw=((o.c-1)*PITCHX+CELLW)*s,gh=((o.r-1)*f.ph+CELLH)*s;
   // כמו MAILBOX_v6.LSP: אנכיים לכל שורה בנפרד, אופקיים לכל תא בנפרד - הרווחים בין השורות והתאים נשארים ריקים
   // תאים שמתאחדים (am): בלי הקווים שביניהם; הקווים נמשכים ברצף גם מעל הרווחים בין התאים
   const CL=f.detail?"BLH2":"BLH-4";   // תיבה מפורטת: קווי התאים בסגול
   const am=accMap(o.lab,o.c,o.r),yb=k=>gy+k*f.ph*s;
-  for(let k=0;k<o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=yb(k),b=o.r-1-k;
+  if(!f.phone)for(let k=0;k<o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=yb(k),b=o.r-1-k;
     if(!(j>0&&accR(am,b,j-1)))L(CL,x,y,x,y+CELLH*s);if(!accR(am,b,j))L(CL,x+CELLW*s,y,x+CELLW*s,y+CELLH*s);
     if(accD(am,b,j)&&f.ph>CELLH){
       const y0=yb(k)+CELLH*s,y1=yb(k+1);
       if(!(j>0&&accR(am,b,j-1)))L(CL,x,y0,x,y1);if(!accR(am,b,j))L(CL,x+CELLW*s,y0,x+CELLW*s,y1)}}
-  for(let k=0;k<=o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=k<o.r?yb(k):gy+(o.r-1)*f.ph*s+CELLH*s,rb=k<o.r?o.r-1-k:0;
+  if(!f.phone)for(let k=0;k<=o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=k<o.r?yb(k):gy+(o.r-1)*f.ph*s+CELLH*s,rb=k<o.r?o.r-1-k:0;
     if(k<o.r&&accD(am,rb,j))continue;
     L(CL,x,y,x+CELLW*s,y);
     if(accR(am,rb,j))L(CL,x+CELLW*s,y,x+PITCHX*s,y)}
@@ -437,7 +487,23 @@ function drawOption(E,o,s,TS){
   // מספור משמאל לימין, מלמעלה למטה; נלווים מחליפים מספר
   const cv=parseFloat($("cellh").value),th=Math.min(cv>=1&&cv<=20?cv:TH,0.5*CELLH*s),ha=Math.min(6,0.45*CELLH*s);   // ספרות התאים: 7.2 אלא אם המשתמש קבע אחרת (1-20), ומוגבלות לגובה התא
   let n=o.s;
-  for(let b=0;b<o.r;b++)for(let a=0;a<o.c;a++){
+  if(f.phone){   // כמו tel-exapels10.dwg של שיר: מסגרת ירוקה מעוגלת + קו פנימי 20 מ"מ, שורות עם קווי מגנטה, מחיצות צהובות, משולש פתיחה בתא 1, ורק 3 מספרים (1, סוף שורה ראשונה, אחרון)
+    const R=20*s,ins=20*s,G=(a,b,c,d)=>L("BLH-3",a,b,c,d),M=(a,b,c,d)=>L("BLH2",a,b,c,d),Y=(a,b,c,d)=>L("BLH-4",a,b,c,d),
+      arc=(cx,cy,a0)=>{for(let q=0;q<6;q++){const t1=a0+q*Math.PI/12,t2=a0+(q+1)*Math.PI/12;G(cx+R*Math.cos(t1),cy+R*Math.sin(t1),cx+R*Math.cos(t2),cy+R*Math.sin(t2))}};
+    G(x0+R,yB,xr-R,yB);G(x0+R,yT,xr-R,yT);G(x0,yB+R,x0,yT-R);G(xr,yB+R,xr,yT-R);
+    arc(x0+R,yB+R,Math.PI);arc(xr-R,yB+R,1.5*Math.PI);arc(xr-R,yT-R,0);arc(x0+R,yT-R,Math.PI/2);
+    G(x0+ins,yB,x0+ins,yT);G(xr-ins,yB,xr-ins,yT);G(x0,yT-ins,xr,yT-ins);G(x0,yB+ins,xr,yB+ins);
+    const xl=x0+ins,xrr=xr-ins,cwp=PITCHX*s,rt=k=>yT-(90+120*k)*s,rb=k=>rt(k)-100*s;
+    M(xl,yT-70*s,xrr,yT-70*s);M(xl,yT-70*s,xl,rt(0));   // פס הכותרת: קו מגנטה + חיבור שמאלי
+    for(let k=0;k<o.r;k++){M(xl,rt(k),xrr,rt(k));M(xl,rb(k),xrr,rb(k));
+      for(let j=1;j<o.c;j++)Y(xl+j*cwp,rb(k),xl+j*cwp,rt(k));
+      if(k<o.r-1){const xc=k%2===0?xrr:xl;M(xc,rb(k),xc,rt(k+1))}}   // חיבורי המעבר בין שורות (לסירוגין ימין / שמאל)
+    const ym=(rt(0)+rb(0))/2;Y(xl,ym,xl+cwp,rt(0));Y(xl,ym,xl+cwp,rb(0));if(o.c<2)Y(xl+cwp,rb(0),xl+cwp,rt(0));   // משולש הפתיחה בתא 1
+    for(let q=0;q<16;q++){const a1=q*Math.PI/8,a2=(q+1)*Math.PI/8,r0=Math.max(3.6*s,.5);M(xl+21*s+r0*Math.cos(a1),ym+r0*Math.sin(a1),xl+21*s+r0*Math.cos(a2),ym+r0*Math.sin(a2))}
+    const num=(txt,cx,cy)=>T("BLH-3","romans",th,cx,cy,4,0,""+txt,""+txt);
+    for(let k=0;k<o.r;k++)for(let j=0;j<o.c;j++)num(o.s+k*o.c+j,k===0&&j===0?xl+79*s:xl+j*cwp+cwp/2,(rt(k)+rb(k))/2);   // כל התאים ממוספרים, משמאל לימין ומלמעלה למטה
+    n=o.s+o.c*o.r}
+  if(!f.phone)for(let b=0;b<o.r;b++)for(let a=0;a<o.c;a++){
     let cx=gx+a*PITCHX*s+CELLW*s/2,cy=gy+(o.r-1-b)*f.ph*s+CELLH*s/2;const ql=o.lab[b+","+a],am0=am[b+","+a];
     if(am0){
       if(!am0.first)continue;   // כיתוב אחד לתא ממוזג, במרכזו
@@ -451,17 +517,21 @@ function drawOption(E,o,s,TS){
   }
   drawMount(E,o,s,x0,xr,yB,yT);
   // כותרת האופציה (אפשר לשנות) + שורות טקסט נוספות מעליה: כולן באותה שכבה, גודל ויישור (ימין) כמו הכותרת. לחיצה על טקסט בשרטוט קופצת לשדה שלו
-  const optName=o.ot||("אופציה "+LET[o.L]),oy=yT+dyu+4.5,ox0=xr+dxu-2,xl=XLf();
+  const optName=o.ot||((o.cnt?"תיבה ":"אופציה ")+LET[kindIdx(o.i)]),oy=yT+tc.oy,ox0=xr+dxu-2,xl=XLf();
   const optLine=(txt,y,f)=>{const st=heb(txt)?"TECHNO1":"romans";T("BLH-5",st,6.416*TS,ox0,y,st==="TECHNO1"?0:2,0,txt,rawOf(st,txt));const t=E.T[E.T.length-1];t.ax=ox0;t.ay=y;t.f=f};
   const nx=(o.ox||[]).length;optLine(optName,oy+nx*xl,"ot"+o.i);   // הכותרת למעלה, אחריה השורות לפי הסדר, האחרונה צמודה לתיבה
   (o.ox||[]).forEach((ln,q)=>optLine(ln,oy+(nx-1-q)*xl,"ox"+o.i));   // השורה הראשונה למעלה, האחרונה צמודה לכותרת
   // מידות: אורך (למעלה), גובה (משמאל), עומק (בהיטל 30 מעלות)
   const ov=[o.Wv||String(g.W),o.Dv||String(g.D),o.Hv||String(g.H)];
-  const yd=yT+7.94+(o.m.canopy?CANOPY_H*s:0);
-  addDim(E,0,[xr,yd],[(x0+xr)/2,yd+4.04],[x0,yT],[xr,yT],0,[[x0,yT+.6,x0,yd+1.5],[xr,yT+.6,xr,yd+1.5],[x0,yd,xr,yd]],[AR(x0,yd,Math.PI),AR(xr,yd,0)],ov[0],0);E.D[E.D.length-1].k="w"+o.i;   // k = שדה ההזנה של המידה (לחיצה על המספר בשרטוט קופצת אליו)
-  if(!o.hideL){if(o.m.xm==='legs')dimVert(E,x0,yB-o.xm*s,yT,String(Math.round((parseFloat(ov[2])||g.H)+o.xm)),"h"+o.i);else dimVert(E,x0,yB,yT,ov[2],"h"+o.i)}   // בתיבות מחוברות: מידת הגובה והעומק רק בתיבה השמאלית ביותר
-  const a=Math.PI/6,ux=-Math.sin(a),uy=Math.cos(a),of=9.67,x1=x0+ux*of,y1=yT+uy*of,x2=x0+dxu+ux*of,y2=yT+dyu+uy*of;
-  if(!o.hideL)addDim(E,1,[x2,y2],[(x1+x2)/2+ux*4.04,(y1+y2)/2+uy*4.04],[x0,yT],[x0+dxu,yT+dyu],0,[[x0+ux*.6,yT+uy*.6,x1+ux*1.5,y1+uy*1.5],[x0+dxu+ux*.6,yT+dyu+uy*.6,x2+ux*1.5,y2+uy*1.5],[x1,y1,x2,y2]],[AR(x1,y1,a+Math.PI),AR(x2,y2,a)],ov[1],30);if(!o.hideL)E.D[E.D.length-1].k="d"+o.i;
+  const yd=yT+tc.yd;
+  if(o.wb){const ex=ext(o,s),yw=yB-ex.down0-ex.jx-7.94;   // רוחב מתחת לתיבה (מתחת לעמודים/רגליים/מידה מחוברת אם יש)
+    addDim(E,0,[xr,yw],[(x0+xr)/2,yw-DTO],[x0,yB],[xr,yB],0,[[x0,yB-.6,x0,yw-1.5],[xr,yB-.6,xr,yw-1.5],[x0,yw,xr,yw]],[AR(x0,yw,Math.PI),AR(xr,yw,0)],ov[0],0)}
+  else addDim(E,0,[xr,yd],[(x0+xr)/2,yd+DTO],[x0,yT],[xr,yT],0,[[x0,yT+.6,x0,yd+1.5],[xr,yT+.6,xr,yd+1.5],[x0,yd,xr,yd]],[AR(x0,yd,Math.PI),AR(xr,yd,0)],ov[0],0);E.D[E.D.length-1].k="w"+o.i;   // k = שדה ההזנה של המידה (לחיצה על המספר בשרטוט קופצת אליו)
+  if(o.hr?!o.hideR:!o.hideL){const hx=o.hr?xr:x0,hs=o.hr?1:-1,xo=0;   // גובה: משמאל (ברירת מחדל) או מימין: נמדד על הפאה הקדמית, באותו מרחק (6.23) מהקצה כמו בצד שמאל
+    if(o.m.xm==='legs')dimVert(E,hx,yB-o.xm*s,yT,String(Math.round((parseFloat(ov[2])||g.H)+o.xm)),"h"+o.i,hs,xo);else dimVert(E,hx,yB,yT,ov[2],"h"+o.i,hs,xo)}   // בתיבות מחוברות: מידת הגובה והעומק רק בתיבה השמאלית ביותר
+  // מידת עומק: על הקצה האלכסוני העליון-שמאלי (ברירת מחדל), או למטה-ימין / למטה-שמאל; מרחק הקו מהקצה (dpo) ניתן לשינוי
+  const a=Math.PI/6,dk=depthPos(o,s),bx=dk==="br"?xr:x0,by=dk==="tl"?yT:yB,ux=dk==="tl"?-Math.sin(a):Math.sin(a),uy=dk==="tl"?Math.cos(a):-Math.cos(a),of=o.dpo||9.67,x1=bx+ux*of,y1=by+uy*of,x2=bx+dxu+ux*of,y2=by+dyu+uy*of;
+  if(!o.hideL){addDim(E,1,[x2,y2],[(x1+x2)/2+ux*DTO,(y1+y2)/2+uy*DTO],[bx,by],[bx+dxu,by+dyu],0,[[bx+ux*.6,by+uy*.6,x1+ux*1.5,y1+uy*1.5],[bx+dxu+ux*.6,by+dyu+uy*.6,x2+ux*1.5,y2+uy*1.5],[x1,y1,x2,y2]],[AR(x1,y1,a+Math.PI),AR(x2,y2,a)],ov[1],30);E.D[E.D.length-1].k="d"+o.i}
 }
 
 // עמודים / נישה / גגון. כל המידות במ"מ ומוכפלות ב-s
@@ -515,6 +585,8 @@ function sheetMarkup(E,print,passive){
   E.D.forEach(d=>{d.lines.forEach(l=>o+=`<line x1="${l[0]}" y1="${-l[1]}" x2="${l[2]}" y2="${-l[3]}" stroke="${k("#f33")}" stroke-width="${sw}"/>`);
     d.arr.forEach(q=>o+=`<polygon fill="${k("#f33")}" points="${q.map(z=>z[0]+","+ (-z[1])).join(" ")}"/>`)});
   if(!print&&!passive)E.boxes.forEach(b=>{const q=boxBBox(b,E.s);o+=`<rect class="bhit" data-bi="${b.i}" x="${b.xR+q.l}" y="${-(b.yB+q.t)}" width="${q.r-q.l}" height="${q.t-q.b}" fill="transparent"><title>${boxTitle(b.i)} - גרור להזזה</title></rect>`});   // אזור גרירה לכל תיבה
+  if(!print&&!passive)E.D.forEach(d=>{if(!d.k||!/^[whd]\d+$/.test(d.k))return;const l=d.lines[d.lines.length-1],x1=Math.min(l[0],l[2])-3,x2=Math.max(l[0],l[2])+3,y1=Math.min(l[1],l[3])-3,y2=Math.max(l[1],l[3])+3;   // קו המידה כולו לחיץ (לא רק המספר): כפתור היפוך
+    o+=`<rect data-f="${d.k}" x="${x1}" y="${-y2}" width="${x2-x1}" height="${y2-y1}" fill="transparent" style="cursor:pointer"><title>לחץ להחלפת מקום המידה</title></rect>`});
   if(!print&&!passive)o+=fieldHits();   // אזורי לחיצה שקופים לכל שדה מילוי (גם ריק), מתחת לטקסט
   // טקסטי המידות נוספים לעותק מקומי, לא למודל עצמו
   const TT=E.T.concat(E.D.map(d=>({ly:"BLH-TXT1-5",x:d.mid[0],y:d.mid[1],h:TH,j:4,rot:d.trot,s:d.txt,col:2,st:"romans",wf:1,f:d.k})));
@@ -534,7 +606,10 @@ function fieldSlots(){const out=[];
   Object.keys(XF).forEach(k=>{const f=XF[k],p=placeText(k,f.x,f.y,f.x,f.y,f.j),c=p.j==1;
     out.push({k,x:c?p.ax:p.x,y:p.y,h:7.259,anc:c?"middle":"end",mid:false})});
   return out}
-function fieldHits(){const W=46;return fieldSlots().map(f=>{const x=f.anc=="end"?f.x-W:f.anc=="middle"?f.x-W/2:f.x,y=-(f.y+(f.mid?f.h*.7:f.h*1.15));
+const LABEL_HIT={"הובלה והתקנה :":"inst","מקום":"mount","תיבות":"mount"};   /* כותרת "מקום תיבות" בתבנית מורכבת משתי מילים נפרדות */   // תוויות קבועות בתבנית שגם לחיצה עליהן פותחת את הבורר
+function labelHits(){let o="";ST.T.forEach(t=>{if(t[12])return;const k=LABEL_HIT[rawOf(t[1],t[10]).trim()];if(!k||(k==="inst"&&instMode()!=="price"))return;const w=(textW(t[1],t[10],t[2])||40)+4,x=t[1]==="TECHNO1"?t[3]-w:t[3]-1;
+    o+=`<rect class="fhit" data-k="${k}" x="${x}" y="${-(t[4]+t[2]*1.15)}" width="${w}" height="${t[2]*1.4}" fill="transparent"><title>${TXN[k]} - לחץ לבחירה</title></rect>`});return o}
+function fieldHits(){const W=46;return labelHits()+fieldSlots().map(f=>{const x=f.anc=="end"?f.x-W:f.anc=="middle"?f.x-W/2:f.x,y=-(f.y+(f.mid?f.h*.7:f.h*1.15));
   return `<rect class="fhit" data-k="${f.k}" x="${x}" y="${y}" width="${W}" height="${f.h*1.4}" fill="transparent"><title>${TXN[f.k]||f.k} - לחץ לעריכה</title></rect>`}).join("")}
 /* כל הגיליונות זה לצד זה בקנבס (כמו ב-glass order / frame order): הפעיל חי (אפשר לערוך), השאר מצוירים מהעותק האחרון שלהם; לחיצה על גיליון אחר פותחת אותו */
 const SHEET_W=560,escx=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -576,9 +651,11 @@ function shxText(t,F,X,Y,ctr,print,passive,col){
   const att=t.k&&!print&&!passive?`data-k="${t.k}" `:t.f&&!print&&!passive?`data-f="${t.f}" `:"";
   const hx=F.rtl?x0-W:x0;   // תיבת לחיצה שקופה סביב הטקסט (קו דק קשה ללחוץ עליו)
   return `<g ${att}transform="translate(${X} ${-Y}) rotate(${-t.rot})">${att?`<rect x="${r2(hx)}" y="${r2(y0-1.15*t.h)}" width="${r2(W)}" height="${r2(1.5*t.h)}" fill="transparent"/>`:""}<path d="${d}" fill="none" stroke="${col}" stroke-width="${r2(Math.max(t.h*.07,.15))}" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+/* גיבוי Arial: Arial רחב מ-Techno1, ולכן שורות ארוכות (כמו כתובת המפעל בתחתית) גלשו מחוץ למסגרת. מודדים את רוחב הטקסט האמיתי ב-Arial מודגש ומצמצמים את מקדם הרוחב (41) כך שלא יהיה רחב יותר מהתצוגה */
+const arialFit=t=>{const c=arialFit.c||(arialFit.c=document.createElement("canvas").getContext("2d"));c.font="bold 100px Arial";const wn=c.measureText(t.s).width/100*t.h*.8,wt=textW(t.st,t.raw,t.h);return wt&&wn?Math.max(.35,Math.min(.85,wt/wn)):.85};
 function dxf(E){
   const o=[],P=(...a)=>a.forEach(x=>o.push(typeof x==="number"?+x.toFixed(4):x));
-  const ent=[],blk=[],lfac=1/(E.s||S0);   // מידה ב-CAD = אורך בשרטוט / s  (כדי שמדידה ב-CAD תיתן מ"מ אמיתיים)
+  const ent=[],blk=[],lfac=1/(E.s||S0),geo=!($("dxf_diment")&&$("dxf_diment").checked);   // geo: מידות כקווים/חצים/טקסט רגילים (כמו MAILBOX.LSP) - אין סגנון מידות שיכול להשתנות בהדבקה   // מידה ב-CAD = אורך בשרטוט / s  (כדי שמדידה ב-CAD תיתן מ"מ אמיתיים)
   const run=(arr,fn)=>{o.length=0;fn();for(let i=0;i<o.length;i++)arr.push(o[i])};
   run(ent,()=>{
     E.L.forEach(l=>P(0,"LINE",8,l.ly,10,l.a,20,l.b,30,0,11,l.c,21,l.d,31,0));
@@ -587,29 +664,34 @@ function dxf(E){
     E.A.forEach(k=>P(0,"ARC",8,k.ly,10,k.x,20,k.y,30,0,40,k.r,50,k.a1,51,k.a2));
     // "פונט רגיל": בלי Techno1.shx במחשב (הטקסט העברי יוצא סימנים מוזרים) - כותבים את אותו טקסט ב-Arial (סגנון KAT), בסדר רגיל, מיושר לימין כמו TECHNO1
     const safe=$("dxf_arial")&&$("dxf_arial").checked;
-    E.T.forEach(t=>{const sw=safe&&t.st==="TECHNO1";P(0,"TEXT",8,t.ly);if(t.col)P(62,t.col);P(10,t.x,20,t.y,30,0,40,sw?+(t.h*.8).toFixed(3):t.h,1,sw?t.s:t.raw,50,t.rot);if(sw)P(41,.85*(t.wf||1));else if(t.wf!=1)P(41,t.wf);
+    E.T.forEach(t=>{const sw=safe&&t.st==="TECHNO1",jj=t.j&&t.st==="TECHNO1"&&!sw,wT=jj?(textW(t.st,t.raw,t.h)||0)*(t.wf||1):0,xT=jj?(t.ax!=null?t.ax:t.x)+(t.j===2?0:wT/2):t.x;   // jj: TECHNO1 ממורכז/מיושר -> מיושר-שמאל (72=0) בקצה הימני המחושב: אין תלות בחישוב היישור של ה-CAD
+      P(0,"TEXT",8,t.ly);if(t.col)P(62,t.col);P(10,xT,20,t.y,30,0,40,sw?+(t.h*.8).toFixed(3):t.h,1,sw?t.s:t.raw,50,t.rot);if(sw)P(41,+(arialFit(t)*(t.wf||1)).toFixed(3));else if(t.wf!=1)P(41,t.wf);
       P(7,sw?"KAT":t.st);   // סגנון הטקסט (פונט) - חייב להיכתב: בלעדיו כל הטקסט יוצא ב-Standard (Arial) בגדלים ובצורות לא אחידים. (היה בטעות בתוך ההערה, תוקן 2026-12-07)
       // Arial רחב וגבוה מ-Techno1: מקטינים כדי שייכנס באותם שדות
-      if(t.j){P(72,t.j,73,0,11,t.ax!=null?t.ax:t.x,21,t.ay!=null?t.ay:t.y,31,0)}
+      if(t.j&&!jj){P(72,t.j,73,0,11,t.ax!=null?t.ax:t.x,21,t.ay!=null?t.ay:t.y,31,0)}
       else if(sw){P(72,2,73,0,11,t.x,21,t.y,31,0)}});
   });
   const dimE=[];
-  run(blk,()=>E.D.forEach(d=>{P(0,"BLOCK",8,0,2,d.n,70,1,10,0,20,0,30,0,3,d.n);
+  if(geo)run(ent,()=>E.D.forEach(d=>{   // מידה = קווים + חצים (SOLID) + טקסט, בשכבת המידות, צבע הטקסט צהוב כמו בבלוק
+    d.lines.forEach(l=>P(0,"LINE",8,"BLH-TXT1-5",10,l[0],20,l[1],30,0,11,l[2],21,l[3],31,0));
+    d.arr.forEach(q=>P(0,"SOLID",8,"BLH-TXT1-5",10,q[0][0],20,q[0][1],30,0,11,q[1][0],21,q[1][1],31,0,12,q[2][0],22,q[2][1],32,0,13,q[3][0],23,q[3][1],33,0));
+    P(0,"TEXT",8,"BLH-TXT1-5",62,2,10,d.mid[0],20,d.mid[1],30,0,40,TH,1,d.txt,50,d.trot,7,"romans",72,4,73,0,11,d.mid[0],21,d.mid[1],31,0)}));
+  if(!geo)run(blk,()=>E.D.forEach(d=>{P(0,"BLOCK",8,0,2,d.n,70,1,10,0,20,0,30,0,3,d.n);
     d.lines.forEach(l=>P(0,"LINE",8,0,62,0,10,l[0],20,l[1],30,0,11,l[2],21,l[3],31,0));
     d.arr.forEach(q=>P(0,"SOLID",8,0,62,0,10,q[0][0],20,q[0][1],30,0,11,q[1][0],21,q[1][1],31,0,12,q[2][0],22,q[2][1],32,0,13,q[3][0],23,q[3][1],33,0));
     P(0,"TEXT",8,0,62,2,10,d.mid[0],20,d.mid[1],30,0,40,TH,1,d.txt,50,d.trot,7,"romans",72,4,73,0,11,d.mid[0],21,d.mid[1],31,0);P(0,"ENDBLK",8,0)}));
-  run(dimE,()=>E.D.forEach(d=>P(0,"DIMENSION",8,"BLH-TXT1-5",2,d.n,3,"1-100",1,d.txt,48,4,10,d.def[0],20,d.def[1],30,0,11,d.mid[0],21,d.mid[1],31,0,70,d.typ,13,d.p13[0],23,d.p13[1],33,0,14,d.p14[0],24,d.p14[1],34,0,50,d.rot)));
+  if(!geo)run(dimE,()=>E.D.forEach(d=>P(0,"DIMENSION",8,"BLH-TXT1-5",2,d.n,3,"BLH-QUOTE",1,d.txt,48,4,10,d.def[0],20,d.def[1],30,0,11,d.mid[0],21,d.mid[1],31,0,70,d.typ,13,d.p13[0],23,d.p13[1],33,0,14,d.p14[0],24,d.p14[1],34,0,50,d.rot)));
   const h=[];
   run(h,()=>{
     P(0,"SECTION",2,"HEADER",9,"$ACADVER",1,"AC1009",9,"$DWGCODEPAGE",3,"ANSI_1255",9,"$INSUNITS",70,4,9,"$LUNITS",70,2,9,"$LUPREC",70,0,
       9,"$EXTMIN",10,-89.794,20,-129.392,9,"$EXTMAX",10,421.043,20,607.525,
-      9,"$DIMSTYLE",2,"1-100",9,"$DIMLFAC",40,lfac,9,"$DIMTXT",40,TH,9,"$DIMASZ",40,AS,0,"ENDSEC");
+      9,"$DIMSTYLE",2,"BLH-QUOTE",9,"$DIMLFAC",40,lfac,9,"$DIMTXT",40,TH,9,"$DIMASZ",40,AS,0,"ENDSEC");
     P(0,"SECTION",2,"TABLES",0,"TABLE",2,"LTYPE",70,2,0,"LTYPE",2,"CONTINUOUS",70,0,3,"Solid line",72,65,73,0,40,0,0,"LTYPE",2,"DASHDOT",70,0,3,"Dash dot __ . __ . __ .",72,65,73,4,40,25.4,49,12.7,49,-6.35,49,0,49,-6.35,0,"ENDTAB");
     const ls=Object.keys(LC);P(0,"TABLE",2,"LAYER",70,ls.length);ls.forEach(n=>P(0,"LAYER",2,n,70,0,62,LC[n],6,n==="BLH-axis"?"DASHDOT":"CONTINUOUS"));P(0,"ENDTAB");
-    const sty=[["STANDARD","txt",0,1],["romans","romans.shx",0,1],["TECHNO1","Techno1.shx",0,1],["NATA","ATIR.SHX",12,.8],["KAT","arialbd.ttf",0,1]];
-    P(0,"TABLE",2,"STYLE",70,sty.length);sty.forEach(s=>P(0,"STYLE",2,s[0],70,0,40,s[2],41,s[3],50,0,71,0,42,2.5,3,s[1],4,""));P(0,"ENDTAB");
+    const sty=[["STANDARD","txt",0,1],["romans","romans.shx",0,1],["TECHNO1","Techno1.shx",0,1,2],["NATA","ATIR.SHX",12,.8],["KAT","arialbd.ttf",0,1]];   // TECHNO1: דגל 71=2 (טקסט הפוך, ימין לשמאל) - כמו בקובץ של שיר (tel-exapels10.dwg); בלעדיו העברית יוצאת הפוכה
+    P(0,"TABLE",2,"STYLE",70,sty.length);sty.forEach(s=>P(0,"STYLE",2,s[0],70,0,40,s[2],41,s[3],50,0,71,s[4]||0,42,2.5,3,s[1],4,""));P(0,"ENDTAB");
     const ds=n=>P(0,"DIMSTYLE",2,n,70,0,3,"",4,"",40,1,41,AS,42,.6,43,3.75,44,1.5,45,0,46,0,47,0,48,0,140,TH,141,2.5,142,0,143,25.4,144,lfac,145,0,71,0,72,0,73,0,74,0,75,0,76,0,77,1,78,8,170,0,171,2,172,0,173,0,174,0,175,0,176,256,177,256,178,2);
-    P(0,"TABLE",2,"DIMSTYLE",70,2);ds("STANDARD");ds("1-100");P(0,"ENDTAB",0,"ENDSEC",0,"SECTION",2,"BLOCKS");
+    P(0,"TABLE",2,"DIMSTYLE",70,2);ds("STANDARD");ds("BLH-QUOTE");P(0,"ENDTAB",0,"ENDSEC",0,"SECTION",2,"BLOCKS");
   });
   // מחברים מערכים ולא מחרוזות, כדי שקטע ריק (למשל בלי אופציות = בלי מידות) לא ייצור שורה ריקה שמשבשת את זוגות הקוד/ערך
   const txt=h.concat(blk,[0,"ENDSEC",0,"SECTION",2,"ENTITIES"],ent,dimE,[0,"ENDSEC",0,"EOF"]).join("\n")+"\n";
@@ -702,27 +784,30 @@ function renderPal(){const p=$("pal");if(!p||!p.style)return;p.innerHTML="";PAL.
 /* ---------- תמחור (הכללים שנקבעו: 220 ש"ח לתא, 900 ש"ח לעמוד, התקנה במרכז 1500-2000) ---------- */
 const nz=(id,d)=>{const n=parseFloat($(id).value);return isNaN(n)?d:Math.max(0,n)};
 const fmt=n=>Math.round(n).toLocaleString("en-US");
+const phRate=()=>nz($("ph_chg")&&$("ph_chg").value==="1"?"p_cell_phc":"p_cell_ph",0);   // מחיר תא בתיבת טלפונים: בלי טעינה (180) או עם טעינה (290)
 function priceInfo(){
-  let cells=0,acc=0,posts=0;
-  BX.forEach(i=>{if(!$("on"+i).checked)return;const{c,r}=gridDims(i);cells+=c*r;
-    acc+=Object.keys(lab[i]).filter(k=>{const[b,a]=k.split(",").map(Number);return b<r&&a<c}).length;   // תאים מיוחדים שעדיין בתוך הגריד
-    posts+=postsCount(i)});
-  const billable=$("p_acc").checked?cells:cells-acc,pc=nz("p_cell",0),pp=nz("p_post",0);
-  return{cells,acc,posts,billable,pc,pp,cellsSum:billable*pc,postsSum:posts*pp,total:billable*pc+posts*pp}}
+  let cells=0,acc=0,posts=0;const pc=nz("p_cell",0),pp=nz("p_post",0),G={};   // G = מחיר לתא -> כמה תאים לחיוב (תיבות טלפונים עם מחיר משלהן)
+  BX.forEach(i=>{if(!$("on"+i).checked||isOpt(i))return;const{c,r}=gridDims(i);cells+=c*r;
+    const a=Object.keys(lab[i]).filter(k=>{const[b,a]=k.split(",").map(Number);return b<r&&a<c}).length;   // תאים מיוחדים שעדיין בתוך הגריד
+    acc+=a;posts+=postsCount(i);const fm=FORM[boxM(i).form],rate=fm.phone?phRate():pc,key=fm.phone?"ph":"p_cell";
+    G[key]=G[key]||{rate,n:0,name:fm.phone?fm.n:"תאים"};G[key].n+=$("p_acc").checked?c*r:c*r-a});
+  const groups=Object.values(G),billable=groups.reduce((x,g)=>x+g.n,0),cellsSum=groups.reduce((x,g)=>x+g.n*g.rate,0);
+  return{cells,acc,posts,billable,pc,pp,groups,cellsSum,postsSum:posts*pp,total:cellsSum+posts*pp}}
 function autoPrice(){
   const P=priceInfo(),center=$("p_reg").value==="center",inst=nz("p_inst",1500),outOfRange=center&&(inst<1500||inst>2000);
   const im=instMode();
   if(!virt){$("p_inst_row").style.display=center?"block":"none";$("inst").disabled=im!=="price";$("inst").style.opacity=im==="price"?1:.4}
   if(!dirty.price)$("price").value=P.total?String(Math.round(P.total)):"";                 // לא דורסים מחיר שהוקלד ידנית
   if(!dirty.inst)$("inst").value=center&&BX.length&&im==="price"?String(Math.round(inst)):"";
-  let t=`תאים: ${P.billable} × ${fmt(P.pc)} = ${fmt(P.cellsSum)}`;
+  let t=P.groups.length>1?P.groups.map(g=>`${g.name}: ${g.n} × ${fmt(g.rate)} = ${fmt(g.n*g.rate)}`).join("\n"):`תאים: ${P.billable} × ${fmt(P.groups.length?P.groups[0].rate:P.pc)} = ${fmt(P.cellsSum)}`;
   if(P.posts)t+=`\nעמודים: ${P.posts} × ${fmt(P.pp)} = ${fmt(P.postsSum)}`;
   t+=`\nסה"כ ציוד: ${fmt(P.total)} ש"ח + מע"מ`;
   if(sheets[curSheet])sheets[curSheet].eq=P.total;
   if(sheets.length>1)t+=`\nכל ${sheets.length} הגיליונות: ${fmt(sheets.reduce((a,x)=>a+(x.eq||0),0))} ש"ח + מע"מ (ציוד)`;
   t+=im!=="price"?`\nהובלה והתקנה: ${INST_TXT[im]} (בלי מחיר)`:center?`\nהובלה והתקנה (מרכז): ${fmt(inst)} ש"ח`+(outOfRange?" - מחוץ לטווח 1500-2000":""):"\nהובלה והתקנה: מקום אחר - מזינים ידנית בפרטי ההצעה";
   if(!virt){$("pbreak").textContent=t;$("pbreak").className="info"+(outOfRange?" bad":"")}}
-const PKEYS=["p_cell","p_post","p_reg","p_inst","p_acc"];
+$("p_reg").addEventListener("input",()=>{if(!regAuto)regUser=true});   // בחירה ידנית (גם מהבורר שעל המסך) מנצחת את ברירת המחדל של תיבות טלפונים
+const PKEYS=["p_cell","p_cell_ph","p_cell_phc","ph_chg","p_post","p_reg","p_inst","p_acc"];
 function savePricing(){try{localStorage.setItem("bl_pricing",JSON.stringify(Object.fromEntries(PKEYS.map(k=>[k,$(k).type==="checkbox"?$(k).checked:$(k).value]))))}catch(e){}}
 function loadPricing(){try{const s=JSON.parse(localStorage.getItem("bl_pricing")||"null");if(s)PKEYS.forEach(k=>{if(k in s){if($(k).type==="checkbox")$(k).checked=!!s[k];else $(k).value=s[k]}})}catch(e){}}
 
@@ -735,6 +820,9 @@ function showSec(id){document.querySelectorAll("#secbar [data-s]").forEach(b=>b.
 function setSide(h){sideHidden=h;document.querySelector(".panel").style.display=h?"none":"";$("sec_hide").textContent=h?"הצגת עמודת הצד":"הסתרת עמודת הצד";
   try{localStorage.setItem("bl_sec",JSON.stringify({h}))}catch(e){}}
 (function(){const bar=$("secbar");SECS.forEach(([id,t])=>{const b=document.createElement("button");b.dataset.s=id;b.textContent=t;b.onclick=()=>{if(sideHidden)setSide(false);showSec(id)};bar.appendChild(b)});
+  const ab=document.createElement("button");ab.id="bar_add";ab.textContent="＋ תיבה חדשה";ab.title="הוספת תיבה חדשה לגיליון";ab.onclick=()=>$("box_add").click();bar.appendChild(ab);
+  const ap=document.createElement("button");ap.id="bar_phone";ap.textContent="＋ תיבת טלפונים";ap.title="הוספת תיבה לטלפונים סלולריים";ap.onclick=()=>$("phone_add").click();bar.appendChild(ap);
+  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 12.12.26 - טלפונים + מידות";vs.title="אם לא כתוב כאן גרסה 12.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
   const h=document.createElement("button");h.id="sec_hide";h.className="hide";h.onclick=()=>setSide(!sideHidden);bar.appendChild(h);
   let st=null;try{st=JSON.parse(localStorage.getItem("bl_sec")||"null")}catch(e){}
   setSide(!!(st&&st.h))})();
@@ -755,7 +843,27 @@ $("svg").addEventListener("wheel",e=>{e.preventDefault();const p=toSvg(e.clientX
 let drag=null,tdrag=null,bdrag=null,lastE=null,fclick=null;
 // היחידה (תיבה בודדת או שרשרת תיבות מחוברות) שהתיבה mi שייכת אליה
 const unitOf=mi=>((lastE&&lastE.units)||[]).find(u=>u.members?u.members.some(m=>m.i===mi):u.i===mi)||{i:mi};
-$("svg").addEventListener("pointerdown",e=>{
+/* כפתור היפוך על המסך: לחיצה על מידת רוחב/גובה בשרטוט מציגה כפתור שמעביר אותה (מעל/מתחת, שמאל/ימין) רק לתיבה הזו */
+function hideFlip(){$("flipbtn").style.display="none";$("instpick").style.display="none"}
+/* בוררים על המסך (חלון אחד לכולם, אפשר לגרור אותו בכותרת): הובלה והתקנה, סוג תיבה (תיבה/אופציה), מקום תיבות. כל בחירה כותבת לאותו שדה כמו בכרטיס הרגיל */
+function showPick(title,items,x,y){const d=$("instpick");d.innerHTML="";const h=document.createElement("div");h.className="ph";h.textContent="⠿ "+title;d.appendChild(h);
+  const box=document.createElement("div");box.className="pi";d.appendChild(box);
+  items.forEach(it=>{const bt=document.createElement("button");bt.textContent=it.label;if(it.on)bt.classList.add("on");bt.onclick=ev=>{ev.stopPropagation();it.fn();hideFlip()};box.appendChild(bt)});
+  h.onpointerdown=ev=>{ev.preventDefault();h.setPointerCapture(ev.pointerId);const sx=ev.clientX,sy=ev.clientY,l0=d.offsetLeft,t0=d.offsetTop;
+    h.onpointermove=e2=>{d.style.left=(l0+e2.clientX-sx)+"px";d.style.top=(t0+e2.clientY-sy)+"px"};h.onpointerup=()=>{h.onpointermove=null;h.onpointerup=null}};
+  const r=d.parentElement.getBoundingClientRect();d.style.display="flex";d.style.left=Math.max(60,Math.min(x-r.left-d.offsetWidth/2,r.width-d.offsetWidth-8))+"px";d.style.top=Math.max(8,y-r.top-d.offsetHeight-12)+"px"}
+const setSel=(sel,v)=>{sel.value=v;sel.dispatchEvent(new Event("input",{bubbles:true}));sel.dispatchEvent(new Event("change",{bubbles:true}))};
+function showInst(x,y){const sel=$("p_reg");showPick("הובלה והתקנה",[...sel.options].map(op=>({label:op.textContent,on:op.value===sel.value,fn:()=>setSel(sel,op.value)})),x,y)}
+function showDepth(i,x,y){const sel=$("dp"+i),dpo=$("dpo"+i);if(!sel)return hideFlip();const cur=Math.min(40,Math.max(4,parseFloat(dpo.value)||9.67)),mv=d=>()=>{dpo.value=String(Math.min(40,Math.max(4,Math.round(cur+d))));setSel(dpo,dpo.value)};
+  showPick("מידת עומק - "+boxTitle(i),[["auto","אוטומטי"],["tl","למעלה-שמאל"],["br","למטה-ימין"],["bl","למטה-שמאל"]].map(([v,l])=>({label:l,on:(sel.value||"auto")===v,fn:()=>setSel(sel,v)})).concat([{label:"↗ הרחק את הקו",fn:mv(5)},{label:"↙ קרב את הקו",fn:mv(-5)}]),x,y)}
+function showType(i,x,y){const sel=$("cnt"+i);if(!sel)return hideFlip();showPick("סוג - "+boxTitle(i),[...sel.options].map(op=>({label:op.textContent,on:op.value===sel.value,fn:()=>{setSel(sel,op.value);renderTitles();refresh()}})),x,y)}
+function showMount(x,y){showPick("מקום תיבות (לכל התיבות)",MNTS.map(m=>({label:m.lbl,on:m===mnt,fn:()=>setMountAll(m)})),x,y)}
+function showFlip(k,x,y){if(k==="inst")return showInst(x,y);const md=/^d(\d+)$/.exec(String(k));if(md)return showDepth(+md[1],x,y);if(k==="mount")return showMount(x,y);const mt=/^ot(\d+)$/.exec(String(k));if(mt)return showType(+mt[1],x,y);const m=/^([wh])(\d+)$/.exec(String(k));if(!m)return hideFlip();const i=+m[2],sel=$((m[1]==="w"?"wb":"hr")+i);if(!sel)return hideFlip();
+  const b=$("flipbtn"),on=sel.value==="1";b.textContent=m[1]==="w"?"↕":"↔";b.title=m[1]==="w"?(on?"העבר את הרוחב מעל התיבה":"העבר את הרוחב מתחת לתיבה"):(on?"העבר את הגובה לשמאל":"העבר את הגובה לימין");
+  b.onclick=ev=>{ev.stopPropagation();sel.value=on?"0":"1";sel.dispatchEvent(new Event("input",{bubbles:true}));sel.dispatchEvent(new Event("change",{bubbles:true}));hideFlip()};
+  const r=b.parentElement.getBoundingClientRect();b.style.display="block";b.style.left=Math.max(60,Math.min(x-r.left-b.offsetWidth/2,r.width-b.offsetWidth-8))+"px";b.style.top=Math.max(8,y-r.top-40)+"px"}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideFlip()});
+$("svg").addEventListener("pointerdown",e=>{hideFlip();
   const bh=e.target.closest&&e.target.closest(".bhit");   // גרירה על תיבה = הזזת התיבה (נדחפת הצידה אם נוגעת באחרת)
   if(bh&&!(e.target.closest&&e.target.closest("[data-k]"))){const mi=+bh.dataset.bi,u=unitOf(mi),i=u.i,f=bpos[i]||{dx:0,dy:0};bdrag={i,mi,x:e.clientX,y:e.clientY,dx:f.dx,dy:f.dy,moved:false};$("svg").setPointerCapture(e.pointerId);return}
   const fe=e.target.closest&&e.target.closest("[data-f]");   // מספר מידה בשרטוט: לחיצה בלבד -> קופצים לשדה שלו
@@ -778,13 +886,16 @@ const endDrag=()=>{drag=null;tdrag=null;bdrag=null;fclick=null;$("svg").classLis
 // לחיצה (בלי גרירה) על שדה בשרטוט -> קופצים לתיבת העריכה שלו בצד, מסמנים אותה ושמים בה את הסמן
 function fieldInput(k){
   if(k==="stitle")return $("sh_title");
+  if(k==="inst"&&instMode()!=="price")return $("p_reg");
   if(k==="mount")return $("mnt_btns").querySelector("button.sel")||$("mnt_btns").querySelector("button");
   if(String(k).startsWith("free:")){const i=free.findIndex(f=>"free:"+f.id===k);return i<0?null:$("fl_list").querySelectorAll("input[type=text]")[i]}
   return $(k)}
-function focusField(k){let el=fieldInput(k);if(!el)return;if(!el.offsetParent){const d=el.closest("details");if(d)d.open=true}
+function focusField(k){let el=fieldInput(k);if(!el)return;if(sideHidden)setSide(false);if(!el.offsetParent){const d=el.closest("details");if(d)d.open=true}
+  document.querySelectorAll(".selField").forEach(x=>x.classList.remove("selField"));
   el.scrollIntoView({block:"center",behavior:"smooth"});el.focus({preventScroll:true});
+  el.classList.add("selField");el.addEventListener("blur",()=>el.classList.remove("selField"),{once:true});
   el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
-$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag;endDrag();if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved)focusField(t.k);else if(fc)focusField(fc.f);else if(bd&&!bd.moved)flashBox(bd.mi||bd.i)});
+$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag;endDrag();if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved){focusField(t.k);showFlip(t.k,t.x,t.y)}else if(fc){focusField(fc.f);showFlip(fc.f,fc.x,fc.y)}else if(bd&&!bd.moved)flashBox(bd.mi||bd.i)});
 function flashBox(i){const c=$("box"+i);if(!c)return;c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}$("svg").addEventListener("pointercancel",endDrag);
 
 /* ---------- חיבור ---------- */
@@ -843,8 +954,13 @@ $("p_reset").onclick=()=>{dirty.price=0;dirty.inst=0;refresh()};
 $("acc_all").onchange=()=>{if($("acc_all").checked&&BX.length)accChanged(BX[0])};
 
 /* ---------- תיבות בגיליון: הוספה, הסרה, כרטיס לכל תיבה ---------- */
-const boxTitle=i=>"אופציה "+LET[BX.indexOf(i)]+"'";
+const isOpt=i=>{const e=$("cnt"+i);return !!e&&e.value==="0"};   // אופציה = חלופה: התאים שלה לא נספרים במחיר ובכמות
+const kindIdx=i=>{let n=0;for(const j of BX){if(j===i)break;if(isOpt(j)===isOpt(i))n++}return n};   // מספור נפרד: תיבות א',ב'... ואופציות א',ב'...
+const boxTitle=i=>(isOpt(i)?"אופציה ":"תיבה ")+LET[kindIdx(i)]+"'";
 function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><label style="display:inline;font-size:15px"><input id="on${i}" type="checkbox" checked style="width:auto"> <span id="bt${i}"></span></label><span style="display:flex;gap:6px"><button class="pb" id="bp${i}" title="החזר את התיבה למקום האוטומטי שלה">↺ מקום</button><button class="pb rm" id="rm${i}" title="הסר תיבה זו מהגיליון">✕ הסר</button></span></h2>
+<div><label>סוג</label><select id="cnt${i}"><option value="1">תיבה (התאים נספרים במחיר)</option><option value="0">אופציה (חלופה - התאים לא נספרים)</option></select></div>
+<div class="r"><div><label>מידת רוחב</label><select id="wb${i}"><option value="0">מעל התיבה</option><option value="1">מתחת לתיבה</option></select></div><div><label>מידת גובה</label><select id="hr${i}"><option value="0">בצד שמאל</option><option value="1">בצד ימין</option></select></div></div>
+<div class="r"><div><label>מידת עומק</label><select id="dp${i}"><option value="auto">אוטומטי</option><option value="tl">למעלה-שמאל</option><option value="br">למטה-ימין</option><option value="bl">למטה-שמאל</option></select></div><div><label>מרחק מידת העומק</label><input id="dpo${i}" type="number" placeholder="9.67" min="4" max="40" step="1"></div></div>
 <div id="jnw${i}" style="display:none"><label>חיבור לתיבה הקודמת</label><select id="jn${i}"><option value="0">נפרדת (עם רווח)</option><option value="1">מחוברת לתיבה הקודמת (צמודות בלי רווח, גובה זהה מומלץ; המספור ממשיך)</option></select></div>
 <label>סוג התקנה</label><select id="mt${i}">${MNTS.map(m=>`<option value="${m.id}">${m.lbl}</option>`).join("")}</select>
 <div id="xmw${i}" style="display:none"><label id="xml${i}"></label><input id="xm${i}" type="number" step="10" min="0"></div>
@@ -854,7 +970,7 @@ function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:fl
 <div id="pl3_${i}" style="display:none"><label>גובה עמוד אמצעי (מ"מ, 0=ללא)</label><input id="pmx${i}" type="number" value="1000" step="50" min="0">
 <label>מרחק העמוד האמצעי מהקצה השמאלי (מ"מ, ריק = באמצע)</label><input id="pmp${i}" type="number" step="10" min="0"></div></div></div>
 <div class="r"><div><label>עמודות</label><input id="c${i}" type="number" value="4" min="1" max="40"></div><div><label>שורות</label><input id="r${i}" type="number" value="3" min="1" max="40"></div></div>
-<div class="r"><div><label>אורך</label><input id="w${i}" type="number"></div><div><label>גובה</label><input id="h${i}" type="number"></div><div><label>עומק</label><input id="d${i}" type="number" value="360"></div></div>
+<div class="r"><div><label>אורך</label><input id="w${i}" type="number"></div><div><label>גובה</label><input id="h${i}" type="number"></div><div><label>עומק</label><input id="d${i}" type="number" value="" placeholder="360"></div></div>
 <div class="r" style="align-items:center"><small id="wh${i}" style="flex:1"></small><div style="flex:none"><button class="pb rst" id="rs${i}">↺ חשב מהנוסחה</button></div></div>
 <div class="r"><div><label>מספר התחלה</label><input id="s${i}" type="number" value="1"></div><div></div></div>
 <label>כותרת האופציה בשרטוט (ריק = ברירת מחדל)</label><input id="ot${i}" type="text" placeholder="">
@@ -864,12 +980,12 @@ function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:fl
 <div id="accty${i}" class="stp-wrap"></div><div id="accl${i}"></div>
 <label>לחצי על התאים שבהם יש נלווה (אפשר גם לגרור על כמה תאים). הסוג הוא זה שנבחר למעלה, וכמה תאים צמודים מאותו סוג מתאחדים לתא אחד</label><div class="mini" id="g${i}"></div></div>`}
 function renderTitles(){BX.forEach((i,k)=>{$("jnw"+i).style.display=k?"":"none";if(!k)$("jn"+i).value="0";$("ot"+i).placeholder=boxTitle(i).replace("'","");$("bt"+i).textContent=boxTitle(i);$("at"+i).textContent="נלווים ב"+boxTitle(i);$("rm"+i).style.display=""});
-  const full=BX.length>=MAXBOX;$("box_add").disabled=full;$("box_join").disabled=full;$("box_hint").textContent=full?"אי אפשר יותר מ-"+MAXBOX+" תיבות בגיליון אחד (הן יהיו קטנות מדי לקריאה).":BX.length+" תיבות בגיליון. הן מסתדרות אוטומטית בדף."}
+  const full=BX.length>=MAXBOX;$("box_add").disabled=full;if($("bar_add"))$("bar_add").disabled=full;$("box_join").disabled=full;$("opt_add").disabled=full;$("phone_add").disabled=full;if($("bar_phone"))$("bar_phone").disabled=full;$("box_hint").textContent=full?"אי אפשר יותר מ-"+MAXBOX+" תיבות בגיליון אחד (הן יהיו קטנות מדי לקריאה).":BX.length+" תיבות בגיליון. הן מסתדרות אוטומטית בדף."}
 function addBox(init){
   if(BX.length>=MAXBOX)return 0;
   const i=nextBox++;BX.push(i);lab[i]={};dirty["w"+i]=0;dirty["h"+i]=0;
   $("boxes").insertAdjacentHTML("beforeend",boxHTML(i));
-  const o=Object.assign({c:4,r:3,mt:mnt.id},init||{});$("c"+i).value=o.c;$("r"+i).value=o.r;$("mt"+i).value=o.mt;
+  const o=Object.assign({c:4,r:3,mt:mnt.id},init||{});$("c"+i).value=o.c;$("r"+i).value=o.r;$("mt"+i).value=o.mt;$("cnt"+i).value=o.cnt||"1";
   return i}
 function wireBox(i){
   $("box"+i).querySelectorAll("input,select,textarea").forEach(wireInput);
@@ -877,17 +993,21 @@ function wireBox(i){
   $("n"+i).oninput=()=>{if($("n"+i).value!=="")setAccCount(i,parseInt($("n"+i).value)||0)};   // "כמה נלווים": פועל מיד בהקלדה; שדה ריק לא מוחק כלום
   $("add"+i).onclick=()=>setAccCount(i,accList(i).filter(x=>x.ok).length+1);
   $("rm"+i).onclick=()=>removeBox(i);
+  $("mt"+i).addEventListener("change",syncPhoneReg);   // בחירת "תיבת טלפונים" בכרטיס התיבה -> איסוף ממפעלנו כברירת מחדל
+  $("cnt"+i).addEventListener("change",()=>{renderTitles();refresh()});
   $("bp"+i).onclick=()=>{bpos[unitOf(i).i]={dx:0,dy:0};refresh()};
   showPost(i)}
 function removeBox(i){
   if(!confirm("להסיר את "+boxTitle(i)+" מהגיליון? אי אפשר לבטל את זה."))return;
   $("box"+i).remove();BX=BX.filter(x=>x!==i);delete lab[i];delete bpos[i];delete dirty["w"+i];delete dirty["h"+i];
   renderTitles();if(BX.length)accChanged(BX[0]);else{renderGrids();refresh()}}
-function newBox(init){const i=addBox(init);if(!i)return 0;wireBox(i);renderTitles();return i}
+function newBox(init){const i=addBox(init);if(!i)return 0;wireBox(i);syncPhoneReg();renderTitles();return i}
 $("scale_r").addEventListener("input",()=>{$("scale").value=$("scale_r").value;refresh()});
 $("scale_auto").onclick=()=>{$("scale").value="";refresh()};
 $("lay_reset").onclick=()=>{["gx","gy","dx","dy"].forEach(k=>{$("lay_"+k).value=LAY0[k];$("lay_"+k+"_v").textContent=LAY0[k]});BX.forEach(i=>{bpos[i]={dx:0,dy:0}});refresh()};
 $("box_add").onclick=()=>{if(newBox())accChanged(BX[0])};
+$("phone_add").onclick=()=>{if(newBox({c:2,r:5,mt:"phone"}))accChanged(BX[0])};   // תיבת טלפונים: 2 עמודות x 5 שורות כמו הדוגמה הראשונה של שיר
+$("opt_add").onclick=()=>{if(newBox({cnt:"0"}))accChanged(BX[0])};
 $("box_join").onclick=()=>{const prev=BX[BX.length-1],i=newBox();if(!i)return;   // תיבה כפולה: אותה מידה כמו הקודמת, מחוברת אליה
   if(prev){["c","r","d","w","h","mt"].forEach(k=>{$(k+i).value=$(k+prev).value});showPost(i)}
   $("jn"+i).value="1";["c","w","h"].forEach(k=>$(k+i).dispatchEvent(new Event("input",{bubbles:true})));accChanged(BX[0])};
@@ -905,7 +1025,7 @@ $("pdf").onclick=printPdf;
 /* ---------- גיליונות: כל גיליון = דף A4 עם תיבות משלו ----------
    ה-DOM תמיד מציג גיליון אחד (הנוכחי). captureSheet שומר אותו ל-sheets[curSheet], applySheet טוען גיליון אחר לתוך ה-DOM.
    כל מה שיוצא (PDF/DXF/מחיר) עובר דרך applySheet+build, כך שיש רק מסלול בנייה אחד. משותף לכל הגיליונות: פרטי לקוח, תמחור, מיקום טקסטים (tpos). */
-const SH_BOXF=["jn","mt","ph","plx","prx","pmx","pmp","xm","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
+const SH_BOXF=["cnt","wb","hr","dp","dpo","jn","mt","ph","plx","prx","pmx","pmp","xm","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
 let sheets=[{title:"",eq:0}],curSheet=0;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function newSheetState(){return{title:"",eq:0,boxes:[],
@@ -920,7 +1040,7 @@ function applySheet(k,quiet){curSheet=k;const sh=sheets[k];
   Object.keys(lab).forEach(x=>delete lab[x]);Object.keys(bpos).forEach(x=>delete bpos[x]);
   Object.keys(dirty).forEach(x=>{if(/^[wh]\d+$/.test(x))delete dirty[x]});
   (sh.boxes||[]).forEach(b=>{const i=addBox();wireBox(i);$("on"+i).checked=b.on;
-    SH_BOXF.forEach(kk=>$(kk+i).value=b.v[kk]??(kk==="jn"?"0":""));dirty["w"+i]=b.dw;dirty["h"+i]=b.dh;lab[i]=clone(b.lab);bpos[i]=clone(b.bpos);showPost(i)});
+    SH_BOXF.forEach(kk=>$(kk+i).value=b.v[kk]??(kk==="jn"||kk==="wb"||kk==="hr"?"0":kk==="cnt"?"1":""));dirty["w"+i]=b.dw;dirty["h"+i]=b.dh;lab[i]=clone(b.lab);bpos[i]=clone(b.bpos);showPost(i)});
   const L=sh.lay||newSheetState().lay;SH_LAY.forEach(kk=>{$(kk).value=L[kk];$(kk+"_v").textContent=L[kk]});
   const F=sh.fld||newSheetState().fld;SH_FLD.forEach(kk=>$(kk).value=F[kk]);dirty.price=sh.dp||0;dirty.inst=sh.di||0;
   free.length=0;clone(sh.free||[]).forEach(f=>free.push(f));fid=sh.fid||0;$("sh_title").value=sh.title||"";
@@ -934,7 +1054,7 @@ function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,
   BX=boxes.map((_,j)=>j+1);lab={};bpos={};dirty={price:sh.dp||0,inst:sh.di||0};
   boxes.forEach((b,j)=>{const i=j+1;lab[i]=b.lab;bpos[i]=b.bpos;dirty["w"+i]=b.dw;dirty["h"+i]=b.dh});
   free=sh.free||(sh.free=[]);fid=sh.fid||0;curSheet=k;virt=true;
-  $=id=>{const m=/^(on|mt|ph|plx|prx|pmx|pmp|xm|c|r|w|h|d|s|ot|ox|jn)(\d+)$/.exec(id);
+  $=id=>{const m=/^(on|mt|ph|plx|prx|pmx|pmp|xm|c|r|w|h|d|s|ot|ox|jn|cnt|wb|hr|dp|dpo)(\d+)$/.exec(id);
     if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f]??"")},set value(x){b.v[f]=x}}}
     if(/^wh\d+$/.test(id))return{textContent:""};
     if(id in L)return{get value(){return String(L[id])},set value(x){L[id]=x}};
