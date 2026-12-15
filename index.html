@@ -213,16 +213,31 @@ const nzf=x=>{const n=parseFloat(x);return isNaN(n)?0:n};
 const SLOT={price:[61,96],phone:[274,369],date:[-35.7,27.9],contact:[-35.4,23],email:[228.6,369],cust:[273.5,366],inst:[15,54],proj:[279,330],qty:[139,238],mount:[42,134],ral:[-85,-52]},SLOT_PAD=1.5;
 // רוחב טקסט בפונט ה-SHX (כמו שהתצוגה מציירת אותו). TECHNO1 מימין לשמאל: נקודת ההכנסה בקצה הימני; romans: בקצה השמאלי
 const textW=(st,raw,h)=>{const F=SHX[st];if(!F)return null;let w=0;for(const ch of raw){const g=F.g[cp1255(ch)];w+=g?g[0]:12}return w*h/F.cap*SHX_W};
-/* CADW: ב-GstarCAD הטקסט יוצא רחב בכ-10% ממה שהתצוגה מחשבת (נמדד מצילומי ה-CAD: תווית "מחיר :" 30 מול 27, מספר טלפון 93 מול 91). שדות שורה אחת מתכווצים לפי הרוחב הזה כדי שלא ייגעו בתווית */
-const CADW=1.1;
 /* תווית של שדה מילוי: הקצה השמאלי שלה (כולל הגדלת "גודל טקסט" בבלוק העליון והרוחב ב-CAD). ערך שורה אחת חייב להסתיים לפני הנקודה הזאת */
 const LABEL_OF={cust:"לכבוד:",phone:"טל':",email:"אימייל:",contact:"איש קשר:",date:"תאריך:",price:"מחיר :",inst:"הובלה והתקנה :"};
-function labelLeft(k){const nm=LABEL_OF[k];if(!nm)return null;const t=ST.T.find(t=>!t[12]&&rawOf(t[1],t[10]).trim()===nm);if(!t)return null;
-  const g=t[4]>400&&t[4]<520&&t[0]!=="BLH-TXT1-5"&&t[2]<9?(parseFloat($("tsz").value)||1):1;return t[3]-(textW(t[1],t[10],t[2]*g)||0)*CADW}
+/* שורות השדות בבלוק העליון (שיר 2026-12-15: "השורות לא מסודרות, לא באותו אורך ולא באותו מרחק מהנקודותיים"). מקום אחד לכל הפריסה:
+   בכל עמודה הנקודתיים של כל התוויות בטור אחד (בנקודתיים השמאלית ביותר, אחרי הגדלת "גודל טקסט"), וכל קו מילוי מתחיל באותה נקודה ונגמר ROW_GAP לפני הנקודתיים - אותו אורך ואותו מרווח.
+   rowLayout() מחשב פעם אחת לכל build; התוויות, הקווים, SLOT/SLOTC (אזור הערך) ומיקום הערכים - כולם נגזרים ממנו */
+const FROWS={R:["cust","phone","email"],L:["date","contact"]},ROW_GAP=2,SLOT0=JSON.parse(JSON.stringify(SLOT)),SLOTC0={...SLOTC};let ROWL={};
+function rowLayout(){const TS=parseFloat($("tsz").value)||1,out={};
+  for(const side in FROWS){const rs=[];
+    FROWS[side].forEach(k=>{const t=ST.T.find(t=>!t[12]&&rawOf(t[1],t[10]).trim()===LABEL_OF[k]);if(!t)return;const s0=SLOT0[k];
+      const ln=ST.L.find(l=>Math.abs(l[2]-l[4])<.01&&Math.abs(t[4]-l[2])<4&&Math.min(l[1],l[3])<s0[1]&&Math.max(l[1],l[3])>s0[0]);
+      rs.push({k,t,w:textW(t[1],t[10],t[2]*TS)||0,ln})});
+    if(!rs.length)continue;
+    const colon=Math.min(...rs.map(r=>r.t[3]-r.w)),l=Math.min(...rs.map(r=>SLOT0[r.k][0])),r=colon-ROW_GAP;
+    rs.forEach(o=>{const s0=SLOT0[o.k];out[o.k]={colon,labX:colon+o.w,lab:o.t,ln:o.ln,slot:[l,r],dl:l-s0[0],dr:r-s0[1],dc:(l+r)/2-(s0[0]+s0[1])/2}})}
+  return out}
+function applyRows(){ROWL=rowLayout();for(const k in SLOT0)SLOT[k]=SLOT0[k].slice();for(const k in SLOTC0)SLOTC[k]=SLOTC0[k];
+  for(const k in ROWL){SLOT[k]=ROWL[k].slot.slice();SLOTC[k]=(ROWL[k].slot[0]+ROWL[k].slot[1])/2}}
+/* הזזת ערך בשורה: romans מעוגן משמאל זז עם תחילת הקו, TECHNO1 (נקודת הכנסה בקצה הימני) עם סוף הקו, ממורכז עם המרכז */
+const rowDx=(k,st,j)=>{const r=ROWL[k];if(!r)return 0;return j===1||j===4?r.dc:st==="TECHNO1"?r.dr:r.dl};
+function labelLeft(k){if(ROWL[k]&&!(k==="inst"&&instMode()!=="price"))return ROWL[k].colon;const nm=LABEL_OF[k];if(!nm||(k==="inst"&&instMode()!=="price"))return null;   /* במצב טקסט ("איסוף ממפעלנו"/"כולל הובלה") התווית לא מצוירת - אסור לפנות לה מקום (2026-12-15: הטקסט יצא בגובה 3 במקום 7). אותו תנאי כמו ב-labelHits */const t=ST.T.find(t=>!t[12]&&rawOf(t[1],t[10]).trim()===nm);if(!t)return null;
+  const g=t[4]>400&&t[4]<520&&t[0]!=="BLH-TXT1-5"&&t[2]<9?(parseFloat($("tsz").value)||1):1;return t[3]-(textW(t[1],t[10],t[2]*g)||0)}
 /* טקסט ארוך שגולש מהמשבצת: קודם מקטינים, ובתאי הטבלה (WRAP) גם שוברים ל-2-3 שורות. מחזיר {lines,f} (f = מקדם הקטנה) או null אם נכנס */
 const WRAP={mount:1,qty:1,ral:1},FIT_MIN=.4;
 function fitField(k,st,txt,h){const sl=k==="inst"&&instMode()!=="price"?[20,INST_X+SLOT_PAD]:SLOT[k];if(!sl||!txt)return null;
-  const lim=labelLeft(k),end=lim==null?sl[1]:Math.min(sl[1],lim-SLOT_PAD),sz=(tpos[k]&&tpos[k].sz)||1,avail0=end-sl[0]-2*SLOT_PAD,avail=k==="date"&&lim!=null?Math.min(avail0,2*(lim-SLOT_PAD-SLOTC.date)):avail0,cons=WRAP[k]?1:CADW,W=t=>(textW(st,rawOf(st,t),h*sz)||0)*cons,w0=textW(st,rawOf(st,txt),h*sz)==null?null:W(txt);   /* cons: רוחב שמרני (בלי מקדם ה-0.8 של התצוגה) לשדות שורה אחת - ב-CAD של המשתמש הטקסט יצא רחב יותר ונגע בתווית שלידו */
+  const lim=labelLeft(k),end=lim==null?sl[1]:Math.min(sl[1],lim-SLOT_PAD),sz=(tpos[k]&&tpos[k].sz)||1,avail0=end-sl[0]-2*SLOT_PAD,avail=k==="date"&&lim!=null?Math.min(avail0,2*(lim-SLOT_PAD-SLOTC.date)):avail0,W=t=>textW(st,rawOf(st,t),h*sz)||0,w0=textW(st,rawOf(st,txt),h*sz)==null?null:W(txt);   /* textW = הרוחב האמיתי ב-CAD (SHX_W=1, נמדד 2026-12-15) - אין צורך במקדם ביטחון */
   if(w0==null||w0<=avail)return null;
   if(!WRAP[k])return{lines:[txt],f:Math.max(FIT_MIN,avail/w0)};
   const words=txt.split(" ").filter(Boolean);if(words.length<2)return{lines:[txt],f:Math.max(FIT_MIN,avail/w0)};
@@ -297,9 +312,19 @@ function autoDims(){BX.forEach(i=>{const f=FORM[boxM(i).form],{c,r}=gridDims(i);
   if(!dirty["w"+i])$("w"+i).value=f.wc+(f.px||PITCHX)*c;
   if(!dirty["h"+i])$("h"+i).value=f.hc+f.ph*r+(boxM(i).xm==="plinth"?xmOf(i):0);
   $("d"+i).placeholder=String(f.dpt||DEPTH0);   // עומק: ריק = ברירת המחדל של סוג התיבה (360, ובתיבת טלפונים 200)
-  $("wh"+i).textContent=(dirty["w"+i]||dirty["h"+i])?"מידות שהוזנו ידנית":"מחושב אוטומטית (נוסחת "+f.n+")"})}
+  const man=dirty["w"+i]||dirty["h"+i],cs=cellSize(f,c,r,num($("w"+i).value,f.wc+(f.px||PITCHX)*c),num($("h"+i).value,f.hc+f.ph*r),boxM(i).xm==="plinth"?xmOf(i):0),el=$("wh"+i);
+  el.textContent=(man?"מידות שהוזנו ידנית":"מחושב אוטומטית (נוסחת "+f.n+")")+" · תא "+Math.round(cs.cw)+"×"+Math.round(cs.ch)+(cs.warn?" - התיבה קטנה מדי לכמות התאים, הגדילי את המידה או הורידי עמודות/שורות":"");
+  el.style.color=cs.warn?"#e53935":""})}
 
 /* ---------- פריסה: מה גודל כל אופציה, ואיזה קנה מידה נכנס לדף ---------- */
+/* גודל התא בפועל (שיר 2026-12-15: "אם משנים את המידות בתיבות, שישתנו רק גדלי התיבות (וישארו שוות) ולא הרווחים ולא הדפנות").
+   מידה שהוקלדה שונה מהנוסחה: ההפרש מתחלק שווה בין התאים (רוחב/גובה תא ומרחק בין תאים גדלים יחד) - הדפנות והרווחים בין התאים לא משתנים.
+   תא לא יורד מ-CELL_MIN; אז warn=true (התיבה קטנה מדי למספר התאים). מקום אחד: הציור (drawOption) והכיתוב בכרטיס (autoDims) */
+const CELL_MIN=40;
+function cellSize(f,c,r,W,H,plinth){const px=f.px||PITCHX,cw=f.cw||CELLW,ch=f.ch||CELLH,W0=f.wc+px*c,H0=f.hc+f.ph*r+(plinth||0);
+  let ex=(W-W0)/c,ey=(H-H0)/r,warn=false;if(!isFinite(ex))ex=0;if(!isFinite(ey))ey=0;
+  if(cw+ex<CELL_MIN){ex=CELL_MIN-cw;warn=true}if(ch+ey<CELL_MIN){ey=CELL_MIN-ch;warn=true}
+  return{px:px+ex,cw:cw+ex,ch:ch+ey,ph:f.ph+ey,warn}}
 function optGeom(o){const f=FORM[o.m.form],W=num(o.Wv,f.wc+(f.px||PITCHX)*o.c),H=num(o.Hv,f.hc+f.ph*o.r),D=num(o.Dv,f.dpt||DEPTH0);
   return{f,W,H,D,dx:D*0.5,dy:D*0.2886751346}}   // היטל 30 מעלות כמו ב-MBOX.LSP
 const XLf=()=>6.416*(parseFloat($("tsz").value)||1)*1.3;   // מרווח שורות מעל האופציה (לפי גודל הטקסט)
@@ -360,7 +385,9 @@ function build(){
   const E={L:[],T:[],A:[],C:[],P:[],D:[],s:S0,fit:null},v=id=>$(id).value.trim();
   const L=(ly,a,b,c,d)=>E.L.push({ly,a,b,c,d});
   const T=(...a)=>addT(E,...a);
-  ST.L.forEach(l=>{if(instMode()!=="price"&&l[2]===l[4]&&Math.abs(Math.min(l[1],l[3])-INST_LINE[0])<.1&&Math.abs(Math.max(l[1],l[3])-INST_LINE[1])<.1&&Math.abs(l[2]-INST_LINE[2])<.1)return;L(l[0],l[1],l[2],l[3],l[4])});
+  applyRows();const rowLn=new Set(Object.values(ROWL).map(r=>r.ln).filter(Boolean));   // שורות הבלוק העליון: הקווים המקוריים מוחלפים בקווים המסודרים
+  Object.values(ROWL).forEach(r=>{if(r.ln)L(r.ln[0],r.slot[0],r.ln[2],r.slot[1],r.ln[2])});
+  ST.L.forEach(l=>{if(rowLn.has(l))return;if(instMode()!=="price"&&l[2]===l[4]&&Math.abs(Math.min(l[1],l[3])-INST_LINE[0])<.1&&Math.abs(Math.max(l[1],l[3])-INST_LINE[1])<.1&&Math.abs(l[2]-INST_LINE[2])<.1)return;L(l[0],l[1],l[2],l[3],l[4])});
   ST.A.forEach(a=>E.A.push({ly:a[0],x:a[1],y:a[2],r:a[3],a1:a[4],a2:a[5]}));
   ST.C.forEach(c=>E.C.push({ly:c[0],x:c[1],y:c[2],r:c[3]}));
   ST.P.forEach(p=>E.P.push({ly:p[0],closed:p[1],pts:p[2]}));
@@ -405,13 +432,16 @@ function build(){
   const im=instMode();
   ST.T.forEach(t=>{let s2=t[10],raw=t[10];
     if(im!=="price"&&!t[12]&&((Math.abs(t[3]-INST_UNIT[0])<.01&&Math.abs(t[4]-INST_UNIT[1])<.01)||(Math.abs(t[3]-INST_LABEL[0])<.01&&Math.abs(t[4]-INST_LABEL[1])<.01)))return;   // היחידה "ש"ח + מע"מ" והתווית "הובלה והתקנה :" לא מוצגות כשהשדה הוא טקסט
-    const txt=im!=="price"&&t[12]==="inst",st=txt?"TECHNO1":t[1],X0=txt?INST_X:t[3],X5=txt?INST_X:t[5];
+    const rl=!t[12]&&Object.values(ROWL).find(r=>r.lab===t),rdx=t[12]?rowDx(t[12],t[1],t[7]):0;   // תווית בשורות העליונות: קצה ימני בטור הנקודתיים; ערך: זז עם הקו שלו
+    const txt=im!=="price"&&t[12]==="inst",st=txt?"TECHNO1":t[1],X0=txt?INST_X:rl?rl.labX:t[3]+rdx,X5=txt?INST_X:rl?rl.labX:t[5]+rdx;
     if(t[12]){if(!(t[12] in val))return;const n=val[t[12]];if(n==='')return;s2=n;raw=rawOf(st,n);}
     else s2=rawOf(t[1],s2);  // טקסט התבנית שמור כבר הפוך (raw); לתצוגה מחזירים לסדר רגיל
     const p=placeText(t[12],X0,t[4],X5,t[6],t[7]),hh=txt?INST_H:t[2]*(grow(t)?TS:1),ax=t[12]?alignedX(t[12],st,raw,hh):null,px=ax!=null?ax+tpos[t[12]].dx:p.x;
     const ft=t[12]&&!txt?fitField(t[12],st,s2,hh):t[12]&&txt?fitField(t[12],st,s2,hh):null,L=ft?ft.lines:[s2],h1=ft?hh*ft.f:hh,lh=h1*((t[12]&&tpos[t[12]]&&tpos[t[12]].sz)||1)*1.3;
     L.forEach((ln,li)=>{const dy=(L.length-1)/2*lh-li*lh,rw=ft?rawOf(st,ln):raw,ax1=ft?alignedX(t[12],st,rw,h1):ax,px0=ft?(ax1!=null?ax1+tpos[t[12]].dx:p.x):px,lim=t[12]&&st==="TECHNO1"&&ax1==null&&!(tpos[t[12]]&&tpos[t[12]].center)?labelLeft(t[12]):null,dxk=(tpos[t[12]]&&tpos[t[12]].dx)||0,px1=lim==null?px0:px0+Math.min(0,lim-SLOT_PAD-(px0-dxk));   // ערך TECHNO1 (מעוגן בקצה הימני) לא נכנס מתחת לתווית שלידו; כמה שורות: ממורכזות סביב השורה המקורית
-      T(t[0],st,h1,px1,p.y+dy,ax1!=null?0:p.j,t[8],ln,rw,t[11],t[9],t[12]);E.T[E.T.length-1].ax=ax1!=null?px1:p.ax;E.T[E.T.length-1].ay=p.ay+dy})});
+      T(t[0],st,h1,px1,p.y+dy,ax1!=null?0:p.j,t[8],ln,rw,t[11],t[9],t[12]);const e=E.T[E.T.length-1];e.ax=ax1!=null?px1:p.ax;e.ay=p.ay+dy;
+      if(t[12]&&st!=="TECHNO1"&&(e.j===1||e.j===4)){const lm=labelLeft(t[12]);if(lm!=null){const c=e.ax!=null?e.ax:e.x,ov=c+(textW(e.st,e.raw,e.h)||0)*(e.wf||1)/2-(lm-SLOT_PAD);if(ov>0){e.x-=ov;e.ax=c-ov}}}   /* ערך ממורכז (למשל תאריך בגודל טקסט 150%) שגם אחרי ההקטנה המרבית נוגע בתווית שלו - זז שמאלה. 2026-12-15 */
+    })});
   // פתיחה / מידות: עברית ב-TECHNO1, אחרת (למשל "mm" או מספרים) ב-romans
   Object.keys(XF).forEach(k=>{const s=v(k);if(!s)return;const f=XF[k],p=placeText(k,f.x,f.y,f.x,f.y,f.j),st=heb(s)?"TECHNO1":"romans";
     T("BLH-5",st,7.259*TS,p.x,p.y,p.j,0,s,rawOf(st,s),null,1,k);E.T[E.T.length-1].ax=p.ax;E.T[E.T.length-1].ay=p.ay});
@@ -437,7 +467,7 @@ function dimVert(E,x,yB,yT,txt,key,side=-1,xo=0){const xd=x+side*(6.23+xo);   /*
   addDim(E,0,[xd,yT],[xd+side*DTO,(yT+yB)/2],[x,yB],[x,yT],90,[[x+side*.6,yB,xd+side*1.5,yB],[x+side*.6,yT,xd+side*1.5,yT],[xd,yB,xd,yT]],[AR(xd,yB,-Math.PI/2),AR(xd,yT,Math.PI/2)],txt,90);E.D[E.D.length-1].k=key}
 function drawOption(E,o,s,TS){
   const g=o.g,f=g.f,x0=o.xR-(g.dx+g.W)*s,xr=x0+g.W*s,yB=o.yB,yT=o.yT,dxu=g.dx*s,dyu=g.dy*s,tc=topClash(o,s);
-  const PITCHX=f.px||280,CELLW=f.cw||260,CELLH=f.ch||115;   // מידות התא לפי סוג התיבה (בצל על הקבועים הכלליים)
+  const cs=cellSize(f,o.c,o.r,g.W,g.H,o.m.xm==='plinth'?o.xm:0),PITCHX=cs.px,CELLW=cs.cw,CELLH=cs.ch,PH=cs.ph;   // מידות התא בפועל (נוסחת סוג התיבה + חלוקה שווה של מידה שהוקלדה) - cellSize
   const L=(ly,a,b,c,d)=>E.L.push({ly,a,b,c,d}),T=(...a)=>addT(E,...a);
   // מסגרת קדמית + קצוות העומק הגלויים בלבד (כמו ב-MBOX.LSP)
   // תיבה מחוברת לשכנה מימין (hideR): הצד הימני שלה צמוד ומוסתר; ולשכנה משמאל (hideL): קו התפר העליון נצייר רק פעם אחת
@@ -460,17 +490,17 @@ function drawOption(E,o,s,TS){
     const tx="ארון הפקדה לטלפונים סלולריים",rw=rawOf("TECHNO1",tx),w1=textW("TECHNO1",rw,1)||20,hT=Math.max(1.2,Math.min(6.416*TS,0.9*g.W*s/w1,50*s*0.5)),cxT=(x0+xr)/2,cyT=yT-45*s;
     T("BLH-2","TECHNO1",hT,cxT,cyT,4,0,tx,rw);E.T[E.T.length-1].ax=cxT;E.T[E.T.length-1].ay=cyT}
   // גריד: קווים אנכיים בשני צדי כל תא, אופקיים בתחתית כל שורה ובראש הגריד
-  const gx=x0+f.mx*s,gy=yB+(f.my+(o.m.xm==='plinth'?o.xm:0))*s,gw=((o.c-1)*PITCHX+CELLW)*s,gh=((o.r-1)*f.ph+CELLH)*s;
+  const gx=x0+f.mx*s,gy=yB+(f.my+(o.m.xm==='plinth'?o.xm:0))*s,gw=((o.c-1)*PITCHX+CELLW)*s,gh=((o.r-1)*PH+CELLH)*s;
   // כמו MAILBOX_v6.LSP: אנכיים לכל שורה בנפרד, אופקיים לכל תא בנפרד - הרווחים בין השורות והתאים נשארים ריקים
   // תאים שמתאחדים (am): בלי הקווים שביניהם; הקווים נמשכים ברצף גם מעל הרווחים בין התאים
   const CL=f.detail?"BLH2":"BLH-4";   // תיבה מפורטת: קווי התאים בסגול
-  const am=accMap(o.lab,o.c,o.r),yb=k=>gy+k*f.ph*s;
+  const am=accMap(o.lab,o.c,o.r),yb=k=>gy+k*PH*s;
   if(!f.phone)for(let k=0;k<o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=yb(k),b=o.r-1-k;
     if(!(j>0&&accR(am,b,j-1)))L(CL,x,y,x,y+CELLH*s);if(!accR(am,b,j))L(CL,x+CELLW*s,y,x+CELLW*s,y+CELLH*s);
-    if(accD(am,b,j)&&f.ph>CELLH){
+    if(accD(am,b,j)&&PH>CELLH){
       const y0=yb(k)+CELLH*s,y1=yb(k+1);
       if(!(j>0&&accR(am,b,j-1)))L(CL,x,y0,x,y1);if(!accR(am,b,j))L(CL,x+CELLW*s,y0,x+CELLW*s,y1)}}
-  if(!f.phone)for(let k=0;k<=o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=k<o.r?yb(k):gy+(o.r-1)*f.ph*s+CELLH*s,rb=k<o.r?o.r-1-k:0;
+  if(!f.phone)for(let k=0;k<=o.r;k++)for(let j=0;j<o.c;j++){const x=gx+j*PITCHX*s,y=k<o.r?yb(k):gy+(o.r-1)*PH*s+CELLH*s,rb=k<o.r?o.r-1-k:0;
     if(k<o.r&&accD(am,rb,j))continue;
     L(CL,x,y,x+CELLW*s,y);
     if(accR(am,rb,j))L(CL,x+CELLW*s,y,x+PITCHX*s,y)}
@@ -493,7 +523,7 @@ function drawOption(E,o,s,TS){
     G(x0+R,yB,xr-R,yB);G(x0+R,yT,xr-R,yT);G(x0,yB+R,x0,yT-R);G(xr,yB+R,xr,yT-R);
     arc(x0+R,yB+R,Math.PI);arc(xr-R,yB+R,1.5*Math.PI);arc(xr-R,yT-R,0);arc(x0+R,yT-R,Math.PI/2);
     G(x0+ins,yB,x0+ins,yT);G(xr-ins,yB,xr-ins,yT);G(x0,yT-ins,xr,yT-ins);G(x0,yB+ins,xr,yB+ins);
-    const xl=x0+ins,xrr=xr-ins,cwp=PITCHX*s,rt=k=>yT-(90+120*k)*s,rb=k=>rt(k)-100*s;
+    const xl=x0+ins,xrr=xr-ins,cwp=PITCHX*s,rt=k=>yT-(90+PH*k)*s,rb=k=>rt(k)-CELLH*s;
     M(xl,yT-70*s,xrr,yT-70*s);M(xl,yT-70*s,xl,rt(0));   // פס הכותרת: קו מגנטה + חיבור שמאלי
     for(let k=0;k<o.r;k++){M(xl,rt(k),xrr,rt(k));M(xl,rb(k),xrr,rb(k));
       for(let j=1;j<o.c;j++)Y(xl+j*cwp,rb(k),xl+j*cwp,rt(k));
@@ -504,10 +534,10 @@ function drawOption(E,o,s,TS){
     for(let k=0;k<o.r;k++)for(let j=0;j<o.c;j++)num(o.s+k*o.c+j,k===0&&j===0?xl+79*s:xl+j*cwp+cwp/2,(rt(k)+rb(k))/2);   // כל התאים ממוספרים, משמאל לימין ומלמעלה למטה
     n=o.s+o.c*o.r}
   if(!f.phone)for(let b=0;b<o.r;b++)for(let a=0;a<o.c;a++){
-    let cx=gx+a*PITCHX*s+CELLW*s/2,cy=gy+(o.r-1-b)*f.ph*s+CELLH*s/2;const ql=o.lab[b+","+a],am0=am[b+","+a];
+    let cx=gx+a*PITCHX*s+CELLW*s/2,cy=gy+(o.r-1-b)*PH*s+CELLH*s/2;const ql=o.lab[b+","+a],am0=am[b+","+a];
     if(am0){
       if(!am0.first)continue;   // כיתוב אחד לתא ממוזג, במרכזו
-      cx+=(am0.w-1)*PITCHX*s/2;cy-=(am0.h-1)*f.ph*s/2;
+      cx+=(am0.w-1)*PITCHX*s/2;cy-=(am0.h-1)*PH*s/2;
       const q=am0.t,h1=ha*(q.length>6?0.85:1);T("BLH-3","TECHNO1",h1,cx,cy,4,0,q,rawOf("TECHNO1",q));
     }else if(ql&&ql.length){
       const h1=ha*(ql.some(q=>q.length>6)?0.85:1);
@@ -638,7 +668,7 @@ function printPdf(){preparePrint();const t=document.title;document.title=($("fn"
 // romans משמאל לימין. אות חסרה בפונט = רווח. הנתונים ב-SHX (tools/extract_shx.py).
 const cp1255=ch=>{const c=ch.charCodeAt(0);return c<128?c:(c>=0x5d0&&c<=0x5ea?c-0x5d0+224:0)};
 const r2=v=>Math.round(v*100)/100;
-const SHX_W=.8;   // רוחב אותיות ה-SHX בפועל ב-CAD ביחס למידות הקובץ: נמדד על Drawing7 פתוח ב-CAD (טלפון, אימייל, שם איש קשר: כולם ~0.8)
+const SHX_W=1;   // רוחב אותיות ה-SHX ב-CAD = כלל הגופן (רוחב האות x גובה / גובה הגופן), בלי מקדם. נמדד 2026-12-15 בגיליון כיול ב-GstarCAD (tools/width_calibration.py): Techno1 ו-romans נגמרים בדיוק ב-1.0. ה-0.8 הקודם (מצילומי Drawing7) היה שגוי - הטקסט ב-CAD יצא רחב ב-25% מהתכנון
 function shxText(t,F,X,Y,ctr,print,passive,col){
   const str=t.raw!=null?t.raw:t.s;if(!str)return "";
   const sc=t.h/F.cap,wf=(t.wf||1)*SHX_W,gl=[...str].map(ch=>F.g[cp1255(ch)]||null);
@@ -1056,7 +1086,7 @@ function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,
   free=sh.free||(sh.free=[]);fid=sh.fid||0;curSheet=k;virt=true;
   $=id=>{const m=/^(on|mt|ph|plx|prx|pmx|pmp|xm|c|r|w|h|d|s|ot|ox|jn|cnt|wb|hr|dp|dpo)(\d+)$/.exec(id);
     if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f]??"")},set value(x){b.v[f]=x}}}
-    if(/^wh\d+$/.test(id))return{textContent:""};
+    if(/^wh\d+$/.test(id))return{textContent:"",style:{}};   // style: autoDims צובע את הכיתוב באדום כשהתא קטן מדי (2026-12-16)
     if(id in L)return{get value(){return String(L[id])},set value(x){L[id]=x}};
     if(id in F)return{get value(){return String(F[id])},set value(x){F[id]=x}};
     if(id==="sh_title")return{get value(){return sh.title||""},set value(x){sh.title=x}};
