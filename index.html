@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -17,6 +17,15 @@ body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--fg);
 #secbar #bar_add{background:#16a34a;color:#fff;font-size:15px;padding:6px 16px}#secbar #bar_add:hover{background:#15803d}#secbar #bar_phone{background:#7c3aed;color:#fff;padding:6px 14px}#secbar #bar_phone:hover{background:#6d28d9}#secbar #bar_phone:disabled{background:#9ca3af;cursor:not-allowed}
 #secbar #bar_add:disabled{background:#9ca3af;cursor:not-allowed}
 #secbar #build_ver{font:11px Arial,sans-serif;color:#888;margin-inline-start:6px;white-space:nowrap}
+#proj_box{position:relative;display:flex;align-items:center;gap:6px;padding-inline-end:10px;margin-inline-end:4px;border-inline-end:1px solid var(--bd)}
+#proj_box label{font:700 13px Arial,sans-serif;margin:0}
+#proj_sel{width:auto;max-width:280px;margin:0;padding:5px 8px;border:1px solid var(--bd);border-radius:10px;font:700 14px Arial,sans-serif}
+#secbar #proj_new{background:#0e7490;color:#fff}#secbar #proj_new:hover{background:#155e75}
+#secbar #proj_more{border:1px solid var(--bd);padding:4px 10px;font-size:16px}
+#proj_menu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:40;flex-direction:column;min-width:200px;padding:6px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#secbar #proj_menu button{text-align:start;font-weight:400}
+#proj_msg{color:#b91c1c;font:700 13px Arial,sans-serif}
+.panel input.toolong{border-color:#dc2626!important;background:#fef2f2}.toolong-n{display:block;color:#b91c1c;font-weight:700}
 #secbar .hide{margin-inline-start:auto;border:1px solid var(--bd);font-weight:400;font-size:12px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
 h2{font-size:15px;margin:0 0 6px}
@@ -75,7 +84,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <div id="sh_tabs" style="display:flex;flex-wrap:wrap;gap:6px"></div>
 <label>כותרת הגיליון (מופיעה בדף, לא חובה)</label><input id="sh_title" placeholder="למשל: בניין א' / קומה 2">
 <div class="r" style="margin-top:8px"><div><button class="pb" id="sh_dup" style="width:100%!important">שכפל גיליון</button></div><div><button class="pb" id="sh_del" style="width:100%!important;background:#b33!important;color:#fff!important">מחק גיליון</button></div></div>
-<small>גיליון חדש מתחיל ריק (בלי תיבות): מוסיפים תיבות עם "+ הוסף תיבה". "שכפל גיליון" יוצר עותק מלא. כל הגיליונות מוצגים זה לצד זה בתצוגה. לחיצה על גיליון (או על הלשונית שלו) פותחת אותו לעריכה, והכפתור ▣ בתצוגה מגדיל אותו. כל גיליון הוא דף A4 נפרד עם תיבות משלו. פרטי הלקוח, התמחור והגדרות הטקסט משותפים לכל הגיליונות. מחיר, הובלה וכמות הם לכל גיליון. ה-PDF יוצא כקובץ אחד עם עמוד לכל גיליון, וה-DXF כקובץ לכל גיליון (ZIP אם יש יותר מאחד).</small></div>
+<small>הגיליונות שייכים לפרויקט שנבחר בסרגל העליון (פרויקט: ▾). כל פרויקט נשמר אוטומטית בדפדפן הזה עם הגיליונות ופרטי ההצעה שלו. המחירון משותף לכל הפרויקטים. בתפריט ⋯ יש שינוי שם, שכפול, שמירה לקובץ (גיבוי או מעבר למחשב אחר) וטעינה מקובץ.<br>גיליון חדש מתחיל ריק (בלי תיבות): מוסיפים תיבות עם "+ הוסף תיבה". "שכפל גיליון" יוצר עותק מלא. כל הגיליונות מוצגים זה לצד זה בתצוגה. לחיצה על גיליון (או על הלשונית שלו) פותחת אותו לעריכה, והכפתור ▣ בתצוגה מגדיל אותו. כל גיליון הוא דף A4 נפרד עם תיבות משלו. פרטי הלקוח, התמחור והגדרות הטקסט משותפים לכל הגיליונות. מחיר, הובלה וכמות הם לכל גיליון. ה-PDF יוצא כקובץ אחד עם עמוד לכל גיליון, וה-DXF כקובץ אחד שבו הגיליונות זה לצד זה (גיליון 1 מימין).</small></div>
 <div class="card" data-sec="acc"><h2>נלווים - סוגים</h2>
 <div id="pal" style="display:flex;flex-wrap:wrap;gap:5px"></div>
 <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px"><input id="acc_all" type="checkbox" checked style="width:auto"> נלווים זהים בכל האופציות</label>
@@ -115,7 +124,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <h2 style="margin-top:12px">שורות חופשיות בגיליון</h2>
 <button class="pb" id="fl_add">+ הוסף שורה חופשית</button>
 <div id="fl_list"></div>
-<small>כל שורה מופיעה ממורכזת בדף (בין הכותרת לשדות). כדי למקם אותה: לחץ וגרור בתצוגה, או השתמש בחצים. שורה בעברית נכתבת בפונט העברי של התבנית.</small></div>
+<small>כל שורה מופיעה ממורכזת בדף (בין הכותרת לשדות). כדי למקם אותה: לחץ וגרור בתצוגה, או השתמש בחצים. שורה בעברית נכתבת בפונט העברי של התבנית.<br><b>שכפול טקסט:</b> קליק ימני על כל טקסט בשרטוט (או לחיצה על ערך) ← "שכפל טקסט". העותק מופיע מתחת למקור כשורה חופשית: גוררים אותו למקום ועורכים אותו כאן.</small></div>
 <div class="card" data-sec="price"><h2>תמחור</h2>
 <div class="r"><div><label>טלפונים: מחיר לתא בלי טעינה</label><input id="p_cell_ph" type="number" value="180" min="0"></div><div><label>טלפונים: מחיר לתא עם טעינה</label><input id="p_cell_phc" type="number" value="290" min="0"></div></div>
 <label>תיבת טלפונים - לחשב מחיר</label><select id="ph_chg"><option value="0">בלי טעינה</option><option value="1">עם טעינה</option></select>
@@ -210,7 +219,7 @@ const getTp=k=>tpos[k]||(tpos[k]={dx:0,dy:0,center:(String(k).startsWith("free:"
 const nzf=x=>{const n=parseFloat(x);return isNaN(n)?0:n};
 // אזור כל שדה מילוי [שמאל,ימין] (נמדד מהקו התחתון / המפרידים בתבנית): ליישור ימין / שמאל בתוך השדה (tpos.al = 2 ימין, 3 שמאל)
 /* SLOT = אזור הטקסט בפועל, לא הקו התחתון: מסתיים לפני התווית שלידו (מחיר/הובלה/כמות/פרויקט: התווית מימין, ב-CAD רחבה כ-30/72/32/90 יחידות). מדוד מצילום ה-CAD: ":" של "מחיר :" ישב על הספרה האחרונה כשהאזור היה עד 105 */
-const SLOT={price:[61,96],phone:[274,369],date:[-35.7,27.9],contact:[-35.4,23],email:[228.6,369],cust:[273.5,366],inst:[15,54],proj:[279,330],qty:[139,238],mount:[42,134],ral:[-85,-52]},SLOT_PAD=1.5;
+const SLOT={price:[61,96],phone:[274,369],date:[-35.7,27.9],contact:[-35.4,23],email:[228.6,369],cust:[273.5,366],inst:[15,54],proj:[279,418],qty:[139,238],mount:[42,134],ral:[-85,-52]},SLOT_PAD=1.5;
 // רוחב טקסט בפונט ה-SHX (כמו שהתצוגה מציירת אותו). TECHNO1 מימין לשמאל: נקודת ההכנסה בקצה הימני; romans: בקצה השמאלי
 const textW=(st,raw,h)=>{const F=SHX[st];if(!F)return null;let w=0;for(const ch of raw){const g=F.g[cp1255(ch)];w+=g?g[0]:12}return w*h/F.cap*SHX_W};
 /* תווית של שדה מילוי: הקצה השמאלי שלה (כולל הגדלת "גודל טקסט" בבלוק העליון והרוחב ב-CAD). ערך שורה אחת חייב להסתיים לפני הנקודה הזאת */
@@ -219,13 +228,20 @@ const LABEL_OF={cust:"לכבוד:",phone:"טל':",email:"אימייל:",contact:
    בכל עמודה הנקודתיים של כל התוויות בטור אחד (בנקודתיים השמאלית ביותר, אחרי הגדלת "גודל טקסט"), וכל קו מילוי מתחיל באותה נקודה ונגמר ROW_GAP לפני הנקודתיים - אותו אורך ואותו מרווח.
    rowLayout() מחשב פעם אחת לכל build; התוויות, הקווים, SLOT/SLOTC (אזור הערך) ומיקום הערכים - כולם נגזרים ממנו */
 const FROWS={R:["cust","phone","email"],L:["date","contact"]},ROW_GAP=2,SLOT0=JSON.parse(JSON.stringify(SLOT)),SLOTC0={...SLOTC};let ROWL={};
-function rowLayout(){const TS=parseFloat($("tsz").value)||1,out={};
+/* ערך ארוך (שיר 2026-12-16: "לא רואים מה מקלידים"): לפני שמקטינים, כל הקווים של אותה עמודה מתחילים שמאלה יותר - רק כמה שצריך לערך הארוך בעמודה -
+   אל השטח הפנוי: העמודה הימנית עד ROW_FREE אחרי התוויות של העמודה השמאלית, השמאלית עד שולי הדף. כל העמודה זזה יחד, כך שהשורות נשארות באותו אורך */
+const ROW_FREE=8;
+function rowLayout(){const TS=parseFloat($("tsz").value)||1,out={},cols={};
   for(const side in FROWS){const rs=[];
     FROWS[side].forEach(k=>{const t=ST.T.find(t=>!t[12]&&rawOf(t[1],t[10]).trim()===LABEL_OF[k]);if(!t)return;const s0=SLOT0[k];
       const ln=ST.L.find(l=>Math.abs(l[2]-l[4])<.01&&Math.abs(t[4]-l[2])<4&&Math.min(l[1],l[3])<s0[1]&&Math.max(l[1],l[3])>s0[0]);
-      rs.push({k,t,w:textW(t[1],t[10],t[2]*TS)||0,ln})});
-    if(!rs.length)continue;
-    const colon=Math.min(...rs.map(r=>r.t[3]-r.w)),l=Math.min(...rs.map(r=>SLOT0[r.k][0])),r=colon-ROW_GAP;
+      const vt=ST.T.find(t=>t[12]===k),val=String(($(k)&&$(k).value)||"").trim(),vh=vt?vt[2]*TS*((tpos[k]&&tpos[k].sz)||1):0;   // הערך בגודל מלא: אותו גובה כמו ב-build/fitField
+      rs.push({k,t,w:textW(t[1],t[10],t[2]*TS)||0,ln,vw:vt&&val?(textW(vt[1],rawOf(vt[1],val),vh)||0):0})});
+    if(rs.length)cols[side]=rs}
+  const colonOf=rs=>Math.min(...rs.map(r=>r.t[3]-r.w));
+  for(const side in cols){const rs=cols[side],colon=colonOf(rs),r=colon-ROW_GAP,l0=Math.min(...rs.map(o=>SLOT0[o.k][0]));
+    const o=side==="R"&&cols.L?cols.L:null,stop=o?colonOf(o)+Math.max(...o.map(x=>x.w))+ROW_FREE:PG.x0+4;   // ימנית: אחרי הקצה הימני של התוויות השמאליות; שמאלית: שולי הדף
+    const need=Math.max(...rs.map(o=>o.vw))+2*SLOT_PAD+.5,l=r-l0>=need?l0:Math.max(Math.min(stop,l0),r-need);
     rs.forEach(o=>{const s0=SLOT0[o.k];out[o.k]={colon,labX:colon+o.w,lab:o.t,ln:o.ln,slot:[l,r],dl:l-s0[0],dr:r-s0[1],dc:(l+r)/2-(s0[0]+s0[1])/2}})}
   return out}
 function applyRows(){ROWL=rowLayout();for(const k in SLOT0)SLOT[k]=SLOT0[k].slice();for(const k in SLOTC0)SLOTC[k]=SLOTC0[k];
@@ -235,7 +251,8 @@ const rowDx=(k,st,j)=>{const r=ROWL[k];if(!r)return 0;return j===1||j===4?r.dc:s
 function labelLeft(k){if(ROWL[k]&&!(k==="inst"&&instMode()!=="price"))return ROWL[k].colon;const nm=LABEL_OF[k];if(!nm||(k==="inst"&&instMode()!=="price"))return null;   /* במצב טקסט ("איסוף ממפעלנו"/"כולל הובלה") התווית לא מצוירת - אסור לפנות לה מקום (2026-12-15: הטקסט יצא בגובה 3 במקום 7). אותו תנאי כמו ב-labelHits */const t=ST.T.find(t=>!t[12]&&rawOf(t[1],t[10]).trim()===nm);if(!t)return null;
   const g=t[4]>400&&t[4]<520&&t[0]!=="BLH-TXT1-5"&&t[2]<9?(parseFloat($("tsz").value)||1):1;return t[3]-(textW(t[1],t[10],t[2]*g)||0)}
 /* טקסט ארוך שגולש מהמשבצת: קודם מקטינים, ובתאי הטבלה (WRAP) גם שוברים ל-2-3 שורות. מחזיר {lines,f} (f = מקדם הקטנה) או null אם נכנס */
-const WRAP={mount:1,qty:1,ral:1},FIT_MIN=.4;
+/* proj: הערך יושב בשורה מתחת לתווית "אתר/ שם פרויקט :" ולכן כל רוחב התא פנוי לו (279-418) ויש מקום לשורה שנייה. עד 2026-12-16 האזור היה [279,330] והטקסט הוקטן ל-40% */
+const WRAP={mount:1,qty:1,ral:1,proj:1},WRAP_DOWN={proj:1},FIT_MIN=.4,FIT_WARN=.7;   // WRAP_DOWN: השורה הראשונה נשארת במקום והבאות יורדות מתחת (התווית מעל, המקום הפנוי למטה)
 function fitField(k,st,txt,h){const sl=k==="inst"&&instMode()!=="price"?[20,INST_X+SLOT_PAD]:SLOT[k];if(!sl||!txt)return null;
   const lim=labelLeft(k),end=lim==null?sl[1]:Math.min(sl[1],lim-SLOT_PAD),sz=(tpos[k]&&tpos[k].sz)||1,avail0=end-sl[0]-2*SLOT_PAD,avail=k==="date"&&lim!=null?Math.min(avail0,2*(lim-SLOT_PAD-SLOTC.date)):avail0,W=t=>textW(st,rawOf(st,t),h*sz)||0,w0=textW(st,rawOf(st,txt),h*sz)==null?null:W(txt);   /* textW = הרוחב האמיתי ב-CAD (SHX_W=1, נמדד 2026-12-15) - אין צורך במקדם ביטחון */
   if(w0==null||w0<=avail)return null;
@@ -313,8 +330,10 @@ function autoDims(){BX.forEach(i=>{const f=FORM[boxM(i).form],{c,r}=gridDims(i);
   if(!dirty["h"+i])$("h"+i).value=f.hc+f.ph*r+(boxM(i).xm==="plinth"?xmOf(i):0);
   $("d"+i).placeholder=String(f.dpt||DEPTH0);   // עומק: ריק = ברירת המחדל של סוג התיבה (360, ובתיבת טלפונים 200)
   const man=dirty["w"+i]||dirty["h"+i],cs=cellSize(f,c,r,num($("w"+i).value,f.wc+(f.px||PITCHX)*c),num($("h"+i).value,f.hc+f.ph*r),boxM(i).xm==="plinth"?xmOf(i):0),el=$("wh"+i);
-  el.textContent=(man?"מידות שהוזנו ידנית":"מחושב אוטומטית (נוסחת "+f.n+")")+" · תא "+Math.round(cs.cw)+"×"+Math.round(cs.ch)+(cs.warn?" - התיבה קטנה מדי לכמות התאים, הגדילי את המידה או הורידי עמודות/שורות":"");
-  el.style.color=cs.warn?"#e53935":""})}
+  el.textContent=(man?"מידות שהוזנו ידנית":"מחושב אוטומטית (נוסחת "+f.n+")")+" · תא: רוחב "+Math.round(cs.cw)+", גובה "+Math.round(cs.ch)+   /* במילים: "260×115" בתוך משפט עברי מתהפך בתצוגה ל-115×260 (2026-12-16) */(cs.warn?" - התיבה קטנה מדי לכמות התאים, הגדילי את המידה או הורידי עמודות/שורות":"");
+  el.style.color=cs.warn?"#e53935":"";
+  const hb=num($("h"+i).value,f.hc+f.ph*r),xmv=xmOf(i);   // דפנות צד: הגובה הכולל במילים, כדי שיהיה ברור שאורך הדפנות לא משנה את התיבה
+  $("xmt"+i).textContent=boxM(i).xm==="legs"&&xmv>0?"גובה כולל: "+Math.round(hb+xmv)+" מ\"מ (תיבה "+Math.round(hb)+" + דפנות "+Math.round(xmv)+"). שינוי כאן משנה רק את הדפנות":""})}
 
 /* ---------- פריסה: מה גודל כל אופציה, ואיזה קנה מידה נכנס לדף ---------- */
 /* גודל התא בפועל (שיר 2026-12-15: "אם משנים את המידות בתיבות, שישתנו רק גדלי התיבות (וישארו שוות) ולא הרווחים ולא הדפנות").
@@ -380,7 +399,7 @@ function resolveBox(o,all,s,x,y){
   return best?{x:best[0],y:best[1]}:null}   // null = אין מקום פנוי בכלל
 
 /* ---------- בניית המודל (נקודה אחת: תצוגה, PDF ו-DXF כולם קוראים אותו) ---------- */
-function addT(E,ly,st,h,x,y,j,rot,s,raw,col,wf,k){E.T.push({ly,st,h:h*((k&&tpos[k]&&tpos[k].sz)||1),x,y,j,rot,s,raw,col,wf:wf||1,k})}   // k = מפתח הטקסט לעריכה (ארגון טקסט)
+function addT(E,ly,st,h,x,y,j,rot,s,raw,col,wf,k){E.T.push({ly,st,h:h*((k&&tpos[k]&&tpos[k].sz)||1),x,y,j,rot,s,raw,col,wf:wf||1,k,ti:E.T.length})}   // ti = מקום הטקסט ב-E.T (תפריט הטקסט בשרטוט: שכפול)   // k = מפתח הטקסט לעריכה (ארגון טקסט)
 function build(){
   const E={L:[],T:[],A:[],C:[],P:[],D:[],s:S0,fit:null},v=id=>$(id).value.trim();
   const L=(ly,a,b,c,d)=>E.L.push({ly,a,b,c,d});
@@ -437,8 +456,8 @@ function build(){
     if(t[12]){if(!(t[12] in val))return;const n=val[t[12]];if(n==='')return;s2=n;raw=rawOf(st,n);}
     else s2=rawOf(t[1],s2);  // טקסט התבנית שמור כבר הפוך (raw); לתצוגה מחזירים לסדר רגיל
     const p=placeText(t[12],X0,t[4],X5,t[6],t[7]),hh=txt?INST_H:t[2]*(grow(t)?TS:1),ax=t[12]?alignedX(t[12],st,raw,hh):null,px=ax!=null?ax+tpos[t[12]].dx:p.x;
-    const ft=t[12]&&!txt?fitField(t[12],st,s2,hh):t[12]&&txt?fitField(t[12],st,s2,hh):null,L=ft?ft.lines:[s2],h1=ft?hh*ft.f:hh,lh=h1*((t[12]&&tpos[t[12]]&&tpos[t[12]].sz)||1)*1.3;
-    L.forEach((ln,li)=>{const dy=(L.length-1)/2*lh-li*lh,rw=ft?rawOf(st,ln):raw,ax1=ft?alignedX(t[12],st,rw,h1):ax,px0=ft?(ax1!=null?ax1+tpos[t[12]].dx:p.x):px,lim=t[12]&&st==="TECHNO1"&&ax1==null&&!(tpos[t[12]]&&tpos[t[12]].center)?labelLeft(t[12]):null,dxk=(tpos[t[12]]&&tpos[t[12]].dx)||0,px1=lim==null?px0:px0+Math.min(0,lim-SLOT_PAD-(px0-dxk));   // ערך TECHNO1 (מעוגן בקצה הימני) לא נכנס מתחת לתווית שלידו; כמה שורות: ממורכזות סביב השורה המקורית
+    const ft=t[12]&&!txt?fitField(t[12],st,s2,hh):t[12]&&txt?fitField(t[12],st,s2,hh):null,L=ft?ft.lines:[s2],h1=ft?hh*ft.f:hh,_sm=ft&&ft.f<FIT_WARN?((E.small||(E.small={}))[t[12]]=ft.f):0,lh=h1*((t[12]&&tpos[t[12]]&&tpos[t[12]].sz)||1)*1.3;
+    L.forEach((ln,li)=>{const dy=(WRAP_DOWN[t[12]]?0:(L.length-1)/2*lh)-li*lh,rw=ft?rawOf(st,ln):raw,ax1=ft?alignedX(t[12],st,rw,h1):ax,px0=ft?(ax1!=null?ax1+tpos[t[12]].dx:p.x):px,lim=t[12]&&st==="TECHNO1"&&ax1==null&&!(tpos[t[12]]&&tpos[t[12]].center)?labelLeft(t[12]):null,dxk=(tpos[t[12]]&&tpos[t[12]].dx)||0,px1=lim==null?px0:px0+Math.min(0,lim-SLOT_PAD-(px0-dxk));   // ערך TECHNO1 (מעוגן בקצה הימני) לא נכנס מתחת לתווית שלידו; כמה שורות: ממורכזות סביב השורה המקורית
       T(t[0],st,h1,px1,p.y+dy,ax1!=null?0:p.j,t[8],ln,rw,t[11],t[9],t[12]);const e=E.T[E.T.length-1];e.ax=ax1!=null?px1:p.ax;e.ay=p.ay+dy;
       if(t[12]&&st!=="TECHNO1"&&(e.j===1||e.j===4)){const lm=labelLeft(t[12]);if(lm!=null){const c=e.ax!=null?e.ax:e.x,ov=c+(textW(e.st,e.raw,e.h)||0)*(e.wf||1)/2-(lm-SLOT_PAD);if(ov>0){e.x-=ov;e.ax=c-ov}}}   /* ערך ממורכז (למשל תאריך בגודל טקסט 150%) שגם אחרי ההקטנה המרבית נוגע בתווית שלו - זז שמאלה. 2026-12-15 */
     })});
@@ -463,6 +482,7 @@ function build(){
 const AR=(x,y,t)=>{const bx=x-AS*Math.cos(t),by=y-AS*Math.sin(t),nx=-Math.sin(t)*AS/6,ny=Math.cos(t)*AS/6;return[[x,y],[bx+nx,by+ny],[bx-nx,by-ny],[bx-nx,by-ny]]};
 const addDim=(E,typ,def,mid,p13,p14,rot,lines,arr,txt,trot)=>E.D.push({n:"*D"+(E.D.length+1),typ,def,mid,p13,p14,rot,lines,arr,txt,trot});
 // מידה אנכית משמאל לאלמנט שקצהו השמאלי ב-x, מ-yB עד yT
+const LEGS_DIM_OUT=9;   // מידת הגובה הכולל של תיבה עם דפנות צד: כמה רחוק מחוץ לשרשרת (תיבה + דפנות)
 function dimVert(E,x,yB,yT,txt,key,side=-1,xo=0){const xd=x+side*(6.23+xo);   /* side -1 = משמאל לקו המדוד (כמו תמיד), +1 = מימין */
   addDim(E,0,[xd,yT],[xd+side*DTO,(yT+yB)/2],[x,yB],[x,yT],90,[[x+side*.6,yB,xd+side*1.5,yB],[x+side*.6,yT,xd+side*1.5,yT],[xd,yB,xd,yT]],[AR(xd,yB,-Math.PI/2),AR(xd,yT,Math.PI/2)],txt,90);E.D[E.D.length-1].k=key}
 function drawOption(E,o,s,TS){
@@ -476,7 +496,7 @@ function drawOption(E,o,s,TS){
   if(!o.hideR)L("BLH-5",xr,yB,xr+dxu,yB+dyu);L("BLH-5",xr,yT,xr+dxu,yT+dyu);if(!o.hideL)L("BLH-5",x0,yT,x0+dxu,yT+dyu);
   if(o.m.xm==='plinth'&&o.xm>0){   // מסד: פס ריק מתחת לתאים עם כיתוב, ושתי רגליות עגולות בפינות התחתונות (כמו ב-Drawing7)
     const tx=`מסד ${Math.round(o.xm)} מ"מ`,cxm=(x0+xr)/2,cym=yB+o.xm*s/2;
-    T("BLH-2","TECHNO1",6.416*TS,cxm,cym,4,0,tx,rawOf("TECHNO1",tx));E.T[E.T.length-1].ax=cxm;E.T[E.T.length-1].ay=cym;
+    T("BLH-2","TECHNO1",6.416*TS,cxm,cym,4,0,tx,rawOf("TECHNO1",tx));E.T[E.T.length-1].ax=cxm;E.T[E.T.length-1].ay=cym;E.T[E.T.length-1].f="xm"+o.i;   // לחיצה על "מסד X מ"מ" פותחת את גובה המסד
     [x0,xr].forEach(fx=>{for(let q=0;q<16;q++){const a1=q*Math.PI/8,a2=(q+1)*Math.PI/8,r0=20*s;L("BLH-5",fx+r0*Math.cos(a1),yB+r0*Math.sin(a1),fx+r0*Math.cos(a2),yB+r0*Math.sin(a2))}})}
   if(o.m.xm==='legs'&&o.xm>0){   // דפנות צד עד הרצפה: לוחות בעובי 40 מ"מ משני הצדדים, עם העומק שלהם בהיטל
     const t=40*s,yF=yB-o.xm*s;
@@ -558,7 +578,11 @@ function drawOption(E,o,s,TS){
     addDim(E,0,[xr,yw],[(x0+xr)/2,yw-DTO],[x0,yB],[xr,yB],0,[[x0,yB-.6,x0,yw-1.5],[xr,yB-.6,xr,yw-1.5],[x0,yw,xr,yw]],[AR(x0,yw,Math.PI),AR(xr,yw,0)],ov[0],0)}
   else addDim(E,0,[xr,yd],[(x0+xr)/2,yd+DTO],[x0,yT],[xr,yT],0,[[x0,yT+.6,x0,yd+1.5],[xr,yT+.6,xr,yd+1.5],[x0,yd,xr,yd]],[AR(x0,yd,Math.PI),AR(xr,yd,0)],ov[0],0);E.D[E.D.length-1].k="w"+o.i;   // k = שדה ההזנה של המידה (לחיצה על המספר בשרטוט קופצת אליו)
   if(o.hr?!o.hideR:!o.hideL){const hx=o.hr?xr:x0,hs=o.hr?1:-1,xo=0;   // גובה: משמאל (ברירת מחדל) או מימין: נמדד על הפאה הקדמית, באותו מרחק (6.23) מהקצה כמו בצד שמאל
-    if(o.m.xm==='legs')dimVert(E,hx,yB-o.xm*s,yT,String(Math.round((parseFloat(ov[2])||g.H)+o.xm)),"h"+o.i,hs,xo);else dimVert(E,hx,yB,yT,ov[2],"h"+o.i,hs,xo)}   // בתיבות מחוברות: מידת הגובה והעומק רק בתיבה השמאלית ביותר
+    dimVert(E,hx,yB,yT,ov[2],"h"+o.i,hs,xo);   // בתיבות מחוברות: מידת הגובה והעומק רק בתיבה השמאלית ביותר
+    /* דפנות צד עד הרצפה (שיר 2026-12-15 "פונקציה שתשנה רק את הגובה"): שרשרת על אותו קו - התיבה (h) + הדפנות (xm) - ומידה כוללת מבחוץ.
+       לחיצה על הדפנות או על הכולל פותחת את אורך הדפנות: רק הן משתנות, התיבה והתאים נשארים. עד 2026-12-16 הכולל פתח את גובה התיבה */
+    if(o.m.xm==='legs'&&o.xm>0){const yF=yB-o.xm*s;dimVert(E,hx,yF,yB,String(Math.round(o.xm)),"xm"+o.i,hs,xo);
+      dimVert(E,hx,yF,yT,String(Math.round((parseFloat(ov[2])||g.H)+o.xm)),"xm"+o.i,hs,xo+LEGS_DIM_OUT)}}
   // מידת עומק: על הקצה האלכסוני העליון-שמאלי (ברירת מחדל), או למטה-ימין / למטה-שמאל; מרחק הקו מהקצה (dpo) ניתן לשינוי
   const a=Math.PI/6,dk=depthPos(o,s),bx=dk==="br"?xr:x0,by=dk==="tl"?yT:yB,ux=dk==="tl"?-Math.sin(a):Math.sin(a),uy=dk==="tl"?Math.cos(a):-Math.cos(a),of=o.dpo||9.67,x1=bx+ux*of,y1=by+uy*of,x2=bx+dxu+ux*of,y2=by+dyu+uy*of;
   if(!o.hideL){addDim(E,1,[x2,y2],[(x1+x2)/2+ux*DTO,(y1+y2)/2+uy*DTO],[bx,by],[bx+dxu,by+dyu],0,[[bx+ux*.6,by+uy*.6,x1+ux*1.5,y1+uy*1.5],[bx+dxu+ux*.6,by+dyu+uy*.6,x2+ux*1.5,y2+uy*1.5],[x1,y1,x2,y2]],[AR(x1,y1,a+Math.PI),AR(x2,y2,a)],ov[1],30);E.D[E.D.length-1].k="d"+o.i}
@@ -626,7 +650,7 @@ function sheetMarkup(E,print,passive){
     const X=ctr&&t.ax!=null?t.ax:t.x,Y=ctr&&t.ay!=null?t.ay:t.y;
     if(SHX[t.st]){o+=shxText(t,SHX[t.st],X,Y,ctr,print,passive,k(COL[t.col||LC[t.ly]]||"#fff"));return}
     const h=heb(t.s),anc=ctr?"middle":(t.st=="TECHNO1"||t.j==2?"end":"start"),sc=t.st=="NATA"?.8:1;   // TECHNO1 נכתב מימין לשמאל: נקודת ההכנסה בקצה הימני; שאר הפונטים משמאל
-    o+=`<text ${t.k&&!print&&!passive?`data-k="${t.k}" `:t.f&&!print&&!passive?`data-f="${t.f}" `:""}x="${X}" y="${-Y}" font-size="${t.h}" fill="${k(COL[t.col||LC[t.ly]]||"#fff")}" text-anchor="${anc}" dominant-baseline="${t.j==4?"central":"alphabetic"}" font-family="Arial" transform="rotate(${-t.rot} ${X} ${-Y})" ${t.s.length>3&&!h?`textLength="${t.s.length*t.h*.62*sc}" lengthAdjust="spacingAndGlyphs"`:""}>${(h?"‫"+t.s+"‬":t.s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</text>`});   /* RLE..PDF: מחרוזת עברית נקראת מימין גם כשהיא מתחילה בספרות; רק בתצוגה/PDF, לא ב-DXF */
+    o+=`<text ${t.k&&!print&&!passive?`data-k="${t.k}" `:t.f&&!print&&!passive?`data-f="${t.f}" `:""}${!print&&!passive&&t.ti!=null?`data-ti="${t.ti}" `+(!t.k&&!t.f?`class="tti" pointer-events="none" `:""):""}x="${X}" y="${-Y}" font-size="${t.h}" fill="${k(COL[t.col||LC[t.ly]]||"#fff")}" text-anchor="${anc}" dominant-baseline="${t.j==4?"central":"alphabetic"}" font-family="Arial" transform="rotate(${-t.rot} ${X} ${-Y})" ${t.s.length>3&&!h?`textLength="${t.s.length*t.h*.62*sc}" lengthAdjust="spacingAndGlyphs"`:""}>${(h?"‫"+t.s+"‬":t.s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</text>`});   /* RLE..PDF: מחרוזת עברית נקראת מימין גם כשהיא מתחילה בספרות; רק בתצוגה/PDF, לא ב-DXF */
   return o;
 }
 // כל שדות המילוי: מהתבנית (שורות ST עם מפתח) + השדות הנוספים (XF). מיקום אחרי יישור/הסטה של המשתמש.
@@ -678,50 +702,58 @@ function shxText(t,F,X,Y,ctr,print,passive,col){
   gl.forEach(g=>{const adv=g?g[0]:12,gx=F.rtl?pen-adv:pen;
     if(g)g[1].forEach(p=>{for(let i=0;i<p.length;i+=2)d+=(i?"L":"M")+r2(x0+(gx+(F.mir?adv-p[i]:p[i]))*sc*wf)+" "+r2(y0-p[i+1]*sc)});
     pen+=dir*adv});
-  const att=t.k&&!print&&!passive?`data-k="${t.k}" `:t.f&&!print&&!passive?`data-f="${t.f}" `:"";
+  const live=!print&&!passive,att=(t.k&&live?`data-k="${t.k}" `:t.f&&live?`data-f="${t.f}" `:"")+(live&&t.ti!=null?`data-ti="${t.ti}" `:"");   // data-ti: כל טקסט בגיליון הפתוח (גם של התבנית) - קליק ימני = תפריט טקסט
   const hx=F.rtl?x0-W:x0;   // תיבת לחיצה שקופה סביב הטקסט (קו דק קשה ללחוץ עליו)
-  return `<g ${att}transform="translate(${X} ${-Y}) rotate(${-t.rot})">${att?`<rect x="${r2(hx)}" y="${r2(y0-1.15*t.h)}" width="${r2(W)}" height="${r2(1.5*t.h)}" fill="transparent"/>`:""}<path d="${d}" fill="none" stroke="${col}" stroke-width="${r2(Math.max(t.h*.07,.15))}" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+  const tmpl=live&&!t.k&&!t.f&&t.ti!=null?`class="tti" pointer-events="none" `:"";   // טקסט קבוע של התבנית: לא תופס לחיצות (שדות/גרירה מתחתיו עובדים כרגיל); קליק ימני מוצא אותו לפי המיקום (contextmenu)
+  return `<g ${att}${tmpl}transform="translate(${X} ${-Y}) rotate(${-t.rot})">${att?`<rect x="${r2(hx)}" y="${r2(y0-1.15*t.h)}" width="${r2(W)}" height="${r2(1.5*t.h)}" fill="transparent"/>`:""}<path d="${d}" fill="none" stroke="${col}" stroke-width="${r2(Math.max(t.h*.07,.15))}" stroke-linecap="round" stroke-linejoin="round"/></g>`}
 /* גיבוי Arial: Arial רחב מ-Techno1, ולכן שורות ארוכות (כמו כתובת המפעל בתחתית) גלשו מחוץ למסגרת. מודדים את רוחב הטקסט האמיתי ב-Arial מודגש ומצמצמים את מקדם הרוחב (41) כך שלא יהיה רחב יותר מהתצוגה */
 const arialFit=t=>{const c=arialFit.c||(arialFit.c=document.createElement("canvas").getContext("2d"));c.font="bold 100px Arial";const wn=c.measureText(t.s).width/100*t.h*.8,wt=textW(t.st,t.raw,t.h);return wt&&wn?Math.max(.35,Math.min(.85,wt/wn)):.85};
-function dxf(E){
+// DXF_STEP: כמה זזה כל גיליון שמאלה כשכל הגיליונות יוצאים בקובץ אחד (רוחב מסגרת הדף PG + רווח 40). גיליון 1 נשאר במקומו (הכי ימני)
+const DXF_STEP=(PG.x1-PG.x0)+40;
+// dxf(E) = גיליון אחד, כמו תמיד. dxf([{E,dx},...]) = כמה גיליונות בקובץ אחד: כל קואורדינטת X עוברת דרך X() של הגיליון, והמודל עצמו לא משתנה
+function dxf(arg){const list=Array.isArray(arg)?arg:[{E:arg,dx:0}];
   const o=[],P=(...a)=>a.forEach(x=>o.push(typeof x==="number"?+x.toFixed(4):x));
-  const ent=[],blk=[],lfac=1/(E.s||S0),geo=!($("dxf_diment")&&$("dxf_diment").checked);   // geo: מידות כקווים/חצים/טקסט רגילים (כמו MAILBOX.LSP) - אין סגנון מידות שיכול להשתנות בהדבקה   // מידה ב-CAD = אורך בשרטוט / s  (כדי שמדידה ב-CAD תיתן מ"מ אמיתיים)
+  const ent=[],blk=[],dimE=[],geo=!($("dxf_diment")&&$("dxf_diment").checked);   // geo: מידות כקווים/חצים/טקסט רגילים (כמו MAILBOX.LSP) - אין סגנון מידות שיכול להשתנות בהדבקה
+  const lf=E=>1/(E.s||S0),dsName=k=>k?"BLH-QUOTE-"+(k+1):"BLH-QUOTE";   // מידה ב-CAD = אורך בשרטוט / s (מדידה ב-CAD נותנת מ"מ אמיתיים). לכל גיליון קנה מידה משלו -> סגנון מידות משלו
   const run=(arr,fn)=>{o.length=0;fn();for(let i=0;i<o.length;i++)arr.push(o[i])};
+  // "פונט רגיל": בלי Techno1.shx במחשב (הטקסט העברי יוצא סימנים מוזרים) - כותבים את אותו טקסט ב-Arial (סגנון KAT), בסדר רגיל, מיושר לימין כמו TECHNO1
+  const safe=$("dxf_arial")&&$("dxf_arial").checked;
+  let dn=0;   // שמות בלוקי המידות (*D1, *D2...) רצים על פני כל הקובץ, כדי שלא יחזרו בין גיליונות
+  list.forEach(({E,dx},k)=>{const X=v=>v+(dx||0),dnm=E.D.map(()=>"*D"+(++dn));
   run(ent,()=>{
-    E.L.forEach(l=>P(0,"LINE",8,l.ly,10,l.a,20,l.b,30,0,11,l.c,21,l.d,31,0));
-    E.P.forEach(p=>{P(0,"POLYLINE",8,p.ly,66,1,70,p.closed?1:0,10,0,20,0,30,0);for(let i=0;i<p.pts.length;i+=2)P(0,"VERTEX",8,p.ly,10,p.pts[i],20,p.pts[i+1],30,0);P(0,"SEQEND",8,p.ly)});
-    E.C.forEach(k=>P(0,"CIRCLE",8,k.ly,10,k.x,20,k.y,30,0,40,k.r));
-    E.A.forEach(k=>P(0,"ARC",8,k.ly,10,k.x,20,k.y,30,0,40,k.r,50,k.a1,51,k.a2));
-    // "פונט רגיל": בלי Techno1.shx במחשב (הטקסט העברי יוצא סימנים מוזרים) - כותבים את אותו טקסט ב-Arial (סגנון KAT), בסדר רגיל, מיושר לימין כמו TECHNO1
-    const safe=$("dxf_arial")&&$("dxf_arial").checked;
+    E.L.forEach(l=>P(0,"LINE",8,l.ly,10,X(l.a),20,l.b,30,0,11,X(l.c),21,l.d,31,0));
+    E.P.forEach(p=>{P(0,"POLYLINE",8,p.ly,66,1,70,p.closed?1:0,10,0,20,0,30,0);for(let i=0;i<p.pts.length;i+=2)P(0,"VERTEX",8,p.ly,10,X(p.pts[i]),20,p.pts[i+1],30,0);P(0,"SEQEND",8,p.ly)});
+    E.C.forEach(c=>P(0,"CIRCLE",8,c.ly,10,X(c.x),20,c.y,30,0,40,c.r));
+    E.A.forEach(c=>P(0,"ARC",8,c.ly,10,X(c.x),20,c.y,30,0,40,c.r,50,c.a1,51,c.a2));
     E.T.forEach(t=>{const sw=safe&&t.st==="TECHNO1",jj=t.j&&t.st==="TECHNO1"&&!sw,wT=jj?(textW(t.st,t.raw,t.h)||0)*(t.wf||1):0,xT=jj?(t.ax!=null?t.ax:t.x)+(t.j===2?0:wT/2):t.x;   // jj: TECHNO1 ממורכז/מיושר -> מיושר-שמאל (72=0) בקצה הימני המחושב: אין תלות בחישוב היישור של ה-CAD
-      P(0,"TEXT",8,t.ly);if(t.col)P(62,t.col);P(10,xT,20,t.y,30,0,40,sw?+(t.h*.8).toFixed(3):t.h,1,sw?t.s:t.raw,50,t.rot);if(sw)P(41,+(arialFit(t)*(t.wf||1)).toFixed(3));else if(t.wf!=1)P(41,t.wf);
+      P(0,"TEXT",8,t.ly);if(t.col)P(62,t.col);P(10,X(xT),20,t.y,30,0,40,sw?+(t.h*.8).toFixed(3):t.h,1,sw?t.s:t.raw,50,t.rot);if(sw)P(41,+(arialFit(t)*(t.wf||1)).toFixed(3));else if(t.wf!=1)P(41,t.wf);
       P(7,sw?"KAT":t.st);   // סגנון הטקסט (פונט) - חייב להיכתב: בלעדיו כל הטקסט יוצא ב-Standard (Arial) בגדלים ובצורות לא אחידים. (היה בטעות בתוך ההערה, תוקן 2026-12-07)
       // Arial רחב וגבוה מ-Techno1: מקטינים כדי שייכנס באותם שדות
-      if(t.j&&!jj){P(72,t.j,73,0,11,t.ax!=null?t.ax:t.x,21,t.ay!=null?t.ay:t.y,31,0)}
-      else if(sw){P(72,2,73,0,11,t.x,21,t.y,31,0)}});
+      if(t.j&&!jj){P(72,t.j,73,0,11,X(t.ax!=null?t.ax:t.x),21,t.ay!=null?t.ay:t.y,31,0)}
+      else if(sw){P(72,2,73,0,11,X(t.x),21,t.y,31,0)}});
   });
-  const dimE=[];
   if(geo)run(ent,()=>E.D.forEach(d=>{   // מידה = קווים + חצים (SOLID) + טקסט, בשכבת המידות, צבע הטקסט צהוב כמו בבלוק
-    d.lines.forEach(l=>P(0,"LINE",8,"BLH-TXT1-5",10,l[0],20,l[1],30,0,11,l[2],21,l[3],31,0));
-    d.arr.forEach(q=>P(0,"SOLID",8,"BLH-TXT1-5",10,q[0][0],20,q[0][1],30,0,11,q[1][0],21,q[1][1],31,0,12,q[2][0],22,q[2][1],32,0,13,q[3][0],23,q[3][1],33,0));
-    P(0,"TEXT",8,"BLH-TXT1-5",62,2,10,d.mid[0],20,d.mid[1],30,0,40,TH,1,d.txt,50,d.trot,7,"romans",72,4,73,0,11,d.mid[0],21,d.mid[1],31,0)}));
-  if(!geo)run(blk,()=>E.D.forEach(d=>{P(0,"BLOCK",8,0,2,d.n,70,1,10,0,20,0,30,0,3,d.n);
-    d.lines.forEach(l=>P(0,"LINE",8,0,62,0,10,l[0],20,l[1],30,0,11,l[2],21,l[3],31,0));
-    d.arr.forEach(q=>P(0,"SOLID",8,0,62,0,10,q[0][0],20,q[0][1],30,0,11,q[1][0],21,q[1][1],31,0,12,q[2][0],22,q[2][1],32,0,13,q[3][0],23,q[3][1],33,0));
-    P(0,"TEXT",8,0,62,2,10,d.mid[0],20,d.mid[1],30,0,40,TH,1,d.txt,50,d.trot,7,"romans",72,4,73,0,11,d.mid[0],21,d.mid[1],31,0);P(0,"ENDBLK",8,0)}));
-  if(!geo)run(dimE,()=>E.D.forEach(d=>P(0,"DIMENSION",8,"BLH-TXT1-5",2,d.n,3,"BLH-QUOTE",1,d.txt,48,4,10,d.def[0],20,d.def[1],30,0,11,d.mid[0],21,d.mid[1],31,0,70,d.typ,13,d.p13[0],23,d.p13[1],33,0,14,d.p14[0],24,d.p14[1],34,0,50,d.rot)));
-  const h=[];
+    d.lines.forEach(l=>P(0,"LINE",8,"BLH-TXT1-5",10,X(l[0]),20,l[1],30,0,11,X(l[2]),21,l[3],31,0));
+    d.arr.forEach(q=>P(0,"SOLID",8,"BLH-TXT1-5",10,X(q[0][0]),20,q[0][1],30,0,11,X(q[1][0]),21,q[1][1],31,0,12,X(q[2][0]),22,q[2][1],32,0,13,X(q[3][0]),23,q[3][1],33,0));
+    P(0,"TEXT",8,"BLH-TXT1-5",62,2,10,X(d.mid[0]),20,d.mid[1],30,0,40,TH,1,d.txt,50,d.trot,7,"romans",72,4,73,0,11,X(d.mid[0]),21,d.mid[1],31,0)}));
+  // בלוק מידה = קואורדינטות של הגיליון עצמו (בלי הזזה): בלוק מוכנס ב-0,0 ולכן גם הוא חייב לזוז עם הגיליון
+  if(!geo)run(blk,()=>E.D.forEach((d,i)=>{P(0,"BLOCK",8,0,2,dnm[i],70,1,10,0,20,0,30,0,3,dnm[i]);
+    d.lines.forEach(l=>P(0,"LINE",8,0,62,0,10,X(l[0]),20,l[1],30,0,11,X(l[2]),21,l[3],31,0));
+    d.arr.forEach(q=>P(0,"SOLID",8,0,62,0,10,X(q[0][0]),20,q[0][1],30,0,11,X(q[1][0]),21,q[1][1],31,0,12,X(q[2][0]),22,q[2][1],32,0,13,X(q[3][0]),23,q[3][1],33,0));
+    P(0,"TEXT",8,0,62,2,10,X(d.mid[0]),20,d.mid[1],30,0,40,TH,1,d.txt,50,d.trot,7,"romans",72,4,73,0,11,X(d.mid[0]),21,d.mid[1],31,0);P(0,"ENDBLK",8,0)}));
+  if(!geo)run(dimE,()=>E.D.forEach((d,i)=>P(0,"DIMENSION",8,"BLH-TXT1-5",2,dnm[i],3,dsName(k),1,d.txt,48,4,10,X(d.def[0]),20,d.def[1],30,0,11,X(d.mid[0]),21,d.mid[1],31,0,70,d.typ,13,X(d.p13[0]),23,d.p13[1],33,0,14,X(d.p14[0]),24,d.p14[1],34,0,50,d.rot)));
+  });
+  const h=[],lfac=lf(list[0].E),xmin=-89.794+Math.min(0,...list.map(s=>s.dx||0));
   run(h,()=>{
     P(0,"SECTION",2,"HEADER",9,"$ACADVER",1,"AC1009",9,"$DWGCODEPAGE",3,"ANSI_1255",9,"$INSUNITS",70,4,9,"$LUNITS",70,2,9,"$LUPREC",70,0,
-      9,"$EXTMIN",10,-89.794,20,-129.392,9,"$EXTMAX",10,421.043,20,607.525,
+      9,"$EXTMIN",10,xmin,20,-129.392,9,"$EXTMAX",10,421.043,20,607.525,
       9,"$DIMSTYLE",2,"BLH-QUOTE",9,"$DIMLFAC",40,lfac,9,"$DIMTXT",40,TH,9,"$DIMASZ",40,AS,0,"ENDSEC");
     P(0,"SECTION",2,"TABLES",0,"TABLE",2,"LTYPE",70,2,0,"LTYPE",2,"CONTINUOUS",70,0,3,"Solid line",72,65,73,0,40,0,0,"LTYPE",2,"DASHDOT",70,0,3,"Dash dot __ . __ . __ .",72,65,73,4,40,25.4,49,12.7,49,-6.35,49,0,49,-6.35,0,"ENDTAB");
     const ls=Object.keys(LC);P(0,"TABLE",2,"LAYER",70,ls.length);ls.forEach(n=>P(0,"LAYER",2,n,70,0,62,LC[n],6,n==="BLH-axis"?"DASHDOT":"CONTINUOUS"));P(0,"ENDTAB");
     const sty=[["STANDARD","txt",0,1],["romans","romans.shx",0,1],["TECHNO1","Techno1.shx",0,1,2],["NATA","ATIR.SHX",12,.8],["KAT","arialbd.ttf",0,1]];   // TECHNO1: דגל 71=2 (טקסט הפוך, ימין לשמאל) - כמו בקובץ של שיר (tel-exapels10.dwg); בלעדיו העברית יוצאת הפוכה
     P(0,"TABLE",2,"STYLE",70,sty.length);sty.forEach(s=>P(0,"STYLE",2,s[0],70,0,40,s[2],41,s[3],50,0,71,s[4]||0,42,2.5,3,s[1],4,""));P(0,"ENDTAB");
-    const ds=n=>P(0,"DIMSTYLE",2,n,70,0,3,"",4,"",40,1,41,AS,42,.6,43,3.75,44,1.5,45,0,46,0,47,0,48,0,140,TH,141,2.5,142,0,143,25.4,144,lfac,145,0,71,0,72,0,73,0,74,0,75,0,76,0,77,1,78,8,170,0,171,2,172,0,173,0,174,0,175,0,176,256,177,256,178,2);
-    P(0,"TABLE",2,"DIMSTYLE",70,2);ds("STANDARD");ds("BLH-QUOTE");P(0,"ENDTAB",0,"ENDSEC",0,"SECTION",2,"BLOCKS");
+    const ds=(n,lfac)=>P(0,"DIMSTYLE",2,n,70,0,3,"",4,"",40,1,41,AS,42,.6,43,3.75,44,1.5,45,0,46,0,47,0,48,0,140,TH,141,2.5,142,0,143,25.4,144,lfac,145,0,71,0,72,0,73,0,74,0,75,0,76,0,77,1,78,8,170,0,171,2,172,0,173,0,174,0,175,0,176,256,177,256,178,2);
+    P(0,"TABLE",2,"DIMSTYLE",70,1+list.length);ds("STANDARD",lfac);list.forEach((s,k)=>ds(dsName(k),lf(s.E)));P(0,"ENDTAB",0,"ENDSEC",0,"SECTION",2,"BLOCKS");
   });
   // מחברים מערכים ולא מחרוזות, כדי שקטע ריק (למשל בלי אופציות = בלי מידות) לא ייצור שורה ריקה שמשבשת את זוגות הקוד/ערך
   const txt=h.concat(blk,[0,"ENDSEC",0,"SECTION",2,"ENTITIES"],ent,dimE,[0,"ENDSEC",0,"EOF"]).join("\n")+"\n";
@@ -852,7 +884,7 @@ function setSide(h){sideHidden=h;document.querySelector(".panel").style.display=
 (function(){const bar=$("secbar");SECS.forEach(([id,t])=>{const b=document.createElement("button");b.dataset.s=id;b.textContent=t;b.onclick=()=>{if(sideHidden)setSide(false);showSec(id)};bar.appendChild(b)});
   const ab=document.createElement("button");ab.id="bar_add";ab.textContent="＋ תיבה חדשה";ab.title="הוספת תיבה חדשה לגיליון";ab.onclick=()=>$("box_add").click();bar.appendChild(ab);
   const ap=document.createElement("button");ap.id="bar_phone";ap.textContent="＋ תיבת טלפונים";ap.title="הוספת תיבה לטלפונים סלולריים";ap.onclick=()=>$("phone_add").click();bar.appendChild(ap);
-  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 12.12.26 - טלפונים + מידות";vs.title="אם לא כתוב כאן גרסה 12.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
+  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 16.12.26 - פרויקטים";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
   const h=document.createElement("button");h.id="sec_hide";h.className="hide";h.onclick=()=>setSide(!sideHidden);bar.appendChild(h);
   let st=null;try{st=JSON.parse(localStorage.getItem("bl_sec")||"null")}catch(e){}
   setSide(!!(st&&st.h))})();
@@ -887,19 +919,23 @@ function showInst(x,y){const sel=$("p_reg");showPick("הובלה והתקנה",[
 function showDepth(i,x,y){const sel=$("dp"+i),dpo=$("dpo"+i);if(!sel)return hideFlip();const cur=Math.min(40,Math.max(4,parseFloat(dpo.value)||9.67)),mv=d=>()=>{dpo.value=String(Math.min(40,Math.max(4,Math.round(cur+d))));setSel(dpo,dpo.value)};
   showPick("מידת עומק - "+boxTitle(i),[["auto","אוטומטי"],["tl","למעלה-שמאל"],["br","למטה-ימין"],["bl","למטה-שמאל"]].map(([v,l])=>({label:l,on:(sel.value||"auto")===v,fn:()=>setSel(sel,v)})).concat([{label:"↗ הרחק את הקו",fn:mv(5)},{label:"↙ קרב את הקו",fn:mv(-5)}]),x,y)}
 function showType(i,x,y){const sel=$("cnt"+i);if(!sel)return hideFlip();showPick("סוג - "+boxTitle(i),[...sel.options].map(op=>({label:op.textContent,on:op.value===sel.value,fn:()=>{setSel(sel,op.value);renderTitles();refresh()}})),x,y)}
+/* תפריט תיבה על השרטוט (שיר 2026-12-16): לחיצה על תיבה או קליק ימני עליה. אותו חלון בורר כמו הבוררים האחרים (showPick) */
+function showBoxMenu(i,x,y){if(!$("box"+i))return hideFlip();const full=BX.length>=MAXBOX;
+  showPick(boxTitle(i),[{label:full?"⧉ שכפל (מקסימום "+MAXBOX+" תיבות)":"⧉ שכפל תיבה",fn:()=>{if(!full)dupBox(i)}},{label:"✎ פרטי התיבה",fn:()=>flashBox(i)},
+    {label:"↺ החזר למקום",fn:()=>{bpos[unitOf(i).i]={dx:0,dy:0};refresh()}},{label:"✕ הסר תיבה",fn:()=>removeBox(i)}],x,y)}
 function showMount(x,y){showPick("מקום תיבות (לכל התיבות)",MNTS.map(m=>({label:m.lbl,on:m===mnt,fn:()=>setMountAll(m)})),x,y)}
 function showFlip(k,x,y){if(k==="inst")return showInst(x,y);const md=/^d(\d+)$/.exec(String(k));if(md)return showDepth(+md[1],x,y);if(k==="mount")return showMount(x,y);const mt=/^ot(\d+)$/.exec(String(k));if(mt)return showType(+mt[1],x,y);const m=/^([wh])(\d+)$/.exec(String(k));if(!m)return hideFlip();const i=+m[2],sel=$((m[1]==="w"?"wb":"hr")+i);if(!sel)return hideFlip();
   const b=$("flipbtn"),on=sel.value==="1";b.textContent=m[1]==="w"?"↕":"↔";b.title=m[1]==="w"?(on?"העבר את הרוחב מעל התיבה":"העבר את הרוחב מתחת לתיבה"):(on?"העבר את הגובה לשמאל":"העבר את הגובה לימין");
   b.onclick=ev=>{ev.stopPropagation();sel.value=on?"0":"1";sel.dispatchEvent(new Event("input",{bubbles:true}));sel.dispatchEvent(new Event("change",{bubbles:true}));hideFlip()};
   const r=b.parentElement.getBoundingClientRect();b.style.display="block";b.style.left=Math.max(60,Math.min(x-r.left-b.offsetWidth/2,r.width-b.offsetWidth-8))+"px";b.style.top=Math.max(8,y-r.top-40)+"px"}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hideFlip()});
-$("svg").addEventListener("pointerdown",e=>{hideFlip();
+$("svg").addEventListener("pointerdown",e=>{hideFlip();if(e.button===2)return;   // קליק ימני: רק תפריט (contextmenu), בלי גרירה
   const bh=e.target.closest&&e.target.closest(".bhit");   // גרירה על תיבה = הזזת התיבה (נדחפת הצידה אם נוגעת באחרת)
   if(bh&&!(e.target.closest&&e.target.closest("[data-k]"))){const mi=+bh.dataset.bi,u=unitOf(mi),i=u.i,f=bpos[i]||{dx:0,dy:0};bdrag={i,mi,x:e.clientX,y:e.clientY,dx:f.dx,dy:f.dy,moved:false};$("svg").setPointerCapture(e.pointerId);return}
   const fe=e.target.closest&&e.target.closest("[data-f]");   // מספר מידה בשרטוט: לחיצה בלבד -> קופצים לשדה שלו
   if(fe){fclick={f:fe.dataset.f,x:e.clientX,y:e.clientY};return}
   const el=e.target.closest&&e.target.closest("[data-k]");   // לחיצה על טקסט = בחירה, וגרירה = הזזה שלו (לא של הדף)
-  if(el){const k=el.dataset.k,tp=getTp(k);tdrag={k,x:e.clientX,y:e.clientY,dx:tp.dx,dy:tp.dy,moved:false};$("svg").setPointerCapture(e.pointerId);selectKey(k);return}
+  if(el){const k=el.dataset.k,tp=getTp(k);tdrag={k,ti:el.dataset.ti!=null?+el.dataset.ti:null,x:e.clientX,y:e.clientY,dx:tp.dx,dy:tp.dy,moved:false};$("svg").setPointerCapture(e.pointerId);selectKey(k);return}
   const sg=e.target.closest&&e.target.closest("[data-sheet]");   // לחיצה (בלי גרירה) על גיליון אחר = פותחים אותו; גרירה = הזזת התצוגה
   drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sheet:sg?+sg.dataset.sheet:null,moved:false};$("svg").setPointerCapture(e.pointerId);$("svg").classList.add("dragging")});
 $("svg").addEventListener("pointermove",e=>{
@@ -925,7 +961,11 @@ function focusField(k){let el=fieldInput(k);if(!el)return;if(sideHidden)setSide(
   el.scrollIntoView({block:"center",behavior:"smooth"});el.focus({preventScroll:true});
   el.classList.add("selField");el.addEventListener("blur",()=>el.classList.remove("selField"),{once:true});
   el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
-$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag;endDrag();if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved){focusField(t.k);showFlip(t.k,t.x,t.y)}else if(fc){focusField(fc.f);showFlip(fc.f,fc.x,fc.y)}else if(bd&&!bd.moved)flashBox(bd.mi||bd.i)});
+$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag;endDrag();if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved){focusField(t.k);if(t.k==="inst"||t.k==="mount"||t.ti==null)showFlip(t.k,t.x,t.y);else showTextMenu(t.ti,t.k,t.x,t.y)}else if(fc){focusField(fc.f);showFlip(fc.f,fc.x,fc.y)}else if(bd&&!bd.moved){flashBox(bd.mi||bd.i);showBoxMenu(bd.mi||bd.i,bd.x,bd.y)}});
+$("svg").addEventListener("contextmenu",e=>{const bh=e.target.closest&&e.target.closest(".bhit");
+  if(bh){e.preventDefault();endDrag();showBoxMenu(+bh.dataset.bi,e.clientX,e.clientY);return}
+  const te=(e.target.closest&&e.target.closest("[data-ti]"))||[...$("svg").querySelectorAll(".tti")].find(g=>{const r=g.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});   // קליק ימני על טקסט (גם טקסט קבוע של התבנית, שלא תופס לחיצות - נמצא לפי המיקום): שכפול / עריכה / החזרה למקום
+  if(te){e.preventDefault();endDrag();showTextMenu(+te.dataset.ti,te.dataset.k||te.dataset.f||null,e.clientX,e.clientY)}});
 function flashBox(i){const c=$("box"+i);if(!c)return;c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}$("svg").addEventListener("pointercancel",endDrag);
 
 /* ---------- חיבור ---------- */
@@ -936,8 +976,15 @@ function updateInfo(E){const f=E.fit,el=$("scale_info");
   el.className="info"+(f.over?" bad":"");
   el.textContent=f.over?`קנה מידה ${pct}% (ידני): התיבות חורגות מהדף. המקסימום שנכנס: ${auto}%`
     :`קנה מידה ${pct}% ${f.manual?"(ידני)":(pct<100?"(אוטומטי - הוקטן כדי להיכנס לדף)":"(אוטומטי)")}`}
-function refresh(){try{autoDims();autoPrice();const E=build();lastE=E;if(sheets[curSheet])sheets[curSheet].E=E;if(sheets.length>1)refreshOthers();updateInfo(E);preview(E);if(typeof histSoon==="function"&&!restoring)histSoon()}catch(e){console.error(e)}}
-const td=new Date();$("date").value=String(td.getDate()).padStart(2,"0")+"/"+String(td.getMonth()+1).padStart(2,"0")+"/"+td.getFullYear();
+/* שדה שגם אחרי ניצול השטח הפנוי והשבירה לשורות יוצא בדף בפחות מ-FIT_WARN מהגודל הרגיל: מסומן באדום בעמודת הצד עם הסבר מה לעשות (רק לגיליון הפתוח) */
+function markLong(E){const sm=E.small||{};document.querySelectorAll(".panel input.toolong").forEach(i=>{if(!(i.id in sm))i.classList.remove("toolong")});
+  document.querySelectorAll(".panel .toolong-n").forEach(n=>{if(!(n.dataset.k in sm))n.remove()});
+  for(const k in sm){const i=$(k);if(!i||i.tagName!=="INPUT"||!i.closest(".panel"))continue;i.classList.add("toolong");
+    let n=i.nextElementSibling;if(!n||!n.classList.contains("toolong-n")){n=document.createElement("small");n.className="toolong-n";n.dataset.k=k;i.after(n)}
+    n.textContent="הטקסט ארוך מדי לשורה ולכן יוצא קטן בדף ("+Math.round(sm[k]*100)+"% מהגודל הרגיל) - כדאי לקצר"}}
+function refresh(){try{autoDims();autoPrice();const E=build();lastE=E;markLong(E);if(sheets[curSheet])sheets[curSheet].E=E;if(sheets.length>1)refreshOthers();updateInfo(E);preview(E);if(typeof histSoon==="function"&&!restoring)histSoon()}catch(e){console.error(e)}}
+function todayStr(){const td=new Date();return String(td.getDate()).padStart(2,"0")+"/"+String(td.getMonth()+1).padStart(2,"0")+"/"+td.getFullYear()}
+$("date").value=todayStr();
 /* ---------- ארגון טקסט: בורר, יישור, הסטה, שורות חופשיות ---------- */
 function txLabel(k){if(String(k).startsWith("free:")){const f=free.find(x=>"free:"+x.id===k);return "שורה חופשית: "+(f&&f.t.slice(0,18)||"(ריקה)")}return TXN[k]||k}
 function syncTx(){const tp=getTp(selKey===ALLK?"cust":selKey);/* "כולם": מציגים את ההגדרות של "לכבוד" */$("tx_al").value=tp.al>=2?String(tp.al):tp.center?"1":"0";$("tx_sz").value=tp.sz?Math.round(tp.sz*100):"";$("tx_dx").value=tp.dx;$("tx_dy").value=tp.dy}
@@ -957,8 +1004,25 @@ function renderFree(){const box=$("fl_list");box.innerHTML="";
     const sz=document.createElement("input");sz.type="number";sz.min=1;sz.max=40;sz.step=.5;sz.value=f.h;sz.title="גובה הטקסט";sz.style.width="58px";
     sz.oninput=()=>{f.h=Math.max(1,nzf(sz.value)||7);refresh()};
     const del=document.createElement("button");del.textContent="✕";del.title="הסר שורה";
-    del.onclick=()=>{free.splice(free.indexOf(f),1);delete tpos["free:"+f.id];renderFree();renderTxKeys();refresh()};
+    del.onclick=()=>delFree(f);
     row.append(inp,sz,del);box.appendChild(row)})}
+function delFree(f){const i=free.indexOf(f);if(i<0)return;free.splice(i,1);delete tpos["free:"+f.id];renderFree();renderTxKeys();refresh()}
+/* שכפול טקסט מהשרטוט (2026-12-16): העותק הוא שורה חופשית רגילה - נגררת בשרטוט, נערכת בעמודת הצד, נשמרת בגיליון/בפרויקט, ב-Undo, ב-PDF וב-DXF.
+   הוא נוצר בגובה של המקור, ממורכז מתחתיו, והשדה שלו נפתח לעריכה עם הטקסט מסומן */
+function dupText(ti){const t=lastE&&lastE.T[ti];if(!t||!String(t.s||"").trim())return;
+  let bx=t.ax!=null?t.ax:t.x,by=t.y;const el=$("svg").querySelector(`[data-ti="${ti}"]`),ctm=$("svg").getScreenCTM();
+  if(el&&ctm){const r=el.getBoundingClientRect(),p=new DOMPoint(r.x+r.width/2,r.y+r.height/2).matrixTransform(ctm.inverse());bx=p.x-curSheet*SHEET_W;by=-p.y-.4*t.h}   // מרכז הטקסט על המסך -> קואורדינטות הגיליון (קו הבסיס)
+  const f={id:++fid,t:t.s,h:+t.h.toFixed(2),bx:+bx.toFixed(2),by:+(by-1.8*t.h).toFixed(2)},k="free:"+f.id;
+  free.push(f);tpos[k]={dx:0,dy:0,center:1};renderFree();renderTxKeys();selectKey(k);
+  const inp=fieldInput(k);if(inp){focusField(k);inp.focus();inp.select()}
+  return f}
+// תפריט טקסט בשרטוט: קליק ימני על כל טקסט, או לחיצה על ערך/שורה חופשית. אותו חלון כמו תפריט התיבה
+function showTextMenu(ti,k,x,y){const t=lastE&&lastE.T[ti];if(!t)return hideFlip();k=k||t.k;const fr=k&&String(k).startsWith("free:")?free.find(f=>"free:"+f.id===k):null,tp=k&&tpos[k];
+  const items=[{label:"⧉ שכפל טקסט (עותק שאפשר להזיז ולערוך)",fn:()=>dupText(ti)}];
+  if(k&&fieldInput(k))items.push({label:"✎ ערוך טקסט",fn:()=>{focusField(k);const i=fieldInput(k);if(i){i.focus();if(i.select)i.select()}}});
+  if(tp&&(tp.dx||tp.dy))items.push({label:"↺ החזר למקום",fn:()=>{tp.dx=0;tp.dy=0;syncTx();refresh()}});
+  if(fr)items.push({label:"✕ מחק שורה",fn:()=>delFree(fr)});
+  showPick("טקסט: "+String(t.s).slice(0,24),items,x,y)}
 $("fl_add").onclick=()=>{const f={id:++fid,t:"שורה חופשית",h:7,bx:165.6,by:Math.max(120,524-12*free.length)};
   free.push(f);tpos["free:"+f.id]={dx:0,dy:0,center:1};renderFree();renderTxKeys();selectKey("free:"+f.id)};
 $("tx_key").onchange=()=>selectKey($("tx_key").value);
@@ -987,13 +1051,13 @@ $("acc_all").onchange=()=>{if($("acc_all").checked&&BX.length)accChanged(BX[0])}
 const isOpt=i=>{const e=$("cnt"+i);return !!e&&e.value==="0"};   // אופציה = חלופה: התאים שלה לא נספרים במחיר ובכמות
 const kindIdx=i=>{let n=0;for(const j of BX){if(j===i)break;if(isOpt(j)===isOpt(i))n++}return n};   // מספור נפרד: תיבות א',ב'... ואופציות א',ב'...
 const boxTitle=i=>(isOpt(i)?"אופציה ":"תיבה ")+LET[kindIdx(i)]+"'";
-function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><label style="display:inline;font-size:15px"><input id="on${i}" type="checkbox" checked style="width:auto"> <span id="bt${i}"></span></label><span style="display:flex;gap:6px"><button class="pb" id="bp${i}" title="החזר את התיבה למקום האוטומטי שלה">↺ מקום</button><button class="pb rm" id="rm${i}" title="הסר תיבה זו מהגיליון">✕ הסר</button></span></h2>
+function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><label style="display:inline;font-size:15px"><input id="on${i}" type="checkbox" checked style="width:auto"> <span id="bt${i}"></span></label><span style="display:flex;gap:6px"><button class="pb dupb" id="dup${i}" title="עותק מלא של התיבה (תאים, מידות, סוג התקנה, נלווים) מיד אחריה">⧉ שכפל</button><button class="pb" id="bp${i}" title="החזר את התיבה למקום האוטומטי שלה">↺ מקום</button><button class="pb rm" id="rm${i}" title="הסר תיבה זו מהגיליון">✕ הסר</button></span></h2>
 <div><label>סוג</label><select id="cnt${i}"><option value="1">תיבה (התאים נספרים במחיר)</option><option value="0">אופציה (חלופה - התאים לא נספרים)</option></select></div>
 <div class="r"><div><label>מידת רוחב</label><select id="wb${i}"><option value="0">מעל התיבה</option><option value="1">מתחת לתיבה</option></select></div><div><label>מידת גובה</label><select id="hr${i}"><option value="0">בצד שמאל</option><option value="1">בצד ימין</option></select></div></div>
 <div class="r"><div><label>מידת עומק</label><select id="dp${i}"><option value="auto">אוטומטי</option><option value="tl">למעלה-שמאל</option><option value="br">למטה-ימין</option><option value="bl">למטה-שמאל</option></select></div><div><label>מרחק מידת העומק</label><input id="dpo${i}" type="number" placeholder="9.67" min="4" max="40" step="1"></div></div>
 <div id="jnw${i}" style="display:none"><label>חיבור לתיבה הקודמת</label><select id="jn${i}"><option value="0">נפרדת (עם רווח)</option><option value="1">מחוברת לתיבה הקודמת (צמודות בלי רווח, גובה זהה מומלץ; המספור ממשיך)</option></select></div>
 <label>סוג התקנה</label><select id="mt${i}">${MNTS.map(m=>`<option value="${m.id}">${m.lbl}</option>`).join("")}</select>
-<div id="xmw${i}" style="display:none"><label id="xml${i}"></label><input id="xm${i}" type="number" step="10" min="0"></div>
+<div id="xmw${i}" style="display:none"><label id="xml${i}"></label><input id="xm${i}" type="number" step="10" min="0"><small id="xmt${i}"></small></div>
 <div id="pp${i}" style="display:none"><div id="pl1_${i}"><label>גובה עמוד (מ"מ)</label><input id="ph${i}" type="number" value="1000" step="50" min="0"></div>
 <div id="pl2_${i}" style="display:none"><label>גובה עמוד ימין (מ"מ, 0=ללא)</label><input id="prx${i}" type="number" value="1000" step="50" min="0">
 <label>גובה עמוד שמאל (מ"מ, 0=ללא)</label><input id="plx${i}" type="number" value="1000" step="50" min="0">
@@ -1010,7 +1074,7 @@ function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:fl
 <div id="accty${i}" class="stp-wrap"></div><div id="accl${i}"></div>
 <label>לחצי על התאים שבהם יש נלווה (אפשר גם לגרור על כמה תאים). הסוג הוא זה שנבחר למעלה, וכמה תאים צמודים מאותו סוג מתאחדים לתא אחד</label><div class="mini" id="g${i}"></div></div>`}
 function renderTitles(){BX.forEach((i,k)=>{$("jnw"+i).style.display=k?"":"none";if(!k)$("jn"+i).value="0";$("ot"+i).placeholder=boxTitle(i).replace("'","");$("bt"+i).textContent=boxTitle(i);$("at"+i).textContent="נלווים ב"+boxTitle(i);$("rm"+i).style.display=""});
-  const full=BX.length>=MAXBOX;$("box_add").disabled=full;if($("bar_add"))$("bar_add").disabled=full;$("box_join").disabled=full;$("opt_add").disabled=full;$("phone_add").disabled=full;if($("bar_phone"))$("bar_phone").disabled=full;$("box_hint").textContent=full?"אי אפשר יותר מ-"+MAXBOX+" תיבות בגיליון אחד (הן יהיו קטנות מדי לקריאה).":BX.length+" תיבות בגיליון. הן מסתדרות אוטומטית בדף."}
+  const full=BX.length>=MAXBOX;document.querySelectorAll(".dupb").forEach(b=>b.disabled=full);$("box_add").disabled=full;if($("bar_add"))$("bar_add").disabled=full;$("box_join").disabled=full;$("opt_add").disabled=full;$("phone_add").disabled=full;if($("bar_phone"))$("bar_phone").disabled=full;$("box_hint").textContent=full?"אי אפשר יותר מ-"+MAXBOX+" תיבות בגיליון אחד (הן יהיו קטנות מדי לקריאה).":BX.length+" תיבות בגיליון. הן מסתדרות אוטומטית בדף."}
 function addBox(init){
   if(BX.length>=MAXBOX)return 0;
   const i=nextBox++;BX.push(i);lab[i]={};dirty["w"+i]=0;dirty["h"+i]=0;
@@ -1023,6 +1087,7 @@ function wireBox(i){
   $("n"+i).oninput=()=>{if($("n"+i).value!=="")setAccCount(i,parseInt($("n"+i).value)||0)};   // "כמה נלווים": פועל מיד בהקלדה; שדה ריק לא מוחק כלום
   $("add"+i).onclick=()=>setAccCount(i,accList(i).filter(x=>x.ok).length+1);
   $("rm"+i).onclick=()=>removeBox(i);
+  $("dup"+i).onclick=()=>dupBox(i);
   $("mt"+i).addEventListener("change",syncPhoneReg);   // בחירת "תיבת טלפונים" בכרטיס התיבה -> איסוף ממפעלנו כברירת מחדל
   $("cnt"+i).addEventListener("change",()=>{renderTitles();refresh()});
   $("bp"+i).onclick=()=>{bpos[unitOf(i).i]={dx:0,dy:0};refresh()};
@@ -1031,6 +1096,13 @@ function removeBox(i){
   if(!confirm("להסיר את "+boxTitle(i)+" מהגיליון? אי אפשר לבטל את זה."))return;
   $("box"+i).remove();BX=BX.filter(x=>x!==i);delete lab[i];delete bpos[i];delete dirty["w"+i];delete dirty["h"+i];
   renderTitles();if(BX.length)accChanged(BX[0]);else{renderGrids();refresh()}}
+/* שכפול תיבה (שיר 2026-12-16): עותק של כל שדות התיבה (SH_BOXF - אותה רשימה ששומרת גיליון), הנלווים ומידה שהוקלדה ידנית.
+   העותק נכנס מיד אחרי המקורית, כתיבה נפרדת (לא מחוברת) ובמקום האוטומטי שלה */
+function dupBox(i){if(BX.length>=MAXBOX)return 0;const j=newBox();if(!j)return 0;
+  SH_BOXF.forEach(k=>{$(k+j).value=$(k+i).value});$("jn"+j).value="0";$("on"+j).checked=$("on"+i).checked;
+  dirty["w"+j]=dirty["w"+i]||0;dirty["h"+j]=dirty["h"+i]||0;lab[j]=clone(lab[i]||{});bpos[j]={dx:0,dy:0};
+  BX=BX.filter(x=>x!==j);BX.splice(BX.indexOf(i)+1,0,j);$("box"+i).after($("box"+j));
+  showPost(j);syncPhoneReg();renderTitles();accChanged(BX[0]);return j}
 function newBox(init){const i=addBox(init);if(!i)return 0;wireBox(i);syncPhoneReg();renderTitles();return i}
 $("scale_r").addEventListener("input",()=>{$("scale").value=$("scale_r").value;refresh()});
 $("scale_auto").onclick=()=>{$("scale").value="";refresh()};
@@ -1047,9 +1119,9 @@ function saveBlob(blob,name){const a=document.createElement("a");a.href=URL.crea
 function dlWarn(bad){const w=$("dl_warn");w.style.display=bad.size?"block":"none";
   if(bad.size)w.textContent="שים לב: התווים "+[...bad].map(ch=>"“"+ch+"”").join(" ")+" לא קיימים בעברית של CAD ויופיעו בקובץ כ-?. החלף אותם (למשל באות או בסימן רגיל) והורד שוב."}
 const arSfx=()=>($("dxf_arial")&&$("dxf_arial").checked?"_arial":"")+"_"+new Date().toTimeString().slice(0,8).replace(/:/g,"");   // שעה בשם הקובץ: כל הורדה בשם חדש (CAD שמצא קובץ פתוח באותו שם רק עובר אליו ולא טוען את החדש)   // שם הקובץ מראה באיזה מצב נוצר (כדי לא לפתוח בטעות קובץ ישן)
-$("dl").onclick=()=>{const fn=($("fn").value||"quote")+arSfx(),ms=allSheetModels(),bad=new Set(),files=ms.map((m,k)=>{const data=dxf(m.E);(enc.bad||[]).forEach(c=>bad.add(c));return{name:fn+(ms.length>1?"_"+(k+1):"")+".dxf",data}});
-  if(files.length===1)saveBlob(new Blob([files[0].data],{type:"application/dxf"}),files[0].name);else saveBlob(zipStore(files),fn+".zip");
-  dlWarn(bad)};
+// כל הגיליונות בקובץ DXF אחד, זה לצד זה: גיליון 1 במקומו הרגיל (הכי ימני), כל גיליון הבא DXF_STEP שמאלה (בקשת שיר 2026-12-16)
+$("dl").onclick=()=>{const ms=allSheetModels(),data=dxf(ms.map((m,k)=>({E:m.E,dx:-k*DXF_STEP})));
+  saveBlob(new Blob([data],{type:"application/dxf"}),($("fn").value||"quote")+arSfx()+".dxf");dlWarn(new Set(enc.bad||[]))};
 $("dl1").onclick=()=>{autoDims();autoPrice();const data=dxf(build()),bad=new Set(enc.bad||[]);saveBlob(new Blob([data],{type:"application/dxf"}),($("fn").value||"quote")+arSfx()+"_"+(curSheet+1)+".dxf");dlWarn(bad)};
 $("pdf").onclick=printPdf;
 /* ---------- גיליונות: כל גיליון = דף A4 עם תיבות משלו ----------
@@ -1086,7 +1158,7 @@ function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,
   free=sh.free||(sh.free=[]);fid=sh.fid||0;curSheet=k;virt=true;
   $=id=>{const m=/^(on|mt|ph|plx|prx|pmx|pmp|xm|c|r|w|h|d|s|ot|ox|jn|cnt|wb|hr|dp|dpo)(\d+)$/.exec(id);
     if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f]??"")},set value(x){b.v[f]=x}}}
-    if(/^wh\d+$/.test(id))return{textContent:"",style:{}};   // style: autoDims צובע את הכיתוב באדום כשהתא קטן מדי (2026-12-16)
+    if(/^(wh|xmt)\d+$/.test(id))return{textContent:"",style:{}};   // style: autoDims צובע את הכיתוב באדום כשהתא קטן מדי (2026-12-16)
     if(id in L)return{get value(){return String(L[id])},set value(x){L[id]=x}};
     if(id in F)return{get value(){return String(F[id])},set value(x){F[id]=x}};
     if(id==="sh_title")return{get value(){return sh.title||""},set value(x){sh.title=x}};
@@ -1102,7 +1174,7 @@ function renderTabs(){const box=$("sh_tabs");box.innerHTML="";
     if(sheets.length>=MAXSHEET)return;captureSheet();sheets.push(newSheetState());applySheet(sheets.length-1);fitView()};box.appendChild(add);
   const dup=document.createElement("button");dup.className="shb";dup.textContent="⧉ שכפל גיליון";dup.title="עותק מלא של הגיליון הפתוח (כל התיבות והמיקומים)";dup.disabled=sheets.length>=MAXSHEET;dup.onclick=dupSheet;box.appendChild(dup);
   $("sh_del").style.display=sheets.length>1?"":"none";$("dl1").style.display=sheets.length>1?"block":"none";
-  $("pdf").textContent=sheets.length>1?"הורד PDF (כל הגיליונות)":"הורד PDF";$("dl").textContent=sheets.length>1?"הורד DXF (ZIP: קובץ לכל גיליון)":"הורד קובץ DXF"}
+  $("pdf").textContent=sheets.length>1?"הורד PDF (כל הגיליונות)":"הורד PDF";$("dl").textContent=sheets.length>1?"הורד DXF (כל הגיליונות בקובץ אחד)":"הורד קובץ DXF"}
 function switchSheet(k){if(k===curSheet)return;captureSheet();applySheet(k)}
 function dupSheet(){if(sheets.length>=MAXSHEET)return;captureSheet();const c=clone(sheets[curSheet]);delete c.E;c.title=(c.title||"גיליון "+(curSheet+1))+" (עותק)";sheets.splice(curSheet+1,0,c);applySheet(curSheet+1);fitView()}
 $("sh_dup").onclick=dupSheet;
@@ -1110,26 +1182,15 @@ $("sh_del").onclick=()=>{if(sheets.length<2)return;
   if(!confirm("למחוק את "+sheetLabel(sheets[curSheet],curSheet)+" עם כל התיבות שבו? אי אפשר לבטל את זה."))return;
   sheets.splice(curSheet,1);applySheet(Math.min(curSheet,sheets.length-1));fitView()};
 $("sh_title").addEventListener("input",()=>{sheets[curSheet].title=$("sh_title").value;renderTabs()});
-// ZIP בלי דחיסה (store) לכמה קבצי DXF: שמות בעברית נשמרים ב-UTF-8 (דגל 0x0800)
-function crc32(u8){let t=crc32.t;if(!t){t=crc32.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}
-  let r=~0;for(let i=0;i<u8.length;i++)r=t[(r^u8[i])&255]^(r>>>8);return(~r)>>>0}
-function zipStore(files){const te=new TextEncoder(),parts=[],cen=[];let off=0;
-  files.forEach(f=>{const nm=te.encode(f.name),crc=crc32(f.data),sz=f.data.length;
-    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);
-    parts.push(new Uint8Array(h.buffer),nm,f.data);
-    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
-    cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+sz});
-  const cs=cen.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
-  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:"application/zip"})}
 /* ---------- בטל / שחזר (Undo / Redo) ----------
    תמונת מצב מלאה של כל העבודה (כל הגיליונות + השדות המשותפים) אחרי כל שינוי (מרוכז: ~0.35 שנ' אחרי הפעולה האחרונה, כך שגרירה או הקלדה = צעד אחד).
    Ctrl+Z / Ctrl+Y (או Ctrl+Shift+Z). בתוך שדה טקסט/מספר פועל ה-Undo של הדפדפן לאותו שדה. עובד גם במקלדת עברית (לפי מקש פיזי). */
 let hist=[],hidx=-1,restoring=false,histTimer=0;const HMAX=100;
-const gFields=()=>[...document.querySelectorAll("input,select,textarea")].filter(e=>e.id&&e.type!=="file"&&!e.closest("#boxes")&&!/^(tx_|undo|redo)/.test(e.id));
+const gFields=()=>[...document.querySelectorAll("input,select,textarea")].filter(e=>e.id&&e.type!=="file"&&!e.closest("#boxes")&&!/^(tx_|undo|redo|proj_)/.test(e.id));   // proj_: בורר הפרויקטים אינו חלק מהמצב
 function snap(){captureSheet();
   return JSON.stringify({sh:sheets.map(x=>{const c=Object.assign({},x);delete c.E;return c}),cur:curSheet,tp:tpos,mnt:mnt.id,tool,
     g:Object.fromEntries(gFields().map(e=>[e.id,e.type==="checkbox"?e.checked:e.value]))})}
-function histUI(){$("undo").disabled=hidx<=0;$("redo").disabled=hidx>=hist.length-1}
+function histUI(){$("undo").disabled=hidx<=0;$("redo").disabled=hidx>=hist.length-1;projSave(hist[hidx])}   // כל שינוי במצב (כולל בטל/שחזר) נשמר גם לפרויקט הפתוח
 function histNow(){clearTimeout(histTimer);if(restoring)return;const st=snap();if(hist[hidx]===st)return;
   hist.length=hidx+1;hist.push(st);if(hist.length>HMAX)hist.shift();hidx=hist.length-1;histUI()}
 function histSoon(){clearTimeout(histTimer);histTimer=setTimeout(histNow,350)}
@@ -1148,7 +1209,72 @@ document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)ret
   if(txt)return;   // בשדה טקסט/מספר: ה-Undo של הדפדפן
   const z=e.code==="KeyZ",y=e.code==="KeyY";
   if(z&&!e.shiftKey){e.preventDefault();undo()}else if(y||(z&&e.shiftKey)){e.preventDefault();redo()}});
-if(typeof module==="undefined"){loadPricing();newBox({c:6,r:4});newBox({c:4,r:6});renderMntBtns();renderPal();renderGrids();renderTxKeys();renderFree();renderTabs();refresh();histNow()}
+/* ---------- פרויקטים (2026-12-16) ----------
+   פרויקט = אותה תמונת מצב של snap() שה-Undo משתמש בה (כל הגיליונות + פרטי ההצעה + מיקומי טקסט), כך שאין מנגנון שמירה שני.
+   המחירון משותף לכל הפרויקטים (bl_pricing) ולכן מוסר מהתמונה; p_reg (מקום ההתקנה / איסוף) שייך להצעה ולכן נשאר בפרויקט.
+   נשמר אוטומטית ב-localStorage ‏(bl_projects_v1) מתוך histUI, כלומר אחרי כל שינוי, בטל או שחזר. */
+const PROJ_KEY="bl_projects_v1",PRICE_ONLY=PKEYS.filter(k=>k!=="p_reg");
+let PROJ={cur:"",list:[]},FRESH="";
+const projCur=()=>PROJ.list.find(p=>p.id===PROJ.cur);
+function stripPrices(str){const o=JSON.parse(str);if(o.g)PRICE_ONLY.forEach(k=>delete o.g[k]);return JSON.stringify(o)}
+// שם אוטומטי: "אתר / שם פרויקט", אחרת "לכבוד", אחרת "פרויקט N". אחרי שינוי שם ידני (named) השם קבוע
+function projName(p){if(p.named||!p.state)return p.name;let g={};try{g=JSON.parse(p.state).g||{}}catch(e){}
+  return String(g.proj||"").trim()||String(g.cust||"").trim()||p.base}
+function projMsg(t){const m=$("proj_msg");if(m){m.textContent=t;m.style.display=t?"":"none"}}
+function projWrite(){try{localStorage.setItem(PROJ_KEY,JSON.stringify(PROJ));projMsg("");return true}
+  catch(e){console.error("שמירת פרויקטים נכשלה",e);projMsg("האחסון בדפדפן מלא - שמרי את הפרויקט לקובץ ומחקי פרויקטים ישנים");return false}}
+function projSave(st){const p=projCur();if(!p||!st||restoring)return;const s=stripPrices(st);if(p.state===s)return;
+  p.state=s;p.updated=Date.now();p.name=projName(p);projWrite();projRender()}
+function projAgo(t){const m=Math.floor((Date.now()-t)/60000);if(m<1)return"עכשיו";if(m<60)return"לפני "+m+" דק'";
+  if(m<1440)return"לפני "+Math.floor(m/60)+" שע'";const d=new Date(t);return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear()}
+function projRender(){const s=$("proj_sel");if(!s)return;s.innerHTML="";
+  PROJ.list.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name+"  ·  "+projAgo(p.updated);o.selected=p.id===PROJ.cur;s.appendChild(o)});
+  s.title="הפרויקט הפתוח: "+((projCur()||{}).name||"")+". כל שינוי נשמר אוטומטית בדפדפן הזה"}
+// טעינת תמונת מצב לפרויקט הפתוח: ה-Undo מתאפס, כך ש-Ctrl+Z לא קופץ לפרויקט אחר
+function projLoad(state){try{restoreState(state)}catch(e){console.error("טעינת פרויקט נכשלה",e);projMsg("לא הצלחתי לפתוח את הפרויקט הזה - נפתח פרויקט ריק במקומו");restoreState(FRESH)}
+  hist=[];hidx=-1;histNow();fitView();projRender();projWrite()}
+function projBase(){let n=PROJ.list.length+1;while(PROJ.list.some(p=>p.base==="פרויקט "+n))n++;return"פרויקט "+n}
+function projFresh(){const o=JSON.parse(FRESH);o.g.date=todayStr();return JSON.stringify(o)}
+function projAdd(){const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b=projBase();
+  PROJ.list.push({id,base:b,name:b,named:false,updated:Date.now(),state:""});PROJ.cur=id;return id}
+function projNew(){histNow();projAdd();projLoad(projFresh())}
+function projSwitch(id){if(id===PROJ.cur||!PROJ.list.some(p=>p.id===id))return;histNow();PROJ.cur=id;projLoad(projCur().state||projFresh())}
+function projDel(){const p=projCur();if(!p)return;const last=PROJ.list.length<2;
+  if(!confirm(last?"זה הפרויקט היחיד. לרוקן אותו (כל הגיליונות והתיבות יימחקו)? אי אפשר לבטל את זה.":"למחוק את הפרויקט \""+p.name+"\" עם כל הגיליונות שלו? אי אפשר לבטל את זה."))return;
+  if(last){p.named=false;p.name=p.base;p.state="";projLoad(projFresh());return}
+  const k=PROJ.list.indexOf(p);PROJ.list.splice(k,1);PROJ.cur=PROJ.list[Math.min(k,PROJ.list.length-1)].id;projLoad(projCur().state||projFresh())}
+function projRename(){const p=projCur();if(!p)return;const t=prompt("שם הפרויקט (להשאיר ריק = שם אוטומטי לפי 'אתר / שם פרויקט')",p.named?p.name:"");if(t===null)return;
+  const v=t.trim();p.named=!!v;p.name=v||projName(p);projWrite();projRender()}
+function projDup(){histNow();const src=projCur();if(!src)return;const st=src.state||projFresh();
+  projAdd();const n=projCur();n.named=true;n.name=src.name+" (עותק)";n.state=st;projLoad(st)}
+const PROJ_APP="bleicher-quote";
+function projToFile(){histNow();const p=projCur();if(!p)return;
+  saveBlob(new Blob([JSON.stringify({app:PROJ_APP,v:1,name:p.name,state:p.state})],{type:"application/json"}),"mailbox-project-"+p.name.replace(/[\\/:*?"<>|]/g,"_").trim()+".json")}
+// קובץ טעון תמיד נוסף כפרויקט חדש (לא דורס), והמחירון שבו מתעלם (המחירון המקומי נשאר)
+function projImport(text){let o=null,ok=false;try{o=JSON.parse(text);ok=o&&o.app===PROJ_APP&&o.v===1&&typeof o.state==="string"&&Array.isArray(JSON.parse(o.state).sh)}catch(e){console.error("קובץ פרויקט לא תקין",e)}
+  if(!ok){alert("הקובץ לא נראה כמו פרויקט של מחולל התיבות. בחרי קובץ שנשמר כאן ב'שמירה לקובץ' (mailbox-project-....json).");return false}
+  histNow();projAdd();const n=projCur(),nm=String(o.name||"").trim();n.named=!!nm;if(nm)n.name=nm;n.state=stripPrices(o.state);projLoad(n.state);return true}
+function projFromFile(){const f=$("proj_file");f.value="";f.click()}
+function projMenu(show){const m=$("proj_menu");if(!m)return;if(show===undefined)show=m.style.display==="none";m.style.display=show?"flex":"none"}
+function projUI(){const bar=$("secbar"),w=document.createElement("span");w.id="proj_box";
+  w.innerHTML='<label for="proj_sel">פרויקט:</label><select id="proj_sel"></select><button id="proj_new" title="פרויקט חדש: גיליון ריק ופרטי הצעה ריקים. הפרויקט הנוכחי נשמר">＋ פרויקט חדש</button>'+
+    '<button id="proj_more" title="שינוי שם, שכפול, שמירה לקובץ, טעינה מקובץ, מחיקה">⋯</button><div id="proj_menu" style="display:none"></div><span id="proj_msg" style="display:none"></span>'+
+    '<input type="file" id="proj_file" accept=".json,application/json" style="display:none">';
+  bar.prepend(w);
+  $("proj_sel").onchange=e=>projSwitch(e.target.value);$("proj_new").onclick=projNew;
+  $("proj_more").onclick=e=>{e.stopPropagation();projMenu()};
+  $("proj_file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(projImport,err=>{console.error(err);alert("לא הצלחתי לקרוא את הקובץ. נסי שוב או בחרי קובץ אחר.")})};
+  [["✎ שינוי שם",projRename],["⧉ שכפול פרויקט",projDup],["⭳ שמירה לקובץ (גיבוי / מחשב אחר)",projToFile],["⭱ טעינה מקובץ (נוסף כפרויקט חדש)",projFromFile],["🗑 מחיקת הפרויקט",projDel]].forEach(([t,fn])=>{const b=document.createElement("button");b.textContent=t;b.onclick=e=>{e.stopPropagation();projMenu(false);fn()};$("proj_menu").appendChild(b)});
+  document.addEventListener("pointerdown",e=>{if(!e.target.closest||!e.target.closest("#proj_box"))projMenu(false)});
+  window.addEventListener("pagehide",()=>histNow());   // סגירה/רענון מיד אחרי הקלדה: שומר את השינוי האחרון שעוד חיכה ל-0.35 שנ'
+  setInterval(projRender,60000)}   // "לפני X דק'" מתעדכן
+// הפעלה: אם יש פרויקטים שמורים - נפתח האחרון. אחרת (פעם ראשונה) מסך הדוגמה הרגיל הופך ל"פרויקט 1"
+function projInit(){const o=JSON.parse(stripPrices(snap()));o.sh=[newSheetState()];o.cur=0;FRESH=JSON.stringify(o);   // פרויקט חדש = המסך ההתחלתי עם גיליון ריק
+  projUI();let s=null;
+  try{s=JSON.parse(localStorage.getItem(PROJ_KEY)||"null")}catch(e){console.error("קריאת פרויקטים נכשלה",e)}
+  if(s&&Array.isArray(s.list)&&s.list.length){PROJ=s;if(!projCur())PROJ.cur=PROJ.list[0].id;projLoad(projCur().state||projFresh());return}
+  projAdd();histNow();projRender()}
+if(typeof module==="undefined"){loadPricing();newBox({c:6,r:4});newBox({c:4,r:6});renderMntBtns();renderPal();renderGrids();renderTxKeys();renderFree();renderTabs();refresh();projInit()}
 </script>
 </body>
 </html>
