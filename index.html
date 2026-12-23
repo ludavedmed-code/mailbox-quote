@@ -78,7 +78,7 @@ svg{width:100%;height:calc(100vh - 88px);display:block}
 #wiz .wz-err{color:#dc2626;font-size:12px;padding:0 12px}#wiz .wz-err:empty{display:none}
 #wiz .wz-f{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--bd)}
 #wiz .wz-f button{width:auto;padding:7px 14px;font-size:14px;font-weight:700;border-radius:8px}
-#wiz .wz-more{background:#16a34a;font-size:13px!important}#wiz .wz-more:disabled{background:#9ca3af}#wiz .wz-prev{background:transparent;color:var(--fg);border:1px solid var(--bd)}#wiz .wz-next{background:#1a56db}#wiz .wz-f button:disabled{opacity:.4;cursor:not-allowed}
+#wiz .wz-more{background:#16a34a;font-size:13px!important}#wiz .wz-more:disabled{background:#9ca3af}#wiz .wz-prev{background:transparent;color:var(--fg);border:1px solid var(--bd)}#wiz .wz-next{background:#1a56db}#wiz .wz-fin{background:#0f766e}#wiz .wz-f button:disabled{opacity:.4;cursor:not-allowed}
 #xbar{position:absolute;bottom:8px;left:10px;display:flex;gap:6px}
 #xbar button{width:auto;height:34px;padding:0 12px;font:700 13px Arial,sans-serif;border:1px solid #666;border-radius:8px;background:rgba(40,40,40,.85);color:#fff}
 #xbar button:hover{background:var(--ac)}
@@ -1087,9 +1087,9 @@ function showSec(id){document.querySelectorAll("#secbar [data-s]").forEach(b=>b.
 function setSide(h){sideHidden=h;document.querySelector(".panel").style.display=h?"none":"";$("sec_hide").textContent=h?"הצגת עמודת הצד":"הסתרת עמודת הצד";
   try{localStorage.setItem("bl_sec",JSON.stringify({h}))}catch(e){}}
 (function(){const bar=$("secbar");SECS.forEach(([id,t])=>{const b=document.createElement("button");b.dataset.s=id;b.textContent=t;b.onclick=()=>{if(sideHidden)setSide(false);showSec(id)};bar.appendChild(b)});
-  const ab=document.createElement("button");ab.id="bar_add";ab.textContent="＋ תיבה חדשה";ab.title="הוספת תיבה חדשה לגיליון";ab.onclick=()=>$("box_add").click();bar.appendChild(ab);
-  const ap=document.createElement("button");ap.id="bar_phone";ap.textContent="＋ תיבת טלפונים";ap.title="הוספת תיבה לטלפונים סלולריים";ap.onclick=()=>$("phone_add").click();bar.appendChild(ap);
-  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 23.12.26 - DXF עם layouts ו-CTB בכפתור";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
+  const ab=document.createElement("button");ab.id="bar_add";ab.textContent="＋ תיבה חדשה";ab.title="הוספת תיבה חדשה לגיליון";ab.onclick=()=>{const i=newBox();if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ab);
+  const ap=document.createElement("button");ap.id="bar_phone";ap.textContent="＋ תיבת טלפונים";ap.title="הוספת תיבה לטלפונים סלולריים";ap.onclick=()=>{const i=newBox({c:2,r:5,mt:"phone"});if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ap);
+  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 23.12.26 - עורך צף לתיבה חדשה";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
   const h=document.createElement("button");h.id="sec_hide";h.className="hide";h.onclick=()=>setSide(!sideHidden);bar.appendChild(h);
   let st=null;try{st=JSON.parse(localStorage.getItem("bl_sec")||"null")}catch(e){}
   setSide(!!(st&&st.h))})();
@@ -1159,7 +1159,7 @@ function showDepth(i,x,y){const sel=$("dp"+i),dpo=$("dpo"+i);if(!sel)return hide
 function showType(i,x,y){const sel=$("cnt"+i);if(!sel)return hideFlip();showPick("סוג - "+boxTitle(i),[...sel.options].map(op=>({label:op.textContent,on:op.value===sel.value,fn:()=>{setSel(sel,op.value);renderTitles();refresh()}})),x,y)}
 /* תפריט תיבה על השרטוט (שיר 2026-12-16): לחיצה על תיבה או קליק ימני עליה. אותו חלון בורר כמו הבוררים האחרים (showPick) */
 function showBoxMenu(i,x,y){if(!$("box"+i))return hideFlip();const full=BX.length>=MAXBOX;
-  showPick(boxTitle(i),[{label:full?"⧉ שכפל (מקסימום "+MAXBOX+" תיבות)":"⧉ שכפל תיבה",fn:()=>{if(!full)dupBox(i)}},{label:"✎ פרטי התיבה",fn:()=>flashBox(i)},
+  showPick(boxTitle(i),[{label:full?"⧉ שכפל (מקסימום "+MAXBOX+" תיבות)":"⧉ שכפל תיבה",fn:()=>{if(!full)dupBox(i)}},{label:"✎ ערוך תיבה",fn:()=>wzOpen(i)},{label:"☰ פרטי התיבה בפאנל",fn:()=>flashBox(i)},
     {label:"↺ החזר למקום",fn:()=>{bpos[unitOf(i).i]={dx:0,dy:0};refresh()}},{label:"✕ הסר תיבה",fn:()=>removeBox(i)}],x,y)}
 function showMount(x,y){showPick("מקום תיבות (לכל התיבות)",MNTS.map(m=>({label:m.lbl,on:m===mnt,fn:()=>setMountAll(m)})),x,y)}
 function showFlip(k,x,y){if(k==="inst")return showInst(x,y);const md=/^d(\d+)$/.exec(String(k));if(md)return showDepth(+md[1],x,y);if(k==="mount")return showMount(x,y);const mt=/^ot(\d+)$/.exec(String(k));if(mt)return showType(+mt[1],x,y);const m=/^([wh])(\d+)$/.exec(String(k));if(!m)return hideFlip();const i=+m[2],sel=$((m[1]==="w"?"wb":"hr")+i);if(!sel)return hideFlip();
@@ -1360,8 +1360,8 @@ function newBox(init){const i=addBox(init);if(!i)return 0;wireBox(i);syncPhoneRe
 $("scale_r").addEventListener("input",()=>{$("scale").value=$("scale_r").value;refresh()});
 $("scale_auto").onclick=()=>{$("scale").value="";refresh()};
 $("lay_reset").onclick=()=>{["gx","gy","dx","dy"].forEach(k=>{$("lay_"+k).value=LAY0[k];$("lay_"+k+"_v").textContent=LAY0[k]});BX.forEach(i=>{bpos[i]={dx:0,dy:0}});refresh()};
-$("box_add").onclick=()=>{if(newBox())accSyncAll()};
-$("phone_add").onclick=()=>{if(newBox({c:2,r:5,mt:"phone"}))accSyncAll()};   // תיבת טלפונים: 2 עמודות x 5 שורות כמו הדוגמה הראשונה של שיר
+$("box_add").onclick=e=>{const i=newBox();if(i){accSyncAll();if(e&&e.isTrusted)wzOpen(i)}};   // תיבה חדשה -> נפתח העורך הצף עם התיבה בלבד
+$("phone_add").onclick=e=>{const i=newBox({c:2,r:5,mt:"phone"});if(i){accSyncAll();if(e&&e.isTrusted)wzOpen(i)}};   // תיבת טלפונים: 2 עמודות x 5 שורות כמו הדוגמה הראשונה של שיר
 $("opt_add").onclick=()=>{if(newBox({cnt:"0"}))accSyncAll()};
 $("box_join").onclick=()=>{const prev=BX[BX.length-1],i=newBox();if(!i)return;   // תיבה כפולה: אותה מידה כמו הקודמת, מחוברת אליה
   if(prev){["c","r","d","w","h","mt"].forEach(k=>{$(k+i).value=$(k+prev).value});showPost(i)}
@@ -1483,7 +1483,7 @@ function restoreState(str){const o=JSON.parse(str),n0=sheets.length;restoring=tr
     gFields().forEach(e=>{if(!(e.id in o.g))return;if(e.type==="checkbox")e.checked=!!o.g[e.id];else e.value=o.g[e.id]});
     Object.keys(tpos).forEach(k=>delete tpos[k]);Object.assign(tpos,o.tp);mnt=mntById(o.mnt);tool=o.tool;
     savePricing();applySheet(curSheet,true);renderMntBtns();renderPal();renderGrids();renderTxKeys();renderFree();renderTabs();
-    restoring=false;refresh();if(sheets.length!==n0)fitView();if(WZ.on){WZ.pend=boxGroups().length?0:1;wzRender()}}
+    restoring=false;refresh();if(sheets.length!==n0)fitView();if(WZ.on){WZ.pend=WZ.only||boxGroups().length?0:1;wzRender()}}
   finally{restoring=false}}
 function undo(){histNow();if(hidx<=0)return;hidx--;restoreState(hist[hidx]);histUI()}
 function redo(){histNow();if(hidx>=hist.length-1)return;hidx++;restoreState(hist[hidx]);histUI()}
@@ -1563,7 +1563,7 @@ function projInit(){const o=JSON.parse(stripPrices(snap()));o.sh=[newSheetState(
    לאשף אין עותק משלו: התיבות בגיליון הן המקור. כל פעולה באשף משנה את התיבות דרך newBox / dropBox / שדות c,r,
    והשרטוט מתעדכן מיד (ולכן גם בטל/שחזר עובדים). קבוצה = תיבה (cnt 1) + האופציות שמיד אחריה (cnt 0).
    בשדות של האשף אין id בכוונה: gFields() שומר במצב הפרויקט כל שדה עם id. */
-const WZ={on:false,step:0,pend:0,draft:{},dimEdit:{},accNote:0,notesYes:0,focusK:"",exp:{dxf:true,pdf:true},expDone:"",expWarn:""};
+const WZ={on:false,only:0,step:0,pend:0,draft:{},dimEdit:{},accNote:0,notesYes:0,focusK:"",exp:{dxf:true,pdf:true},expDone:"",expWarn:""};
 const WZ_POS="bl_wiz_pos";
 function factorPairs(n){const out=[];for(let c=40;c>=1;c--)if(n%c===0&&n/c<=40)out.push({c,r:n/c});return out}
 // ברירת מחדל כשמקלידים מספר תאים: הסידור הכי "מרובע" שבו יש לפחות כמו שורות עמודות (12 -> 4 עמודות x 3 שורות)
@@ -1588,7 +1588,13 @@ function wzMini(c,r){const s=Math.max(2,Math.min(7,Math.floor(44/Math.max(c,r*1.
     Array.from({length:r-1},(_,k)=>`<line x1="0" y1="${(k+1)*h/r}" x2="${w}" y2="${(k+1)*h/r}" stroke="currentColor" stroke-width=".5"/>`).join("")+`</svg>`}
 const wzChip=(on,act,attrs,c,r,dis)=>`<button class="wz-chip${on?" on":""}" data-act="${act}" ${attrs} data-c="${c}" data-r="${r}"${dis?" disabled":""}>${wzMini(c,r)}<span>${wzShape(c,r)}</span></button>`;
 function wzRoom(){return MAXBOX-BX.length}
-function wzStepBoxes(){const G=boxGroups();let h=`<p class="wz-p">לכל תיבה: הקלד <b>מספר תאים</b> ובחר סידור, או הקלד <b>עמודות × שורות</b>.</p>`;
+/* מצב "תיבה אחת" (2026-12-23): "+ תיבה חדשה", "+ תיבת טלפונים" ו"✎ ערוך תיבה" פותחים את אותו חלון, רק עם התיבה הזו (והאופציות שלה)
+   ורק עם צעדי התיבה (תיבות, אופציות, נלווים, סוג, מידות) - בלי מחיר, פרטי פרויקט, הערות וייצוא. WZ.only = מספר התיבה; 0 = האשף המלא */
+const WZ_BOX_STEPS=5;
+const wzSteps=()=>WZ.only?WZ_STEPS.slice(0,WZ_BOX_STEPS):WZ_STEPS;
+const wzGroups=()=>{const G=boxGroups();if(!WZ.only)return G;const g=G.find(x=>x.id===WZ.only||x.opts.includes(WZ.only));return g?[g]:[]};
+const wzBX=()=>{if(!WZ.only)return BX;const g=wzGroups()[0];return g?BX.filter(i=>i===g.id||g.opts.includes(i)):[]};
+function wzStepBoxes(){const G=wzGroups();let h=`<p class="wz-p">לכל תיבה: הקלד <b>מספר תאים</b> ובחר סידור, או הקלד <b>עמודות × שורות</b>.</p>`;
   const row=(key,title,n,c,r,del,chips)=>`<div class="wz-row"><div class="wz-rh"><b>${title}</b>${del}</div>
     <div class="wz-in"><label>מספר תאים<input type="text" inputmode="numeric" data-k="n:${key}" value="${n}"></label><span class="wz-or">או</span>
     <label>עמודות<input type="text" inputmode="numeric" data-k="c:${key}" value="${c}"></label><span class="wz-or">×</span>
@@ -1598,10 +1604,11 @@ function wzStepBoxes(){const G=boxGroups();let h=`<p class="wz-p">לכל תיב�
     const chips=ps.length>1?`<div class="wz-chips">${ps.map(p=>wzChip(p.c===c&&p.r===r,"pick",`data-g="${g.id}"`,p.c,p.r)).join("")}</div>`:"";
     h+=row(g.id,boxTitle(g.id).replace("'","")+(g.opts.length?` <small>(+${g.opts.length} אופציות)</small>`:""),n,c,r,`<button class="wz-del" data-act="delg" data-g="${g.id}" title="מחק את התיבה (ואת האופציות שלה)">✕</button>`,chips)});
   for(let p=0;p<WZ.pend;p++){const d=WZ.draft["p"+p]||{};h+=row("p"+p,"תיבה חדשה",d.n||"",d.c||"",d.r||"",`<button class="wz-del" data-act="delp" data-p="${p}" title="הסר שורה">✕</button>`,"")}
+  if(WZ.only)return h;   // עריכת תיבה אחת: בלי שורות להוספת תיבות
   const room=wzRoom()-WZ.pend;
   h+=`<button class="wz-add" data-act="addrow"${room>0?"":" disabled"}>+ תיבה נוספת</button><small class="wz-cnt">${room>0?`אפשר להוסיף עוד ${room} (עד ${MAXBOX} תיבות ואופציות בגיליון)`:`הגיליון מלא (${MAXBOX} תיבות ואופציות). אפשר לפתוח גיליון חדש.`}</small>`;
   return h}
-function wzStepOpts(){const G=boxGroups(),room=wzRoom();let h=`<p class="wz-p">רוצה להציע ללקוח עוד סידורים לאותה תיבה? סמן כמה שרוצים. כל סידור מסומן נכנס לגיליון כ<b>אופציה</b> (חלופה שלא נספרת במחיר).</p>`;
+function wzStepOpts(){const G=wzGroups(),room=wzRoom();let h=`<p class="wz-p">רוצה להציע ללקוח עוד סידורים לאותה תיבה? סמן כמה שרוצים. כל סידור מסומן נכנס לגיליון כ<b>אופציה</b> (חלופה שלא נספרת במחיר).</p>`;
   G.forEach(g=>{const{c,r}=gridDims(g.id),n=c*r,have=g.opts.map(j=>gridDims(j));
     const ps=factorPairs(n).filter(p=>!(p.c===c&&p.r===r));
     const extra=have.filter(s=>!ps.some(p=>p.c===s.c&&p.r===s.r));   // אופציות שהוקלדו ביד (מספר תאים אחר)
@@ -1627,7 +1634,7 @@ function wzGrid(i){const{c,r}=gridDims(i);let n=parseInt($("s"+i).value)||1,h=`<
   return h+`</div>`}
 function wzAccBox(i){const{c,r}=gridDims(i),full=accList(i).filter(x=>x.ok).length>=c*r;
   return `<div class="wz-accs">`+PAL.map((t,ti)=>{const n=wzAccN(i,t);return `<div class="stp"><span>${t}</span><button data-act="accm" data-i="${i}" data-ti="${ti}" title="הסר ${t}"${n?"":" disabled"}>−</button><b>${n}</b><button data-act="accp" data-i="${i}" data-ti="${ti}" title="הוסף ${t} בתא הפנוי האחרון"${full?" disabled":""}>+</button></div>`}).join("")+`</div>`+wzGrid(i)}
-function wzStepAcc(){const G=boxGroups();
+function wzStepAcc(){const G=wzGroups();
   let h=`<p class="wz-p">נלווים: כפתורי + / − מוסיפים בתאים האחרונים. כדי לשים נלווה בתא מסוים: בחר סוג ולחץ על התא בגריד (לחיצה נוספת מסירה). אין נלווים? לחץ "הבא".</p>`+
     `<div class="wz-row"><b class="wz-small">סוג לסימון בגריד:</b><div class="wz-chips">${PAL.map((t,ti)=>`<button class="wz-chip${t===tool?" on":""}" data-act="tool" data-ti="${ti}">${t}</button>`).join("")}</div></div>`;
   G.forEach(g=>{const sep=wzSep(g);
@@ -1638,7 +1645,7 @@ function wzStepAcc(){const G=boxGroups();
 // סוג תיבה: אותו מסלול כמו בחירה ידנית ב-select של התיבה (האירועים שלו מטפלים במסד/דפנות, עמודים ואיסוף לטלפונים)
 function wzSetType(ids,id){if(!mntById(id)||mntById(id).id!==id)return;
   ids.forEach(i=>{const e=$("mt"+i);if(!e||e.value===id)return;e.value=id;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change"))})}
-function wzStepType(){const G=boxGroups(),opt=sel=>MNTS.map(m=>`<option value="${m.id}"${m.id===sel?" selected":""}>${m.lbl}</option>`).join("");
+function wzStepType(){const G=wzGroups(),opt=sel=>MNTS.map(m=>`<option value="${m.id}"${m.id===sel?" selected":""}>${m.lbl}</option>`).join("");
   let h=`<p class="wz-p">בחר סוג לכל תיבה (נישה, עמודים, טלפונים ועוד). הסוג חל גם על האופציות של אותה תיבה.</p>`;
   if(G.length>1)h+=`<div class="wz-row"><label class="wz-lab">אותו סוג לכל התיבות<select data-k="mtall:0"><option value="">בחר...</option>${opt("")}</select></label></div>`;
   G.forEach(g=>{h+=`<div class="wz-row"><label class="wz-lab"><b>${wzGTitle(g)}</b><select data-k="mt:${g.id}">${opt($("mt"+g.id).value)}</select></label>`+
@@ -1647,7 +1654,7 @@ function wzStepType(){const G=boxGroups(),opt=sel=>MNTS.map(m=>`<option value="$
 // מידות: לכל תיבה ולכל אופציה בנפרד (לכל סידור מידה אחרת). "סטנדרטית" = לפי הנוסחה; עריכה = רק התאים משתנים (cellSize)
 const wzDimMan=i=>!!(dirty["w"+i]||dirty["h"+i]||$("d"+i).value!==""||WZ.dimEdit[i]);
 function wzStepDims(){let h=`<p class="wz-p">תיבה סטנדרטית מחושבת לפי הנוסחה. בעריכת מידות התאים גדלים או קטנים, והדפנות והרווחים נשארים.</p>`;
-  BX.forEach(i=>{const{c,r}=gridDims(i),man=wzDimMan(i),info=$("wh"+i);
+  wzBX().forEach(i=>{const{c,r}=gridDims(i),man=wzDimMan(i),info=$("wh"+i);
     h+=`<div class="wz-row"><div class="wz-rh"><b>${boxTitle(i).replace("'","")}: ${wzShape(c,r)}</b></div><div class="wz-chips">`+
       `<button class="wz-chip${man?"":" on"}" data-act="dstd" data-i="${i}">סטנדרטית</button><button class="wz-chip${man?" on":""}" data-act="dedit" data-i="${i}">עריכת מידות</button></div>`+
       (man?`<div class="wz-in"><label>אורך (מ"מ)<input type="text" inputmode="numeric" data-k="W:${i}" value="${$("w"+i).value}"></label><label>גובה<input type="text" inputmode="numeric" data-k="H:${i}" value="${$("h"+i).value}"></label><label>עומק<input type="text" inputmode="numeric" data-k="D:${i}" value="${$("d"+i).value}" placeholder="${$("d"+i).placeholder}"></label></div>`:`<small>${$("w"+i).value} × ${$("h"+i).value} מ"מ, עומק ${$("d"+i).value||$("d"+i).placeholder}</small>`)+
@@ -1753,36 +1760,44 @@ function wzClick4(a){const o=WZ.exp;
     WZ.expDone="✓ "+(o.dxf&&o.pdf?"קובץ ה-DXF ירד וחלון ה-PDF נפתח":o.dxf?"קובץ ה-DXF ירד (בתיקיית ההורדות)":"חלון ה-PDF נפתח")+". אפשר לסגור עם \"סיום\".";return true}
   return false}
 const WZ_STEPS=[
-  {t:"תיבות",body:wzStepBoxes,ok:()=>boxGroups().length>0,err:"הקלד מספר תאים (או עמודות × שורות) לתיבה אחת לפחות."},
+  {t:"תיבות",body:wzStepBoxes,ok:()=>wzGroups().length>0,err:"הקלד מספר תאים (או עמודות × שורות) לתיבה אחת לפחות."},
   {t:"עוד אופציות?",body:wzStepOpts,ok:()=>true},
   {t:"נלווים",body:wzStepAcc,ok:()=>true},
   {t:"סוג תיבה",body:wzStepType,ok:()=>true},
-  {t:"מידות",body:wzStepDims,ok:()=>BX.every(i=>!wzDimMan(i)||$("wh"+i).style.color===""),err:"באחת התיבות התאים קטנים מדי למידה שהוקלדה (מסומן באדום). הגדל את המידה או חזור ל'סטנדרטית'."},
+  {t:"מידות",body:wzStepDims,ok:()=>wzBX().every(i=>!wzDimMan(i)||$("wh"+i).style.color===""),err:"באחת התיבות התאים קטנים מדי למידה שהוקלדה (מסומן באדום). הגדל את המידה או חזור ל'סטנדרטית'."},
   {t:"מחיר, הובלה וצבע",body:wzStepPrice,ok:()=>true},
   {t:"פרטי פרויקט",body:wzStepProj,ok:()=>true},
   {t:"הערות נוספות",body:wzStepNotes,ok:()=>true},
   {t:"ייצוא",body:wzStepExport,ok:()=>true}];
 function wzRender(fk){const W=$("wiz");if(!W||!WZ.on)return;
   const a=document.activeElement,inW=a&&W.contains(a)&&a.dataset&&a.dataset.k;fk=fk||(inW?a.dataset.k:"");const pos=inW&&a.selectionStart!=null?a.selectionStart:null;
-  const S=WZ_STEPS,st=S[WZ.step],last=WZ.step===S.length-1;
+  if(WZ.only&&!wzGroups().length){wzClose();return}   // התיבה נמחקה (✕ או בטל)
+  const S=wzSteps(),st=S[WZ.step],last=WZ.step===S.length-1;
+  W.querySelector(".wz-h b").textContent=WZ.only?boxTitle(wzGroups()[0].id):"AUTO";
   W.querySelector(".wz-t").textContent=st.t;W.querySelector(".wz-n").textContent=(WZ.step+1)+" מתוך "+S.length;
   W.querySelector(".wz-b").innerHTML=st.body();wzNav();
   if(fk){const e=W.querySelector(`[data-k="${fk}"]`);if(e){e.focus();if(pos!=null)try{e.setSelectionRange(pos,pos)}catch(x){}}}}
 // נקודות, הודעת שגיאה וכפתורי הקודם/הבא - נקודה אחת, נקראת גם בלי לבנות מחדש את גוף הצעד (בזמן הקלדת מידה)
-function wzNav(){const W=$("wiz"),S=WZ_STEPS,st=S[WZ.step],last=WZ.step===S.length-1,ok=st.ok();
+function wzNav(){const W=$("wiz"),S=wzSteps(),st=S[WZ.step],last=WZ.step===S.length-1,ok=st.ok();
   W.querySelector(".wz-dots").innerHTML=S.map((s,k)=>`<button class="wz-dot${k===WZ.step?" on":""}${s.ok()?"":" bad"}" data-go="${k}" title="${s.t}"></button>`).join("");
   W.querySelector(".wz-err").textContent=ok?"":st.err||"";
-  W.querySelector(".wz-prev").disabled=WZ.step===0;wzMoreUI(W);const nx=W.querySelector(".wz-next");nx.textContent=last?"סיום ✓":"הבא ←";nx.disabled=!ok}
-function wzGo(k){if(k<0||k>=WZ_STEPS.length)return;WZ.step=k;WZ.pend=k===0&&!boxGroups().length?Math.max(1,WZ.pend):WZ.pend;wzRender();
+  W.querySelector(".wz-prev").disabled=WZ.step===0;wzMoreUI(W);const nx=W.querySelector(".wz-next");nx.textContent=last?"סיום ✓":"הבא ←";nx.disabled=!ok;W.querySelector(".wz-fin").style.display=last?"none":""}   // בצעד האחרון "הבא" עצמו הוא הסיום
+function wzGo(k){if(k<0||k>=wzSteps().length)return;WZ.step=k;WZ.pend=!WZ.only&&k===0&&!boxGroups().length?Math.max(1,WZ.pend):WZ.pend;wzRender();
   const f=$("wiz").querySelector(".wz-b input");if(f)setTimeout(()=>f.focus(),30)}
-function wzOpen(){const W=$("wiz");if(!W)return;WZ.on=true;WZ.draft={};WZ.pend=boxGroups().length?0:1;WZ.dimEdit={};WZ.accNote=0;WZ.notesYes=0;WZ.expDone="";WZ.expWarn="";W.style.display="flex";$("wiz_btn")&&$("wiz_btn").classList.add("on");wzGo(0)}
+function wzOpen(only){const W=$("wiz");if(!W)return;WZ.on=true;WZ.only=only&&$("box"+only)?only:0;WZ.draft={};WZ.pend=WZ.only||boxGroups().length?0:1;WZ.dimEdit={};WZ.accNote=0;WZ.notesYes=0;WZ.expDone="";WZ.expWarn="";W.style.display="flex";$("wiz_btn")&&$("wiz_btn").classList.add("on");wzGo(0)}
 // "+ תיבה נוספת" בתחתית כל צעד (חוץ מהראשון, שבו כבר יש כפתור כזה): אותה פעולה כמו addrow - שורת תיבה חדשה בצעד 1,
 // כדי להקליד את הגודל שלה. משם ממשיכים בצעדים כרגיל, והתיבה החדשה מופיעה בכל צעד (נלווים, סוג, מידות...)
-function wzMoreUI(W){const b=W.querySelector(".wz-more"),room=wzRoom()-WZ.pend;b.style.display=WZ.step===0?"none":"";b.disabled=room<=0;
+function wzMoreUI(W){const b=W.querySelector(".wz-more"),room=wzRoom()-WZ.pend;b.style.display=WZ.step===0||WZ.only?"none":"";b.disabled=room<=0;
   b.title=room>0?"מוסיף תיבה חדשה ומחזיר לצעד הראשון כדי להקליד את הגודל שלה":`הגיליון מלא (${MAXBOX} תיבות ואופציות). אפשר לפתוח גיליון חדש.`}
 function wzMoreBox(){if(wzRoom()-WZ.pend<=0)return;histNow();WZ.pend++;WZ.step=0;wzRender("n:p"+(WZ.pend-1))}
-function wzClose(){const W=$("wiz");if(!W)return;WZ.on=false;WZ.pend=0;W.style.display="none";$("wiz_btn")&&$("wiz_btn").classList.remove("on");fitView()}
-function wzNext(){const st=WZ_STEPS[WZ.step];if(!st.ok())return;if(WZ.step===WZ_STEPS.length-1)wzClose();else wzGo(WZ.step+1)}
+function wzClose(){const W=$("wiz");if(!W)return;WZ.on=false;WZ.pend=0;WZ.only=0;W.style.display="none";$("wiz_btn")&&$("wiz_btn").classList.remove("on");fitView()}
+/* סיום מכל צעד (2026-12-23): האשף עורך את התיבות החיות, אז אין מה "לשמור". בודקים את כל הצעדים: צעד לא תקין נפתח עם ההודעה שלו, אחרת סוגרים */
+function wzFinish(){
+  // "תיבה חדשה" שעוד לא נוצרה (שורה ריקה או מספר לא תקין): לא נזרקת בשקט. חוזרים אליה עם הסבר (2026-12-23: "הסיום רק יוצא מהחלון ולא יוצר את התיבה")
+  if(WZ.pend>0){wzGo(0);const W=$("wiz");W.querySelector(".wz-err").textContent="התיבה החדשה עוד לא נוצרה: הקלד בשורה 'תיבה חדשה' מספר תאים (או עמודות × שורות), ואז לחץ שוב על סיום. כדי לוותר עליה לחץ ✕ בשורה.";
+    setTimeout(()=>{const e=W.querySelector('[data-k="n:p0"]');if(e)e.focus()},40);return}   // אחרי הפוקוס של wzGo (30ms) על השדה הראשון
+  const bad=wzSteps().findIndex(s=>!s.ok());if(bad>=0){wzGo(bad);return}wzClose()}
+function wzNext(){const S=wzSteps(),st=S[WZ.step];if(!st.ok())return;if(WZ.step===S.length-1)wzClose();else wzGo(WZ.step+1)}
 // הקלדה בשורת תיבה: מספר תאים -> הסידור הכי מרובע; עמודות/שורות -> בדיוק מה שהוקלד
 function wzInput(e){const k=e.target.dataset.k;if(!k)return;const [f,key]=k.split(":"),v=wzInt(e.target.value),pend=key[0]==="p";
   const note=t=>{const n=$("wiz").querySelector(`[data-note="${key}"]`);if(n)n.textContent=t};
@@ -1800,7 +1815,7 @@ function wzInput(e){const k=e.target.dataset.k;if(!k)return;const [f,key]=k.spli
     wzRender(f+":"+i)}
   else{const i=+key,s=gridDims(i);if(s.c!==c||s.r!==r)wzSetShape(i,c,r);wzRender()}}
 function wzClick(e){const b=e.target.closest("[data-act]");if(!b||b.disabled)return;histNow();   // כל לחיצה באשף = צעד נפרד בבטל (Ctrl+Z)
-  const a=b.dataset.act,g=boxGroups().find(x=>x.id===+b.dataset.g);
+  const a=b.dataset.act,g=wzGroups().find(x=>x.id===+b.dataset.g);
   if(wzClick2(a,b)||wzClick3(a,b)||wzClick4(a)){const fk=WZ.focusK;WZ.focusK="";wzRender(fk);return}
   if(a==="pick"&&g)wzSetShape(g.id,+b.dataset.c,+b.dataset.r);
   else if(a==="delg"&&g)wzDelEntry(g);
@@ -1815,10 +1830,10 @@ function wzClick(e){const b=e.target.closest("[data-act]");if(!b||b.disabled)ret
 function wzInit(){const W=document.createElement("div");W.id="wiz";W.setAttribute("role","dialog");W.style.display="none";
   W.innerHTML=`<div class="wz-h"><b>AUTO</b><span class="wz-t"></span><span class="wz-n"></span><button class="wz-x" title="סגור (Esc). מה שמילאת נשאר">✕</button></div>
     <div class="wz-dots"></div><div class="wz-b"></div><div class="wz-err"></div>
-    <div class="wz-f"><button class="wz-prev">→ הקודם</button><button class="wz-more" title="מוסיף תיבה חדשה ומחזיר לצעד הראשון כדי להקליד את הגודל שלה">+ תיבה נוספת</button><button class="wz-next">הבא ←</button></div>`;
+    <div class="wz-f"><button class="wz-prev">→ הקודם</button><button class="wz-more" title="מוסיף תיבה חדשה ומחזיר לצעד הראשון כדי להקליד את הגודל שלה">+ תיבה נוספת</button><button class="wz-fin" title="סוגר את האשף עכשיו. כל מה שכבר הוזן נשאר בשרטוט; צעד עם שגיאה נפתח במקום">סיום ✓</button><button class="wz-next">הבא ←</button></div>`;
   document.body.appendChild(W);
   try{const p=JSON.parse(localStorage.getItem(WZ_POS)||"null");if(p&&p.x>=0&&p.y>=0){W.style.left=Math.min(p.x,innerWidth-200)+"px";W.style.top=Math.min(p.y,innerHeight-120)+"px"}}catch(e){}
-  W.querySelector(".wz-x").onclick=wzClose;W.querySelector(".wz-prev").onclick=()=>wzGo(WZ.step-1);W.querySelector(".wz-next").onclick=wzNext;W.querySelector(".wz-more").onclick=wzMoreBox;
+  W.querySelector(".wz-x").onclick=wzClose;W.querySelector(".wz-prev").onclick=()=>wzGo(WZ.step-1);W.querySelector(".wz-next").onclick=wzNext;W.querySelector(".wz-fin").onclick=wzFinish;W.querySelector(".wz-more").onclick=wzMoreBox;
   W.querySelector(".wz-dots").onclick=e=>{const d=e.target.closest("[data-go]");if(d)wzGo(+d.dataset.go)};
   const B=W.querySelector(".wz-b");B.addEventListener("input",wzInput);B.addEventListener("click",wzClick);
   // Esc סוגר גם אחרי לחיצה על כפתור באשף (הציור מחדש מוציא את הפוקוס ל-body), אבל לא כשמקלידים בשדה אחר בדף
