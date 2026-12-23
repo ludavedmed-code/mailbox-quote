@@ -37,7 +37,12 @@ button{width:100%;padding:11px;font-size:16px;border:0;border-radius:6px;backgro
 .view{flex:1;min-width:320px;background:#000;border-radius:10px;border:1px solid var(--bd);position:sticky;top:calc(var(--barh,58px) + 14px);align-self:flex-start}
 .view>svg{height:calc(100vh - var(--barh,58px) - 44px)}   /* --barh = הגובה האמיתי של הסרגל העליון (שתי שורות במסך צר): כך השרטוט וכפתורי הייצוא שבתחתיתו נכנסים במסך */
 svg{width:100%;height:calc(100vh - 88px);display:block}
-.mini{display:grid;gap:2px;direction:ltr}.mini b{font-weight:400;font-size:9px;height:20px;border:1px solid var(--bd);border-radius:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;white-space:nowrap}.mini b.on{background:var(--ac);color:#fff}.pb{width:auto!important;padding:5px 8px!important;font-size:12px!important;margin:0!important;background:var(--bg)!important;color:var(--fg)!important;border:1px solid var(--bd)!important}.pb.sel{background:var(--ac)!important;color:#fff!important}
+.mini{display:grid;gap:2px;direction:ltr}.mini b{font-weight:400;font-size:9px;height:20px;border:1px solid var(--bd);border-radius:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;white-space:nowrap}.mini b.on{background:var(--ac);color:#fff}
+.mini b.accb{position:relative;cursor:move;height:auto;min-height:20px;touch-action:none}.mini b.accb span{pointer-events:none;overflow:hidden;text-overflow:ellipsis}
+.mini .gh{position:absolute;background:#fff;opacity:0;border-radius:2px}.mini b.accb:hover .gh{opacity:.9}
+.mini .gh-up{top:1px;left:30%;width:40%;height:3px;cursor:ns-resize}.mini .gh-down{bottom:1px;left:30%;width:40%;height:3px;cursor:ns-resize}
+.mini .gh-left{left:1px;top:20%;height:60%;width:3px;cursor:ew-resize}.mini .gh-right{right:1px;top:20%;height:60%;width:3px;cursor:ew-resize}
+.mini u.gghost{pointer-events:none;border:2px dashed #0af;background:rgba(0,170,255,.25);border-radius:3px;z-index:2}.mini u.gghost.bad{border-color:#f33;background:rgba(255,40,40,.25)}.pb{width:auto!important;padding:5px 8px!important;font-size:12px!important;margin:0!important;background:var(--bg)!important;color:var(--fg)!important;border:1px solid var(--bd)!important}.pb.sel{background:var(--ac)!important;color:#fff!important}
 #instpick{position:absolute;z-index:5;flex-direction:column;gap:3px;padding:5px;background:#111;border:1px solid #0af;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.5)}#instpick .ph{padding:4px 8px;background:#0a3d62;color:#9cf;font:700 12px Arial,sans-serif;border-radius:6px;cursor:move;user-select:none;text-align:right}#instpick .pi{display:flex;flex-direction:column;gap:3px}#instpick button{width:auto!important;margin:0;padding:6px 12px;border:0;border-radius:6px;background:#222;color:#fff;font:700 13px Arial,sans-serif;text-align:right;cursor:pointer;white-space:nowrap}#instpick button:hover{background:#0af}#instpick button.on{background:#1a56db}
 #flipbtn{width:30px!important;height:30px;position:absolute;z-index:5;padding:0;border:0;border-radius:50%;background:#0af;color:#fff;font:700 17px/30px Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}#flipbtn:hover{background:#08c}
 .zoom{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px}
@@ -73,10 +78,18 @@ svg{width:100%;height:calc(100vh - 88px);display:block}
 #wiz .wz-err{color:#dc2626;font-size:12px;padding:0 12px}#wiz .wz-err:empty{display:none}
 #wiz .wz-f{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--bd)}
 #wiz .wz-f button{width:auto;padding:7px 14px;font-size:14px;font-weight:700;border-radius:8px}
-#wiz .wz-prev{background:transparent;color:var(--fg);border:1px solid var(--bd)}#wiz .wz-next{background:#1a56db}#wiz .wz-f button:disabled{opacity:.4;cursor:not-allowed}
+#wiz .wz-more{background:#16a34a;font-size:13px!important}#wiz .wz-more:disabled{background:#9ca3af}#wiz .wz-prev{background:transparent;color:var(--fg);border:1px solid var(--bd)}#wiz .wz-next{background:#1a56db}#wiz .wz-f button:disabled{opacity:.4;cursor:not-allowed}
 #xbar{position:absolute;bottom:8px;left:10px;display:flex;gap:6px}
 #xbar button{width:auto;height:34px;padding:0 12px;font:700 13px Arial,sans-serif;border:1px solid #666;border-radius:8px;background:rgba(40,40,40,.85);color:#fff}
 #xbar button:hover{background:var(--ac)}
+#x_dxfg{position:relative;display:flex}
+#x_dxfg #x_dxf{border-radius:0 8px 8px 0}#x_dxfg #x_ctbbtn{border-radius:8px 0 0 8px;border-right:0;padding:0 8px}
+#x_dxfg.bad #x_ctbbtn{outline:2px solid #dc2626}
+#x_ctbmenu{position:absolute;bottom:40px;left:0;min-width:230px;padding:6px;border:1px solid #666;border-radius:8px;background:#262626;color:#fff;font:13px Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.4);z-index:5}
+#x_ctbmenu .h{font-weight:700;padding:2px 6px 6px;color:#bbb}
+#x_ctbmenu button{display:block;width:100%;height:auto;text-align:left;direction:ltr;padding:5px 8px;border:0;border-radius:6px;background:none;font:13px Arial,sans-serif}
+#x_ctbmenu button:hover{background:var(--ac)}#x_ctbmenu button.on{font-weight:700}
+.ag .ahit{fill:transparent;cursor:move}.ag:hover .ahit,.ag.sel .ahit{fill:rgba(0,170,255,.07);stroke:#0af;stroke-width:.35;stroke-dasharray:1.2 .8}
 .zhint{position:absolute;bottom:50px;left:10px;font-size:11px;color:#aaa;pointer-events:none}
 /* ה-SVG לא יורש rtl מהדף: אחרת עיגון start/end של הטקסט מתהפך */
 svg{touch-action:none;cursor:grab;direction:ltr;user-select:none;-webkit-user-select:none}svg.dragging{cursor:grabbing}
@@ -124,7 +137,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <div id="pal" style="display:flex;flex-wrap:wrap;gap:5px"></div>
 <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px"><input id="acc_all" type="checkbox" checked style="width:auto">נלווים זהים</label>
 <div class="r" style="align-items:center;gap:6px;margin-top:4px;font-size:13px"><span style="flex:none">איפה:</span><select id="acc_scope" style="flex:1"><option value="group">רק באופציות של אותה תיבה</option><option value="all">בכל התיבות בגיליון</option></select></div>
-<label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px"><input id="acc_merge" type="checkbox" checked style="width:auto"> תאים צמודים מאותו סוג מתאחדים לתא אחד</label>
+
 <small id="acc_all_hint" style="margin-top:2px">מסומן: כל נלווה שמוסיפים, מוחקים או מזיזים מתעדכן גם בשאר הסידורים, באותו מקום מסוף התיבה. "רק באופציות של אותה תיבה": תיבה אחרת לא מושפעת. "בכל התיבות בגיליון": כל התיבות זהות. תיבה שסומנה "נלווים שונים לכל אופציה" (באשף ה-AUTO) לא מושפעת בשום מצב.</small>
 <label style="margin-top:10px">הוספה לכל התיבות בגיליון ביחד (+ מוסיף נלווה מהסוג בכל תיבה, − מסיר)</label><div id="acc_global" class="stp-wrap"></div>
 <div class="r" style="margin-top:8px"><div><input id="cust_t" placeholder="סוג אחר (טקסט חופשי)"></div><div style="flex:none"><button id="usec" style="margin:0;padding:6px 10px;font-size:13px">הוסף וסמן</button></div></div>
@@ -192,13 +205,13 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <div class="info" id="scale_info"></div>
 <small>ריק = אוטומטי: התיבות מתכווצות עד שהן נכנסות לדף. מספר = קנה מידה ידני (100% = הגודל הרגיל).</small>
 <label>שם קובץ</label><input id="fn" value="הצעת_מחיר"><div style="height:10px"></div>
-<button id="pdf">הורד PDF</button><div style="height:8px"></div><button id="dl" style="background:#456">הורד קובץ DXF</button><label style="display:block;margin-top:6px;font-size:12px"><input id="dxf_arial" type="checkbox" style="width:auto"> עברית בפונט Arial במקום Techno1 (רק אם ב-CAD אין Techno1.shx והעברית יוצאת סימנים מוזרים; אחרת השאר לא מסומן כדי שהקובץ יראה בדיוק כמו התצוגה)</label><label style="display:block;margin-top:6px;font-size:12px"><input id="dxf_diment" type="checkbox" style="width:auto"> מידות כאובייקט DIMENSION של CAD (לא מומלץ: בהעתקה לקובץ אחר סגנון המידות עלול להשתנות; בלי הסימון המידות נשמרות כקווים וטקסט רגילים ונראות זהה בכל קובץ)</label><div style="height:8px"></div><button id="dl1" style="background:#456;display:none">DXF של הגיליון הנוכחי בלבד</button><div class="info bad" id="dl_warn" style="display:none;margin-top:6px"></div>
-<small>ה-PDF נפתח בחלון ההדפסה של הדפדפן: בחר "שמור כ-PDF" (Save as PDF) בשדה היעד. ה-DXF: R12 עם קידוד עברית 1255 לפי התבנית.</small></div>
+<button id="pdf">הורד PDF</button><div style="height:8px"></div><button id="dl" style="background:#456">הורד קובץ DXF</button><label style="display:block;margin-top:6px;font-size:12px"><input id="dxf_arial" type="checkbox" style="width:auto"> עברית בפונט Arial במקום Techno1 (רק אם ב-CAD אין Techno1.shx והעברית יוצאת סימנים מוזרים; אחרת השאר לא מסומן כדי שהקובץ יראה בדיוק כמו התצוגה)</label><label style="display:block;margin-top:6px;font-size:12px" title="טבלת עובי/צבע להדפסה של ה-layouts בקובץ ה-DXF (נשמרת במחשב הזה)">CTB להדפסה: <select id="ctb_sel" dir="ltr" style="width:auto"></select> <input id="ctb_name" dir="ltr" type="text" placeholder="my-style.ctb" style="display:none;width:150px"></label><div class="info bad" id="ctb_bad" style="display:none;margin-top:6px">צריך שם קובץ שמסתיים ב-.ctb (אותיות באנגלית, מספרים, רווח, - _ %), או בחירה מהרשימה. עד אז ה-DXF לא יורד.</div><div style="height:8px"></div><button id="dl1" style="background:#456;display:none">DXF של הגיליון הנוכחי בלבד</button><div class="info bad" id="dl_warn" style="display:none;margin-top:6px"></div>
+<small>ה-PDF נפתח בחלון ההדפסה של הדפדפן: בחר "שמור כ-PDF" (Save as PDF) בשדה היעד. ה-DXF: R2000 עם קידוד עברית 1255, layout לכל גיליון על A4 עם ה-CTB שנבחר.</small></div>
 </div>
 <div class="view"><svg id="svg" viewBox="-95 -632 521 771"></svg>
 <button id="flipbtn" style="display:none"></button><div id="instpick" style="display:none"></div>
 <div class="zoom"><button id="zin" title="הגדל">+</button><button id="zout" title="הקטן">−</button><button id="zreset" title="כל הגיליונות בתצוגה אחת">⟲</button><button id="zsheet" title="הגדל לגיליון הפתוח" style="font-size:17px">▣</button><button id="undo" title="בטל (Ctrl+Z)" disabled>↶</button><button id="redo" title="שחזר (Ctrl+Y)" disabled>↷</button></div>
-<div id="xbar"><button id="x_dxf" title="הורד קובץ DXF (כל הגיליונות)">DXF</button><button id="x_pdf" title="הורד PDF (נפתח חלון ההדפסה: בחר שמור כ-PDF)">PDF</button><button id="x_both" title="קודם יורד ה-DXF, ואחר כך נפתח חלון ההדפסה ל-PDF">DXF + PDF</button></div>
+<div id="xbar"><span id="x_dxfg"><button id="x_dxf" title="הורד קובץ DXF (כל הגיליונות)">DXF</button><button id="x_ctbbtn" title="בחירת CTB להדפסה של ה-layouts">▾</button><div id="x_ctbmenu" role="menu" hidden></div></span><button id="x_pdf" title="הורד PDF (נפתח חלון ההדפסה: בחר שמור כ-PDF)">PDF</button><button id="x_both" title="קודם יורד ה-DXF, ואחר כך נפתח חלון ההדפסה ל-PDF">DXF + PDF</button></div>
 <div class="zhint">לחיצה על מידה = כפתור היפוך · גלגלת העכבר = זום · גרירה = הזזה · לחיצה כפולה = איפוס</div></div>
 <div id="printArea"></div>
 <script>
@@ -440,7 +453,7 @@ function resolveBox(o,all,s,x,y){
 /* ---------- בניית המודל (נקודה אחת: תצוגה, PDF ו-DXF כולם קוראים אותו) ---------- */
 function addT(E,ly,st,h,x,y,j,rot,s,raw,col,wf,k){E.T.push({ly,st,h:h*((k&&tpos[k]&&tpos[k].sz)||1),x,y,j,rot,s,raw,col,wf:wf||1,k,ti:E.T.length})}   // ti = מקום הטקסט ב-E.T (תפריט הטקסט בשרטוט: שכפול)   // k = מפתח הטקסט לעריכה (ארגון טקסט)
 function build(){
-  const E={L:[],T:[],A:[],C:[],P:[],D:[],s:S0,fit:null},v=id=>$(id).value.trim();
+  const E={L:[],T:[],A:[],C:[],P:[],D:[],acc:[],s:S0,fit:null},v=id=>$(id).value.trim();
   const L=(ly,a,b,c,d)=>E.L.push({ly,a,b,c,d});
   const T=(...a)=>addT(E,...a);
   applyRows();const rowLn=new Set(Object.values(ROWL).map(r=>r.ln).filter(Boolean));   // שורות הבלוק העליון: הקווים המקוריים מוחלפים בקווים המסודרים
@@ -482,7 +495,7 @@ function build(){
   // טקסטים של התבנית + השדות
   const cells=opts.reduce((a,o)=>a+(o.cnt?o.c*o.r:0),0);
   // סופרים רק תאים מיוחדים שעדיין בתוך הגריד (אחרי הקטנת עמודות/שורות נשארים מפתחות ישנים)
-  const nacc=opts.reduce((a,o)=>a+(!o.cnt?0:Object.keys(o.lab).filter(k=>{const[b,c]=k.split(",").map(Number);return b<o.r&&c<o.c}).length),0);
+  const nacc=opts.reduce((a,o)=>a+(!o.cnt?0:accKeys(o.lab).filter(k=>{const[b,c]=k.split(",").map(Number);return b<o.r&&c<o.c}).length),0);
   const val={date:v("date"),phone:v("phone"),cust:v("cust"),contact:v("contact"),email:v("email"),proj:v("proj"),
     price:v("price"),inst:instMode()==="price"?v("inst"):INST_TXT[instMode()],mount:[...new Set(opts.map(o=>o.m.mount))].join(" / ")||(BX.length?mnt.mount:""),ral:v("ral"),qty:v("qty")||(!BX.length?"":(cells-nacc)+" תאים"+(nacc?("+ "+nacc+" נלווים"):""))};
   // טקסט שמגדילים לפי "גודל טקסט": כל מה שבגוף הדף. לא נוגעים בכותרת העליונה, בחותמות ובטבלת האישורים (צפופים).
@@ -592,13 +605,17 @@ function drawOption(E,o,s,TS){
     const num=(txt,cx,cy)=>T("BLH-3","romans",th,cx,cy,4,0,""+txt,""+txt);
     for(let k=0;k<o.r;k++)for(let j=0;j<o.c;j++)num(o.s+k*o.c+j,k===0&&j===0?xl+79*s:xl+j*cwp+cwp/2,(rt(k)+rb(k))/2);   // כל התאים ממוספרים, משמאל לימין ומלמעלה למטה
     n=o.s+o.c*o.r}
+  // כל נלווה (תא ממוזג או תא בודד) נרשם ב-E.acc עם הגיאומטריה של הגריד - בשביל הלחיצה על נלווה בשרטוט (accRect)
+  const pushAcc=(b,a,w,h,types)=>{if(E.acc)E.acc.push({i:o.i,b,a,w,h,types,gx,gy,px:PITCHX*s,ph:PH*s,cw:CELLW*s,chh:CELLH*s,r:o.r,c:o.c})};
   if(!f.phone)for(let b=0;b<o.r;b++)for(let a=0;a<o.c;a++){
     let cx=gx+a*PITCHX*s+CELLW*s/2,cy=gy+(o.r-1-b)*PH*s+CELLH*s/2;const ql=o.lab[b+","+a],am0=am[b+","+a];
     if(am0){
       if(!am0.first)continue;   // כיתוב אחד לתא ממוזג, במרכזו
+      pushAcc(b,a,am0.w,am0.h,[am0.t]);
       cx+=(am0.w-1)*PITCHX*s/2;cy-=(am0.h-1)*PH*s/2;
       const q=am0.t,h1=accFitH(q,ha*(q.length>6?0.85:1),((am0.w-1)*PITCHX+CELLW)*s);T("BLH-3","TECHNO1",h1,cx,cy,4,0,q,rawOf("TECHNO1",q));
     }else if(ql&&ql.length){
+      pushAcc(b,a,1,1,ql.slice());
       const h1=ha*(ql.some(q=>q.length>6)?0.85:1);
       if(ql.length===1)T("BLH-3","TECHNO1",accFitH(ql[0],h1,CELLW*s),cx,cy,4,0,ql[0],rawOf("TECHNO1",ql[0]));
       else{const h2=h1*0.65;ql.forEach((q,qi)=>T("BLH-3","TECHNO1",accFitH(q,h2,CELLW*s),cx,cy+(qi-(ql.length-1)/2)*h2*1.3,4,0,q,rawOf("TECHNO1",q)))}
@@ -678,6 +695,7 @@ function sheetMarkup(E,print,passive){
   E.D.forEach(d=>{d.lines.forEach(l=>o+=`<line x1="${l[0]}" y1="${-l[1]}" x2="${l[2]}" y2="${-l[3]}" stroke="${k("#f33")}" stroke-width="${sw}"/>`);
     d.arr.forEach(q=>o+=`<polygon fill="${k("#f33")}" points="${q.map(z=>z[0]+","+ (-z[1])).join(" ")}"/>`)});
   if(!print&&!passive)E.boxes.forEach(b=>{const q=boxBBox(b,E.s);o+=`<rect class="bhit" data-bi="${b.i}" x="${b.xR+q.l}" y="${-(b.yB+q.t)}" width="${q.r-q.l}" height="${q.t-q.b}" fill="transparent"><title>${boxTitle(b.i)} - גרור להזזה</title></rect>`});   // אזור גרירה לכל תיבה
+  if(!print&&!passive&&E.acc)o+=E.acc.map(accHitMarkup).join("");   // נלווים: גרירה להזזה, משיכת קצה להרחבה
   if(!print&&!passive)E.D.forEach(d=>{if(!d.k||!/^[whd]\d+$/.test(d.k))return;const l=d.lines[d.lines.length-1],x1=Math.min(l[0],l[2])-3,x2=Math.max(l[0],l[2])+3,y1=Math.min(l[1],l[3])-3,y2=Math.max(l[1],l[3])+3;   // קו המידה כולו לחיץ (לא רק המספר): כפתור היפוך
     o+=`<rect data-f="${d.k}" x="${x1}" y="${-y2}" width="${x2-x1}" height="${y2-y1}" fill="transparent" style="cursor:pointer"><title>לחץ להחלפת מקום המידה</title></rect>`});
   if(!print&&!passive)o+=fieldHits();   // אזורי לחיצה שקופים לכל שדה מילוי (גם ריק), מתחת לטקסט
@@ -721,7 +739,7 @@ function refreshOthers(){clearTimeout(othersTimer);othersTimer=setTimeout(()=>{t
 function hilite(){const el=$("svg").querySelector(`text[data-k="${selKey}"]`)||$("svg").querySelector(`[data-k="${selKey}"]`);if(!el)return;
   try{const b=el.getBBox();(el.parentNode||$("svg")).insertAdjacentHTML("beforeend",`<rect x="${b.x-1.5}" y="${b.y-1.5}" width="${b.width+3}" height="${b.height+3}" fill="none" stroke="#0af" stroke-width=".4" stroke-dasharray="1.5 1" pointer-events="none"/>`)}catch(e){}}
 function preparePrint(){const ms=allSheetModels();   // עמוד לכל גיליון (הראשון נשאר עם id=psvg)
-  $("printArea").innerHTML=ms.map((m,k)=>`<svg ${k?"":'id="psvg" '}viewBox="-92 -609 516 740" preserveAspectRatio="xMidYMid meet">${sheetMarkup(m.E,true)}</svg>`).join("")}
+  $("printArea").innerHTML=ms.map((m,k)=>`<svg ${k?"":'id="psvg" '}viewBox="${SHEET_BOX.x0} ${-SHEET_BOX.y1} ${SHEET_BOX.x1-SHEET_BOX.x0} ${SHEET_BOX.y1-SHEET_BOX.y0}" preserveAspectRatio="xMidYMid meet">${sheetMarkup(m.E,true)}</svg>`).join("")}
 function printPdf(){preparePrint();const t=document.title;document.title=($("fn").value||"quote");
   const back=()=>{document.title=t;window.removeEventListener("afterprint",back)};window.addEventListener("afterprint",back);window.print()}
 
@@ -749,53 +767,139 @@ function shxText(t,F,X,Y,ctr,print,passive,col){
 const arialFit=t=>{const c=arialFit.c||(arialFit.c=document.createElement("canvas").getContext("2d"));c.font="bold 100px Arial";const wn=c.measureText(t.s).width/100*t.h*.8,wt=textW(t.st,t.raw,t.h);return wt&&wn?Math.max(.35,Math.min(.85,wt/wn)):.85};
 // DXF_STEP: כמה זזה כל גיליון שמאלה כשכל הגיליונות יוצאים בקובץ אחד (רוחב מסגרת הדף PG + רווח 40). גיליון 1 נשאר במקומו (הכי ימני)
 const DXF_STEP=(PG.x1-PG.x0)+40;
-// dxf(E) = גיליון אחד, כמו תמיד. dxf([{E,dx},...]) = כמה גיליונות בקובץ אחד: כל קואורדינטת X עוברת דרך X() של הגיליון, והמודל עצמו לא משתנה
+// dxf(E) = one sheet. dxf([{E,dx},...]) = several sheets in one file. Every X coordinate goes through the sheet's X(); the model itself does not change.
+// R2000 (AC1015), like the glass tool (2026-12-23):
+//  - all sheets side by side in model space;
+//  - each sheet gets its own paper-space LAYOUT ("1","2",...) on A4 portrait, with one viewport aimed at its sheet;
+//  - dimensions are real DIMENSION entities: the *D block holds exactly the drawn lines/arrows/text, and each dimension carries its own style override (ACAD DSTYLE), so pasting into another file does not change how it looks.
+// The Hebrew encoding (cp1255 via enc()), the SHX styles and the TECHNO1 handling are the same as in the R12 version.
+// SHEET_BOX = the printed page (the same box the PDF prints); each layout's viewport shows this box.
+const SHEET_BOX={x0:-92,x1:424,y0:-131,y1:609};
+const PAPER={w:210,h:297,m:5,fit:12};   // A4 portrait, 5 mm margin. fit: the sheet is fitted inside 12 mm from the paper edge, so it stays inside the printable area of any printer (GstarCAD 2026-12-23: 5 mm crossed the dashed print line)
 function dxf(arg){const list=Array.isArray(arg)?arg:[{E:arg,dx:0}];
   const o=[],P=(...a)=>a.forEach(x=>o.push(typeof x==="number"?+x.toFixed(4):x));
-  const ent=[],blk=[],dimE=[],geo=!($("dxf_diment")&&$("dxf_diment").checked);   // geo: מידות כקווים/חצים/טקסט רגילים (כמו MAILBOX.LSP) - אין סגנון מידות שיכול להשתנות בהדבקה
-  const lf=E=>1/(E.s||S0),dsName=k=>k?"BLH-QUOTE-"+(k+1):"BLH-QUOTE";   // מידה ב-CAD = אורך בשרטוט / s (מדידה ב-CAD נותנת מ"מ אמיתיים). לכל גיליון קנה מידה משלו -> סגנון מידות משלו
-  const run=(arr,fn)=>{o.length=0;fn();for(let i=0;i<o.length;i++)arr.push(o[i])};
-  // "פונט רגיל": בלי Techno1.shx במחשב (הטקסט העברי יוצא סימנים מוזרים) - כותבים את אותו טקסט ב-Arial (סגנון KAT), בסדר רגיל, מיושר לימין כמו TECHNO1
+  let hs=0x20;const H=()=>(hs++).toString(16).toUpperCase();   // handles: every object gets one
+  const lf=E=>1/(E.s||S0),dsName=k=>k?"BLH-QUOTE-"+(k+1):"BLH-QUOTE";   // dim in CAD = drawn length / s (true mm). Each sheet has its own scale -> its own dim style
   const safe=$("dxf_arial")&&$("dxf_arial").checked;
-  let dn=0;   // שמות בלוקי המידות (*D1, *D2...) רצים על פני כל הקובץ, כדי שלא יחזרו בין גיליונות
-  list.forEach(({E,dx},k)=>{const X=v=>v+(dx||0),dnm=E.D.map(()=>"*D"+(++dn));
-  run(ent,()=>{
-    E.L.forEach(l=>P(0,"LINE",8,l.ly,10,X(l.a),20,l.b,30,0,11,X(l.c),21,l.d,31,0));
-    E.P.forEach(p=>{P(0,"POLYLINE",8,p.ly,66,1,70,p.closed?1:0,10,0,20,0,30,0);for(let i=0;i<p.pts.length;i+=2)P(0,"VERTEX",8,p.ly,10,X(p.pts[i]),20,p.pts[i+1],30,0);P(0,"SEQEND",8,p.ly)});
-    E.C.forEach(c=>P(0,"CIRCLE",8,c.ly,10,X(c.x),20,c.y,30,0,40,c.r));
-    E.A.forEach(c=>P(0,"ARC",8,c.ly,10,X(c.x),20,c.y,30,0,40,c.r,50,c.a1,51,c.a2));
-    E.T.forEach(t=>{const sw=safe&&t.st==="TECHNO1",jj=t.j&&t.st==="TECHNO1"&&!sw,wT=jj?(textW(t.st,t.raw,t.h)||0)*(t.wf||1):0,xT=jj?(t.ax!=null?t.ax:t.x)+(t.j===2?0:wT/2):t.x;   // jj: TECHNO1 ממורכז/מיושר -> מיושר-שמאל (72=0) בקצה הימני המחושב: אין תלות בחישוב היישור של ה-CAD
-      P(0,"TEXT",8,t.ly);if(t.col)P(62,t.col);P(10,X(xT),20,t.y,30,0,40,sw?+(t.h*.8).toFixed(3):t.h,1,sw?t.s:t.raw,50,t.rot);if(sw)P(41,+(arialFit(t)*(t.wf||1)).toFixed(3));else if(t.wf!=1)P(41,t.wf);
-      P(7,sw?"KAT":t.st);   // סגנון הטקסט (פונט) - חייב להיכתב: בלעדיו כל הטקסט יוצא ב-Standard (Arial) בגדלים ובצורות לא אחידים. (היה בטעות בתוך ההערה, תוקן 2026-12-07)
-      // Arial רחב וגבוה מ-Techno1: מקטינים כדי שייכנס באותם שדות
-      if(t.j&&!jj){P(72,t.j,73,0,11,X(t.ax!=null?t.ax:t.x),21,t.ay!=null?t.ay:t.y,31,0)}
-      else if(sw){P(72,2,73,0,11,X(t.x),21,t.y,31,0)}});
+  const n=list.length;
+  // ---- handles known up front (owners must be known before they are written)
+  const T={vport:H(),ltype:H(),layer:H(),style:H(),view:H(),ucs:H(),appid:H(),dimst:H(),brec:H()};
+  const D={root:H(),group:H(),layout:H(),psn:H(),normal:H()};
+  const ms={br:H(),blk:H(),end:H(),lay:H()};
+  const ps=list.map((s,k)=>({name:k?"*Paper_Space"+(k-1):"*Paper_Space",br:H(),blk:H(),end:H(),lay:H(),vp0:H(),vp1:H()}));   // sheet 1 = the active layout (*Paper_Space); its viewports live in ENTITIES
+  const LTS=[["ByBlock",""],["ByLayer",""],["Continuous","Solid line"]];
+  const lts=LTS.map(()=>H()),ltDash=H();
+  const LAY=Object.keys(LC).concat(LC.VIEWPORTS?[]:["VIEWPORTS"]),layH=LAY.map(()=>H());
+  const STY=[["STANDARD","txt",0,1],["romans","romans.shx",0,1],["TECHNO1","Techno1.shx",0,1,2],["NATA","ATIR.SHX",12,.8],["KAT","arialbd.ttf",0,1]];   // TECHNO1: flag 71=2 (backward, right to left) as in Shir's file; without it the Hebrew comes out reversed
+  const styH=STY.map(()=>H()),romansH=styH[1],appAcad=H();
+  const dsH=[H()].concat(list.map(()=>H()));   // STANDARD + one per sheet
+  let dn=0;const dims=[];list.forEach(({E,dx},k)=>E.D.forEach(d=>dims.push({d,k,dx:dx||0,name:"*D"+(++dn),br:H(),blk:H(),end:H(),ent:H()})));
+  const out=[],emit=fn=>{o.length=0;fn();for(let i=0;i<o.length;i++)out.push(o[i])};
+  // ---- entity writers (owner = block record handle; ps = paper space flag)
+  const ENT=(type,own,ly,col)=>{P(0,type,5,H(),330,own,100,"AcDbEntity");P(8,ly);if(col!=null)P(62,col)};
+  const LINE=(own,ly,a,b,c,d,col)=>{ENT("LINE",own,ly,col);P(100,"AcDbLine",10,a,20,b,30,0,11,c,21,d,31,0)};
+  const SOLID=(own,ly,q,X,col)=>{ENT("SOLID",own,ly,col);P(100,"AcDbTrace",10,X(q[0][0]),20,q[0][1],30,0,11,X(q[1][0]),21,q[1][1],31,0,12,X(q[2][0]),22,q[2][1],32,0,13,X(q[3][0]),23,q[3][1],33,0)};
+  // TEXT: 72/11 (alignment point) go inside the first AcDbText, 73 in the second
+  const TEXT=(own,ly,col,x,y,h,s,rot,st,wf,j,ax,ay)=>{ENT("TEXT",own,ly,col);P(100,"AcDbText",10,x,20,y,30,0,40,h,1,s,50,rot||0);if(wf!=null&&wf!=1)P(41,wf);P(7,st);
+    if(j){P(72,j,11,ax,21,ay,31,0)}P(100,"AcDbText");if(j)P(73,0)};
+  // dim text: the number, or "<>" when CAD's own measurement (length / s, 0 decimals) gives exactly that number -> the dimension stays live if it is stretched
+  const dimText=(d,lfac)=>{const dx=d.p14[0]-d.p13[0],dy=d.p14[1]-d.p13[1],a=(d.rot||0)*Math.PI/180;
+    const L=d.typ===1?Math.hypot(dx,dy):Math.abs(dx*Math.cos(a)+dy*Math.sin(a));
+    return /^\d+$/.test(d.txt)&&Math.round(L*lfac)===+d.txt?"<>":d.txt};
+  // the per-dimension style override (what glass does with cadDim's override): same values as the dim style, so a paste into a file whose BLH-QUOTE style differs still looks the same
+  const dstyle=lfac=>[1001,"ACAD",1000,"DSTYLE",1002,"{",1070,40,1040,1,1070,41,1040,AS,1070,42,1040,.6,1070,44,1040,1.5,1070,140,1040,TH,1070,147,1040,2.2,
+    1070,144,1040,+lfac.toFixed(8),1070,77,1070,1,1070,73,1070,0,1070,74,1070,0,1070,78,1070,8,1070,271,1070,0,1070,178,1070,2,1070,176,1070,256,1070,177,1070,256,1070,340,1005,romansH,1002,"}"];
+  const ents=[],blocks=[],psEnts=[];
+  // ---- model space: the sheets side by side
+  list.forEach(({E,dx})=>{const X=v=>v+(dx||0),own=ms.br;
+    emit(()=>{
+      E.L.forEach(l=>LINE(own,l.ly,X(l.a),l.b,X(l.c),l.d));
+      E.P.forEach(p=>{ENT("LWPOLYLINE",own,p.ly);P(100,"AcDbPolyline",90,p.pts.length/2,70,p.closed?1:0);for(let i=0;i<p.pts.length;i+=2)P(10,X(p.pts[i]),20,p.pts[i+1])});
+      E.C.forEach(c=>{ENT("CIRCLE",own,c.ly);P(100,"AcDbCircle",10,X(c.x),20,c.y,30,0,40,c.r)});
+      E.A.forEach(c=>{ENT("ARC",own,c.ly);P(100,"AcDbCircle",10,X(c.x),20,c.y,30,0,40,c.r,100,"AcDbArc",50,c.a1,51,c.a2)});
+      E.T.forEach(t=>{const sw=safe&&t.st==="TECHNO1",jj=t.j&&t.st==="TECHNO1"&&!sw,wT=jj?(textW(t.st,t.raw,t.h)||0)*(t.wf||1):0,xT=jj?(t.ax!=null?t.ax:t.x)+(t.j===2?0:wT/2):t.x;   // jj: centred/aligned TECHNO1 -> left aligned (72=0) at the computed right end: no dependence on CAD's own alignment math
+        const h=sw?+(t.h*.8).toFixed(3):t.h,wf=sw?+(arialFit(t)*(t.wf||1)).toFixed(3):t.wf;   // Arial is wider and taller than Techno1: shrink so it fits the same fields
+        if(t.j&&!jj)TEXT(own,t.ly,t.col,X(xT),t.y,h,sw?t.s:t.raw,t.rot,sw?"KAT":t.st,wf,t.j,X(t.ax!=null?t.ax:t.x),t.ay!=null?t.ay:t.y);
+        else if(sw)TEXT(own,t.ly,t.col,X(t.x),t.y,h,t.s,t.rot,"KAT",wf,2,X(t.x),t.y);
+        else TEXT(own,t.ly,t.col,X(xT),t.y,h,t.raw,t.rot,t.st,wf)});
+    });
   });
-  if(geo)run(ent,()=>E.D.forEach(d=>{   // מידה = קווים + חצים (SOLID) + טקסט, בשכבת המידות, צבע הטקסט צהוב כמו בבלוק
-    d.lines.forEach(l=>P(0,"LINE",8,"BLH-TXT1-5",10,X(l[0]),20,l[1],30,0,11,X(l[2]),21,l[3],31,0));
-    d.arr.forEach(q=>P(0,"SOLID",8,"BLH-TXT1-5",10,X(q[0][0]),20,q[0][1],30,0,11,X(q[1][0]),21,q[1][1],31,0,12,X(q[2][0]),22,q[2][1],32,0,13,X(q[3][0]),23,q[3][1],33,0));
-    P(0,"TEXT",8,"BLH-TXT1-5",62,2,10,X(d.mid[0]),20,d.mid[1],30,0,40,TH,1,d.txt,50,d.trot,7,"romans",72,4,73,0,11,X(d.mid[0]),21,d.mid[1],31,0)}));
-  // בלוק מידה = קואורדינטות של הגיליון עצמו (בלי הזזה): בלוק מוכנס ב-0,0 ולכן גם הוא חייב לזוז עם הגיליון
-  if(!geo)run(blk,()=>E.D.forEach((d,i)=>{P(0,"BLOCK",8,0,2,dnm[i],70,1,10,0,20,0,30,0,3,dnm[i]);
-    d.lines.forEach(l=>P(0,"LINE",8,0,62,0,10,X(l[0]),20,l[1],30,0,11,X(l[2]),21,l[3],31,0));
-    d.arr.forEach(q=>P(0,"SOLID",8,0,62,0,10,X(q[0][0]),20,q[0][1],30,0,11,X(q[1][0]),21,q[1][1],31,0,12,X(q[2][0]),22,q[2][1],32,0,13,X(q[3][0]),23,q[3][1],33,0));
-    P(0,"TEXT",8,0,62,2,10,X(d.mid[0]),20,d.mid[1],30,0,40,TH,1,d.txt,50,d.trot,7,"romans",72,4,73,0,11,X(d.mid[0]),21,d.mid[1],31,0);P(0,"ENDBLK",8,0)}));
-  if(!geo)run(dimE,()=>E.D.forEach((d,i)=>P(0,"DIMENSION",8,"BLH-TXT1-5",2,dnm[i],3,dsName(k),1,d.txt,48,4,10,X(d.def[0]),20,d.def[1],30,0,11,X(d.mid[0]),21,d.mid[1],31,0,70,d.typ,13,X(d.p13[0]),23,d.p13[1],33,0,14,X(d.p14[0]),24,d.p14[1],34,0,50,d.rot)));
-  });
-  const h=[],lfac=lf(list[0].E),xmin=-89.794+Math.min(0,...list.map(s=>s.dx||0));
-  run(h,()=>{
-    P(0,"SECTION",2,"HEADER",9,"$ACADVER",1,"AC1009",9,"$DWGCODEPAGE",3,"ANSI_1255",9,"$INSUNITS",70,4,9,"$LUNITS",70,2,9,"$LUPREC",70,0,
-      9,"$EXTMIN",10,xmin,20,-129.392,9,"$EXTMAX",10,421.043,20,607.525,
-      9,"$DIMSTYLE",2,"BLH-QUOTE",9,"$DIMLFAC",40,lfac,9,"$DIMTXT",40,TH,9,"$DIMASZ",40,AS,0,"ENDSEC");
-    P(0,"SECTION",2,"TABLES",0,"TABLE",2,"LTYPE",70,2,0,"LTYPE",2,"CONTINUOUS",70,0,3,"Solid line",72,65,73,0,40,0,0,"LTYPE",2,"DASHDOT",70,0,3,"Dash dot __ . __ . __ .",72,65,73,4,40,25.4,49,12.7,49,-6.35,49,0,49,-6.35,0,"ENDTAB");
-    const ls=Object.keys(LC);P(0,"TABLE",2,"LAYER",70,ls.length);ls.forEach(n=>P(0,"LAYER",2,n,70,0,62,LC[n],6,n==="BLH-axis"?"DASHDOT":"CONTINUOUS"));P(0,"ENDTAB");
-    const sty=[["STANDARD","txt",0,1],["romans","romans.shx",0,1],["TECHNO1","Techno1.shx",0,1,2],["NATA","ATIR.SHX",12,.8],["KAT","arialbd.ttf",0,1]];   // TECHNO1: דגל 71=2 (טקסט הפוך, ימין לשמאל) - כמו בקובץ של שיר (tel-exapels10.dwg); בלעדיו העברית יוצאת הפוכה
-    P(0,"TABLE",2,"STYLE",70,sty.length);sty.forEach(s=>P(0,"STYLE",2,s[0],70,0,40,s[2],41,s[3],50,0,71,s[4]||0,42,2.5,3,s[1],4,""));P(0,"ENDTAB");
-    const ds=(n,lfac)=>P(0,"DIMSTYLE",2,n,70,0,3,"",4,"",40,1,41,AS,42,.6,43,3.75,44,1.5,45,0,46,0,47,0,48,0,140,TH,141,2.5,142,0,143,25.4,144,lfac,145,0,71,0,72,0,73,0,74,0,75,0,76,0,77,1,78,8,170,0,171,2,172,0,173,0,174,0,175,0,176,256,177,256,178,2);
-    P(0,"TABLE",2,"DIMSTYLE",70,1+list.length);ds("STANDARD",lfac);list.forEach((s,k)=>ds(dsName(k),lf(s.E)));P(0,"ENDTAB",0,"ENDSEC",0,"SECTION",2,"BLOCKS");
-  });
-  // מחברים מערכים ולא מחרוזות, כדי שקטע ריק (למשל בלי אופציות = בלי מידות) לא ייצור שורה ריקה שמשבשת את זוגות הקוד/ערך
-  const txt=h.concat(blk,[0,"ENDSEC",0,"SECTION",2,"ENTITIES"],ent,dimE,[0,"ENDSEC",0,"EOF"]).join("\n")+"\n";
+  // emit() copies into `out`; keep the model-space part separately
+  ents.push(...out);out.length=0;
+  // ---- dimensions: a *D block with the drawn geometry (in the sheet's shifted coordinates, inserted at 0,0) + the DIMENSION entity
+  dims.forEach(m=>{const {d,k}=m,X=v=>v+m.dx,lfac=lf(list[k].E);
+    emit(()=>{P(0,"BLOCK",5,m.blk,330,m.br,100,"AcDbEntity",8,"0",100,"AcDbBlockBegin",2,m.name,70,1,10,0,20,0,30,0,3,m.name,1,"");
+      d.lines.forEach(l=>LINE(m.br,"0",X(l[0]),l[1],X(l[2]),l[3],0));
+      d.arr.forEach(q=>SOLID(m.br,"0",q,X,0));
+      TEXT(m.br,"0",2,X(d.mid[0]),d.mid[1],TH,d.txt,d.trot,"romans",null,4,X(d.mid[0]),d.mid[1]);
+      P(0,"ENDBLK",5,m.end,330,m.br,100,"AcDbEntity",8,"0",100,"AcDbBlockEnd")});
+    blocks.push(...out);out.length=0;
+    emit(()=>{const al=d.typ===1;
+      P(0,"DIMENSION",5,m.ent,330,ms.br,100,"AcDbEntity",8,"BLH-TXT1-5",100,"AcDbDimension",2,m.name,10,X(d.def[0]),20,d.def[1],30,0,11,X(d.mid[0]),21,d.mid[1],31,0,
+        70,32+(al?1:0),71,5,1,dimText(d,lfac),3,dsName(k),100,"AcDbAlignedDimension",13,X(d.p13[0]),23,d.p13[1],33,0,14,X(d.p14[0]),24,d.p14[1],34,0);
+      if(!al)P(50,d.rot||0,100,"AcDbRotatedDimension");
+      P(...dstyle(lfac))});
+    ents.push(...out);out.length=0});
+  // ---- paper space: per sheet, the overall paper viewport (id 1) + one viewport aimed at the sheet
+  const pw=PAPER.w-2*PAPER.fit,ph=PAPER.h-2*PAPER.fit,bw=SHEET_BOX.x1-SHEET_BOX.x0,bh=SHEET_BOX.y1-SHEET_BOX.y0,vh=Math.max(bh,bw*ph/pw)*1.02;
+  const VP=(h,own,id,cx,cy,w,hh,vx,vy,vH,ly)=>P(0,"VIEWPORT",5,h,330,own,100,"AcDbEntity",67,1,8,ly,100,"AcDbViewport",10,cx,20,cy,30,0,40,w,41,hh,68,id,69,id,12,vx,22,vy,13,0,23,0,14,10,24,10,15,10,25,10,16,0,26,0,36,1,17,0,27,0,37,0,
+    42,50,43,0,44,0,45,vH,50,0,51,0,72,100,90,id===1?557088:0,1,"",281,0,71,0,74,0,110,0,120,0,130,0,111,1,121,0,131,0,112,0,122,1,132,0,79,0,146,0);
+  ps.forEach((p,k)=>{const cx=(SHEET_BOX.x0+SHEET_BOX.x1)/2+(list[k].dx||0),cy=(SHEET_BOX.y0+SHEET_BOX.y1)/2;
+    const px=PAPER.w/2-PAPER.m,py=PAPER.h/2-PAPER.m;   // a layout's 0,0 is the corner of the printable area, not of the paper -> the paper centre is (w/2-m, h/2-m)
+    emit(()=>{VP(p.vp0,p.br,1,px,py,PAPER.w*1.1,PAPER.h*1.1,px,py,PAPER.h*1.1,"0");
+      VP(p.vp1,p.br,2,px,py,pw,ph,cx,cy,vh,"VIEWPORTS")});
+    p.vps=out.slice();out.length=0});
+  // ---- header + tables
+  const xmin=SHEET_BOX.x0+Math.min(0,...list.map(s=>s.dx||0)),c1x=(SHEET_BOX.x0+SHEET_BOX.x1)/2;
+  const head=[],tables=[],blk0=[],objs=[];
+  emit(()=>{
+    P(0,"TABLE",2,"VPORT",5,T.vport,330,0,100,"AcDbSymbolTable",70,1);
+    P(0,"VPORT",5,H(),330,T.vport,100,"AcDbSymbolTableRecord",100,"AcDbViewportTableRecord",2,"*Active",70,0,10,0,20,0,11,1,21,1,12,(xmin+SHEET_BOX.x1)/2,22,(SHEET_BOX.y0+SHEET_BOX.y1)/2,13,0,23,0,14,10,24,10,15,10,25,10,16,0,26,0,36,1,17,0,27,0,37,0,
+      40,bh*1.05,41,Math.max(1.4,(SHEET_BOX.x1-xmin)/bh),42,50,43,0,44,0,50,0,51,0,71,0,72,1000,73,1,74,3,75,0,76,0,77,0,78,0,281,0,65,0,146,0);P(0,"ENDTAB");
+    P(0,"TABLE",2,"LTYPE",5,T.ltype,330,0,100,"AcDbSymbolTable",70,LTS.length+1);
+    LTS.forEach((l,i)=>P(0,"LTYPE",5,lts[i],330,T.ltype,100,"AcDbSymbolTableRecord",100,"AcDbLinetypeTableRecord",2,l[0],70,0,3,l[1],72,65,73,0,40,0));
+    P(0,"LTYPE",5,ltDash,330,T.ltype,100,"AcDbSymbolTableRecord",100,"AcDbLinetypeTableRecord",2,"DASHDOT",70,0,3,"Dash dot __ . __ . __ .",72,65,73,4,40,25.4,49,12.7,74,0,49,-6.35,74,0,49,0,74,0,49,-6.35,74,0,0,"ENDTAB");
+    P(0,"TABLE",2,"LAYER",5,T.layer,330,0,100,"AcDbSymbolTable",70,LAY.length);
+    LAY.forEach((nm,i)=>{const vp=nm==="VIEWPORTS";P(0,"LAYER",5,layH[i],330,T.layer,100,"AcDbSymbolTableRecord",100,"AcDbLayerTableRecord",2,nm,70,0,62,vp?-7:LC[nm],6,nm==="BLH-axis"?"DASHDOT":"Continuous");if(vp||nm==="Defpoints")P(290,0);P(370,-3,390,D.normal)});   // VIEWPORTS: off (negative colour) and not plotted, like glass
+    P(0,"ENDTAB");
+    P(0,"TABLE",2,"STYLE",5,T.style,330,0,100,"AcDbSymbolTable",70,STY.length);
+    STY.forEach((s,i)=>P(0,"STYLE",5,styH[i],330,T.style,100,"AcDbSymbolTableRecord",100,"AcDbTextStyleTableRecord",2,s[0],70,0,40,s[2],41,s[3],50,0,71,s[4]||0,42,2.5,3,s[1],4,""));P(0,"ENDTAB");
+    P(0,"TABLE",2,"VIEW",5,T.view,330,0,100,"AcDbSymbolTable",70,0,0,"ENDTAB");
+    P(0,"TABLE",2,"UCS",5,T.ucs,330,0,100,"AcDbSymbolTable",70,0,0,"ENDTAB");
+    P(0,"TABLE",2,"APPID",5,T.appid,330,0,100,"AcDbSymbolTable",70,1,0,"APPID",5,appAcad,330,T.appid,100,"AcDbSymbolTableRecord",100,"AcDbRegAppTableRecord",2,"ACAD",70,0,0,"ENDTAB");
+    const ds=(h,nm,lfac)=>P(0,"DIMSTYLE",105,h,330,T.dimst,100,"AcDbSymbolTableRecord",100,"AcDbDimStyleTableRecord",2,nm,70,0,3,"",4,"",40,1,41,AS,42,.6,43,3.75,44,1.5,45,0,46,0,47,0,48,0,
+      140,TH,141,2.5,142,0,143,25.4,144,+lfac.toFixed(8),145,0,146,1,147,2.2,71,0,72,0,73,0,74,0,75,0,76,0,77,1,78,8,170,0,171,2,172,0,173,0,174,0,175,0,176,256,177,256,178,2,
+      271,0,272,0,273,2,274,2,275,0,277,2,278,46,279,0,280,0,281,0,282,0,283,1,284,0,285,0,286,0,288,0,289,3,340,romansH,371,-2,372,-2);
+    P(0,"TABLE",2,"DIMSTYLE",5,T.dimst,330,0,100,"AcDbSymbolTable",70,1+n,100,"AcDbDimStyleTable");ds(dsH[0],"STANDARD",lf(list[0].E));list.forEach((s,k)=>ds(dsH[k+1],dsName(k),lf(s.E)));P(0,"ENDTAB");
+    P(0,"TABLE",2,"BLOCK_RECORD",5,T.brec,330,0,100,"AcDbSymbolTable",70,1+n+dims.length);
+    const BR=(h,nm,lay)=>{P(0,"BLOCK_RECORD",5,h,330,T.brec,100,"AcDbSymbolTableRecord",100,"AcDbBlockTableRecord",2,nm);if(lay)P(340,lay)};
+    BR(ms.br,"*Model_Space",ms.lay);ps.forEach(p=>BR(p.br,p.name,p.lay));dims.forEach(m=>BR(m.br,m.name));P(0,"ENDTAB")});
+  tables.push(...out);out.length=0;
+  emit(()=>{P(0,"BLOCK",5,ms.blk,330,ms.br,100,"AcDbEntity",8,"0",100,"AcDbBlockBegin",2,"*Model_Space",70,0,10,0,20,0,30,0,3,"*Model_Space",1,"");
+    P(0,"ENDBLK",5,ms.end,330,ms.br,100,"AcDbEntity",8,"0",100,"AcDbBlockEnd")});
+  blk0.push(...out);out.length=0;
+  ps.forEach((p,k)=>{emit(()=>P(0,"BLOCK",5,p.blk,330,p.br,100,"AcDbEntity",67,1,8,"0",100,"AcDbBlockBegin",2,p.name,70,0,10,0,20,0,30,0,3,p.name,1,""));blk0.push(...out);out.length=0;
+    if(k)blk0.push(...p.vps);else psEnts.push(...p.vps);   // the active layout's paper entities go in ENTITIES, the others inside their block
+    emit(()=>P(0,"ENDBLK",5,p.end,330,p.br,100,"AcDbEntity",67,1,8,"0",100,"AcDbBlockEnd"));blk0.push(...out);out.length=0});
+  // ---- objects: root dictionary, groups, layouts, plot style names
+  const LAYOUT=(h,nm,own,tab,minx,miny,maxx,maxy,paper,lastVp)=>{P(0,"LAYOUT",5,h,330,D.layout,100,"AcDbPlotSettings",1,"",2,paper?"DWG To PDF.pc3":"none_device",4,paper?"ISO_full_bleed_A4_(210.00_x_297.00_MM)":"",6,"",
+      40,paper?PAPER.m:0,41,paper?PAPER.m:0,42,paper?PAPER.m:0,43,paper?PAPER.m:0,44,paper?PAPER.w:0,45,paper?PAPER.h:0,46,0,47,0,48,0,49,0,140,0,141,0,142,1,143,1,70,paper?678:1024,72,1,73,0,74,5,7,ctbOk()?ctbName():CTBS[0],75,16,76,0,77,2,78,300,147,1,148,0,149,0,
+      100,"AcDbLayout",1,nm,70,1,71,tab,10,minx,20,miny,11,maxx,21,maxy,12,0,22,0,32,0,14,1e20,24,1e20,34,1e20,15,-1e20,25,-1e20,35,-1e20,146,0,13,0,23,0,33,0,16,1,26,0,36,0,17,0,27,1,37,0,76,1,330,own);if(lastVp)P(331,lastVp)};
+  emit(()=>{P(0,"DICTIONARY",5,D.root,330,0,100,"AcDbDictionary",281,1,3,"ACAD_GROUP",350,D.group,3,"ACAD_LAYOUT",350,D.layout,3,"ACAD_PLOTSTYLENAME",350,D.psn);
+    P(0,"DICTIONARY",5,D.group,330,D.root,100,"AcDbDictionary",281,1);
+    P(0,"DICTIONARY",5,D.layout,330,D.root,100,"AcDbDictionary",281,1,3,"Model",350,ms.lay);ps.forEach((p,k)=>P(3,String(k+1),350,p.lay));
+    P(0,"ACDBDICTIONARYWDFLT",5,D.psn,330,D.root,100,"AcDbDictionary",281,1,3,"Normal",350,D.normal,100,"AcDbDictionaryWithDefault",340,D.normal);
+    P(0,"ACDBPLACEHOLDER",5,D.normal,330,D.psn);
+    LAYOUT(ms.lay,"Model",ms.br,0,SHEET_BOX.x0,SHEET_BOX.y0,SHEET_BOX.x1,SHEET_BOX.y1,false);
+    ps.forEach((p,k)=>LAYOUT(p.lay,String(k+1),p.br,k+1,-PAPER.m,-PAPER.m,PAPER.w-PAPER.m,PAPER.h-PAPER.m,true,p.vp1))});
+  objs.push(...out);out.length=0;
+  emit(()=>P(0,"SECTION",2,"HEADER",9,"$ACADVER",1,"AC1015",9,"$DWGCODEPAGE",3,"ANSI_1255",9,"$HANDSEED",5,hs.toString(16).toUpperCase(),
+    9,"$INSUNITS",70,4,9,"$MEASUREMENT",70,1,9,"$LUNITS",70,2,9,"$LUPREC",70,0,9,"$TILEMODE",70,1,9,"$PSTYLEMODE",70,1,9,"$CLAYER",8,"0",9,"$TEXTSTYLE",7,"STANDARD",
+    9,"$EXTMIN",10,xmin,20,SHEET_BOX.y0,30,0,9,"$EXTMAX",10,SHEET_BOX.x1,20,SHEET_BOX.y1,30,0,9,"$LIMMIN",10,xmin,20,SHEET_BOX.y0,9,"$LIMMAX",10,SHEET_BOX.x1,20,SHEET_BOX.y1,
+    9,"$DIMSTYLE",2,"BLH-QUOTE",9,"$DIMLFAC",40,+lf(list[0].E).toFixed(8),9,"$DIMTXT",40,TH,9,"$DIMASZ",40,AS,9,"$DIMTXSTY",7,"romans",0,"ENDSEC",0,"SECTION",2,"CLASSES",0,"ENDSEC"));
+  head.push(...out);out.length=0;
+  // join arrays (not strings), so an empty part never leaves a blank line that breaks the code/value pairs
+  const txt=head.concat([0,"SECTION",2,"TABLES"],tables,[0,"ENDSEC",0,"SECTION",2,"BLOCKS"],blk0,blocks,[0,"ENDSEC",0,"SECTION",2,"ENTITIES"],ents,psEnts,[0,"ENDSEC",0,"SECTION",2,"OBJECTS"],objs,[0,"ENDSEC",0,"EOF"]).join("\n")+"\n";
   return enc(txt.replace(/\n/g,"\r\n"));
 }
 // קידוד ל-Windows-1255 (עברית של CAD). טבלה מלאה מהדפדפן, כך שגם מקף "–", מירכאות “ ” ו-× עוברים נכון ולא הופכים ל-"?".
@@ -809,20 +913,33 @@ function enc(s){const o=[];enc.bad=new Set();for(const ch of s){const c=ch.codeP
 /* ---------- נלווים: מקור אחד (lab) לגריד ולרשימה ----------
    lab[אופציה]["שורה,עמודה"] = [סוגים]. "מספר תא" = שורה*עמודות+עמודה+1 (1 = שמאל למעלה, שורה אחרי שורה, כמו ב-MBOX.LSP) */
 const posToKey=(i,p)=>{const{c}=gridDims(i);p--;return Math.floor(p/c)+","+(p%c)};
-// תאים צמודים (למעלה/למטה/ימין/שמאל) מאותו סוג נלווה מתאחדים לתא אחד, אבל רק אם יחד הם יוצרים מלבן מלא (הסימון acc_merge)
-function accMap(lb,c,r){const map={};if(!$("acc_merge")||!$("acc_merge").checked)return map;
+/* איחוד תאים נשמר (בקשה 2026-12-20: "כשמרחיבים התאים מתאחדים, ואם רק מגדירים את אותו נלווה בסמוך - לא מתאחדים"):
+   lab[i]._m = {"שורה,עמודה" של התא השמאלי-העליון: {w,h,txt?}}. w x h > 1 = תא ממוזג; txt = כיתוב משלו (A6).
+   _m יושב בתוך lab, ולכן נשמר, משוכפל ועובר בין גיליונות / בטל-שחזר / קובץ פרויקט בלי שום קוד נוסף. accKeys = רק מפתחות של תאים */
+const accKeys=L=>Object.keys(L||{}).filter(k=>k!=="_m");
+// פרויקט ישן (בלי _m): המלבנים המלאים שהתאחדו אז אוטומטית נשמרים פעם אחת כאיחוד, כדי שהשרטוט ייראה בדיוק כמו קודם
+function accLegacy(lb,c,r){const M=lb._m={};
   const ty=(b,a)=>{const x=b>=0&&a>=0&&b<r&&a<c?lb[b+","+a]:null;return x&&x.length===1?x[0]:null};
-  const seen={};let id=0;
+  const seen={};
   for(let b=0;b<r;b++)for(let a=0;a<c;a++){const t=ty(b,a);if(!t||seen[b+","+a])continue;
     const comp=[],st=[[b,a]];seen[b+","+a]=1;
     while(st.length){const[y,x]=st.pop();comp.push([y,x]);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dy,dx])=>{const yy=y+dy,xx=x+dx;if(ty(yy,xx)===t&&!seen[yy+","+xx]){seen[yy+","+xx]=1;st.push([yy,xx])}})}
     const ys=comp.map(q=>q[0]),xs=comp.map(q=>q[1]),b0=Math.min(...ys),b1=Math.max(...ys),a0=Math.min(...xs),a1=Math.max(...xs);
-    if(comp.length>1&&comp.length===(b1-b0+1)*(a1-a0+1)){id++;comp.forEach(([y,x])=>{map[y+","+x]={t,id,w:a1-a0+1,h:b1-b0+1,first:y===b0&&x===a0}})}}
+    if(comp.length>1&&comp.length===(b1-b0+1)*(a1-a0+1))M[b0+","+a0]={w:a1-a0+1,h:b1-b0+1}}}
+// מפת האיחודים של תיבה: לכל תא ממוזג {t,id,w,h,first,txt}. איחוד שכבר לא תקף (תא נמחק / סוג אחר / יצא מהגריד) נמחק כאן - נקודה אחת לניקוי
+function accMap(lb,c,r){const map={};if(!lb)return map;if(!lb._m)accLegacy(lb,c,r);
+  const ty=(b,a)=>{const x=b>=0&&a>=0&&b<r&&a<c?lb[b+","+a]:null;return x&&x.length===1?x[0]:null};let id=0;
+  Object.keys(lb._m).forEach(k=>{const m=lb._m[k],[b0,a0]=k.split(",").map(Number),w=m.w|0,h=m.h|0,t=ty(b0,a0);
+    if(w*h<=1){if(!(lb[k]&&b0<r&&a0<c)||!m.txt)delete lb._m[k];return}   // תא בודד: נשאר רק בשביל כיתוב משלו
+    let ok=!!t&&b0+h<=r&&a0+w<=c;
+    for(let b=b0;ok&&b<b0+h;b++)for(let a=a0;a<a0+w;a++)if(ty(b,a)!==t||map[b+","+a])ok=false;
+    if(!ok){delete lb._m[k];return}
+    id++;for(let b=b0;b<b0+h;b++)for(let a=a0;a<a0+w;a++)map[b+","+a]={t,id,w,h,first:b===b0&&a===a0,txt:m.txt||""}});
   return map}
 const accR=(m,b,a)=>{const x=m[b+","+a],y=m[b+","+(a+1)];return !!(x&&y&&x.id===y.id)};   // התא ממוזג עם התא שמימינו
 const accD=(m,b,a)=>{const x=m[b+","+a],y=m[(b+1)+","+a];return !!(x&&y&&x.id===y.id)};   // התא ממוזג עם התא שמתחתיו
 function accList(i){const{c,r}=gridDims(i),out=[];
-  Object.keys(lab[i]).forEach(k=>{const[b,a]=k.split(",").map(Number);lab[i][k].forEach((t,idx)=>out.push({k,idx,pos:b*c+a+1,t,ok:b<r&&a<c}))});
+  accKeys(lab[i]).forEach(k=>{const[b,a]=k.split(",").map(Number);lab[i][k].forEach((t,idx)=>out.push({k,idx,pos:b*c+a+1,t,ok:b<r&&a<c}))});
   return out.sort((x,y)=>x.pos-y.pos||x.idx-y.idx)}
 function removeAcc(i,k,idx){lab[i][k].splice(idx,1);if(!lab[i][k].length)delete lab[i][k]}
 // "נלווים זהים בכל האופציות": מעתיקים את הנלווים של אופציה i לכל השאר, לפי המרחק מסוף התיבה
@@ -839,11 +956,17 @@ function syncGroup(i){const g=groupOf(i);if(g)syncTo(i,groupIds(g))}
 // העתקה עצמה: לפי המרחק מסוף התיבה (תא אחרון נשאר אחרון גם כשמספר התאים שונה)
 function syncTo(i,targets){
   const{c,r}=gridDims(i),cells=c*r,src=accList(i).filter(x=>x.ok);
-  targets.forEach(j=>{if(j===i)return;const g=gridDims(j),cj=g.c*g.r;lab[j]={};
+  targets.forEach(j=>{if(j===i)return;const g=gridDims(j),cj=g.c*g.r,tk={};lab[j]={_m:{}};
     const byPos={};src.forEach(x=>(byPos[x.pos]=byPos[x.pos]||[]).push(x.t));   // כמה סוגים באותו תא נשארים יחד
     Object.keys(byPos).map(Number).sort((a,b)=>b-a).forEach(pos=>{let p=Math.max(1,cj-(cells-pos));
       for(let n=0;n<cj&&lab[j][posToKey(j,p)];n++){p--;if(p<1)p=cj}
-      if(!lab[j][posToKey(j,p)])lab[j][posToKey(j,p)]=byPos[pos].slice()})})}
+      if(!lab[j][posToKey(j,p)]){lab[j][posToKey(j,p)]=byPos[pos].slice();tk[pos]=posToKey(j,p)}});
+    accCopyBlocks(i,j,tk)})}
+// האיחודים (והכיתובים) עוברים לאופציה רק אם התאים שלהם נחתו שם באותו מלבן בדיוק; אחרת התאים נשארים נפרדים
+function accCopyBlocks(i,j,tk){const{c,r}=gridDims(i),M=(lab[i]||{})._m||{};accMap(lab[i],c,r);
+  Object.keys(M).forEach(k=>{const m=M[k],[b0,a0]=k.split(",").map(Number),t0=tk[b0*c+a0+1];if(!t0)return;const[tb,ta]=t0.split(",").map(Number);
+    for(let db=0;db<(m.h|0||1);db++)for(let da=0;da<(m.w|0||1);da++)if(tk[(b0+db)*c+a0+da+1]!==(tb+db)+","+(ta+da))return;
+    lab[j]._m[t0]=clone(m)})}
 // נקודה אחת לכל שינוי בנלווים: סנכרון לשאר האופציות, ציור הגרידים והשרטוט
 function accChanged(i){syncAcc(i);renderGrids();refresh()}
 // אחרי שינוי בתיבות: כל קבוצה מסונכרנת מהסידור הראשון שלה
@@ -872,13 +995,45 @@ function renderAcc(i){
 let paint=null;
 function paintCell(i,k,e,mode){if(mode==="add"){lab[i][k]=[tool];e.textContent=tool;e.className="on"}else{delete lab[i][k];e.textContent="";e.className=""}}
 document.addEventListener("pointerup",()=>{if(paint){const i=paint.i;paint=null;accChanged(i)}});
+/* ---------- נלווים בגריד שבפאנל (2026-12-20): גרירה למקום אחר, הרחבה/כיווץ במשיכת קצה. הרחבה = איחוד (lab._m).
+   אותם כללים כמו בשרטוט: accTarget (לאן / מותר?) ו-accCommit (כתיבה + בטל/שחזר + סנכרון לאופציות) */
+// הבלוקים של תיבה: תא ממוזג אחד לכל איחוד, ותא בודד לכל תא מסומן אחר
+function accPanelBlocks(i){const{c,r}=gridDims(i),L=lab[i]||{},am=accMap(L,c,r),out=[],M=L._m||{};
+  for(let b=0;b<r;b++)for(let a=0;a<c;a++){const k=b+","+a,m=am[k];
+    if(m){if(m.first)out.push({i,b,a,w:m.w,h:m.h,types:[m.t],txt:m.txt,r,c})}
+    else if(L[k]&&L[k].length)out.push({i,b,a,w:1,h:1,types:L[k].slice(),txt:(M[k]||{}).txt||"",r,c})}
+  return out}
+let pdrag=null;
+// המשבצת שמתחת לעכבר בגריד של הפאנל (לפי הגודל האמיתי של הגריד, כולל הרווחים)
+function accPanelCell(g,q,x,y){const R=g.getBoundingClientRect(),cs=getComputedStyle(g),gap=parseFloat(cs.columnGap)||0,rg=parseFloat(cs.rowGap)||0,
+    cw=(R.width-(q.c-1)*gap)/q.c,ch=(R.height-(q.r-1)*rg)/q.r,cl=(v,m)=>Math.max(0,Math.min(m,v));
+  return{a:cl(Math.floor((x-R.left)/(cw+gap)),q.c-1),b:cl(Math.floor((y-R.top)/(ch+rg)),q.r-1)}}
+function accPanelDown(ev,i,q,g){ev.preventDefault();ev.stopPropagation();const hd=ev.target.closest(".gh");
+  pdrag={q,g,dir:hd?hd.dataset.dir:null,start:accPanelCell(g,q,ev.clientX,ev.clientY),x:ev.clientX,y:ev.clientY,moved:false,t:null}}
+function accPanelGhost(){const old=document.querySelector(".gghost");if(old)old.remove();if(!pdrag||!pdrag.t)return;const t=pdrag.t,e=document.createElement("u");
+  e.className="gghost"+(t.ok?"":" bad");e.style.gridRow=`${t.b0+1} / span ${t.b1-t.b0+1}`;e.style.gridColumn=`${t.a0+1} / span ${t.a1-t.a0+1}`;pdrag.g.appendChild(e)}
+document.addEventListener("pointermove",e=>{const d=pdrag;if(!d)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<4)return;
+  d.moved=true;d.t=accTarget(d,accPanelCell(d.g,d.q,e.clientX,e.clientY));accPanelGhost()});
+document.addEventListener("pointerup",()=>{const d=pdrag;if(!d)return;pdrag=null;accPanelGhost();
+  if(d.moved){if(d.t&&d.t.ok&&!d.t.same)accCommit(d.q,d.t);return}
+  // לחיצה בלי גרירה = כמו קודם: אותו סוג שנבחר -> מוחקים את הנלווה (כל התאים שלו); סוג אחר -> מחליפים לסוג הנבחר
+  const q=d.q,L=lab[q.i],same=q.types.length===1&&q.types[0]===tool;histNow();
+  for(let b=q.b;b<q.b+q.h;b++)for(let a=q.a;a<q.a+q.w;a++){if(same)delete L[b+","+a];else L[b+","+a]=[tool]}
+  accChanged(q.i)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pdrag){pdrag=null;accPanelGhost()}});
 function renderGrids(){BX.forEach(i=>{const{c,r}=gridDims(i),g=$("g"+i);if(!g||!g.style)return;
   g.style.gridTemplateColumns=`repeat(${c},1fr)`;g.innerHTML="";
-  for(let b=0;b<r;b++)for(let a=0;a<c;a++){const k=b+","+a,e=document.createElement("b");
-    const arr=lab[i][k]||[];e.textContent=arr.join("/");if(arr.length)e.className="on";
-    e.onpointerdown=ev=>{ev.preventDefault();try{e.releasePointerCapture(ev.pointerId)}catch(x){}
-      const cur=lab[i][k]||[],has=cur.length===1&&cur[0]===tool;paint={i,mode:has?"del":"add"};paintCell(i,k,e,paint.mode)};
-    e.onpointerenter=()=>{if(paint&&paint.i===i)paintCell(i,k,e,paint.mode)};
+  // נלווה = בלוק אחד בגריד (תא ממוזג תופס כמה משבצות), עם 4 ידיות להרחבה; תא ריק = משבצת לצביעה (accPanelBlocks / accPanelDown)
+  // סדר הרכיבים = סדר התאים (נלווה במקום התא השמאלי-העליון שלו), כמו לפני השינוי
+  const blocks=accPanelBlocks(i),cover={},at={};blocks.forEach((q,n)=>{at[q.b+","+q.a]=n;for(let b=q.b;b<q.b+q.h;b++)for(let a=q.a;a<q.a+q.w;a++)cover[b+","+a]=1});
+  const addBlock=(q,n)=>{const e=document.createElement("b");e.className="on accb";e.style.gridRow=`${q.b+1} / span ${q.h}`;e.style.gridColumn=`${q.a+1} / span ${q.w}`;
+    e.dataset.bn=n;e.title=`${q.types.join(" + ")} - גרור למקום אחר, משוך קצה כדי להרחיב (התאים מתאחדים), לחיצה = הסרה`;
+    e.innerHTML=`<span>${escx(q.txt||q.types.join("/"))}</span>`+["up","down","left","right"].map(d=>`<i class="gh gh-${d}" data-dir="${d}"></i>`).join("");
+    e.onpointerdown=ev=>accPanelDown(ev,i,q,g);g.appendChild(e)};
+  for(let b=0;b<r;b++)for(let a=0;a<c;a++){const k=b+","+a;if(k in at)addBlock(blocks[at[k]],at[k]);if(cover[k])continue;const e=document.createElement("b");
+    e.style.gridRow=String(b+1);e.style.gridColumn=String(a+1);e.dataset.cell=k;
+    e.onpointerdown=ev=>{ev.preventDefault();try{e.releasePointerCapture(ev.pointerId)}catch(x){}paint={i,mode:"add"};paintCell(i,k,e,"add")};
+    e.onpointerenter=()=>{if(paint&&paint.i===i&&!lab[i][k])paintCell(i,k,e,paint.mode)};
     g.appendChild(e)}
   renderAcc(i)});renderAccAll()}
 // נלווים לכל התיבות בגיליון ביחד: + / − לכל סוג פועל על כל התיבה (בלי לדרוס את שאר הנלווים של כל תיבה, גם כשהסימון "זהים בכל האופציות" כבוי)
@@ -900,7 +1055,7 @@ const phRate=()=>nz($("ph_chg")&&$("ph_chg").value==="1"?"p_cell_phc":"p_cell_ph
 function priceInfo(){
   let cells=0,acc=0,posts=0;const pc=nz("p_cell",0),pp=nz("p_post",0),G={};   // G = מחיר לתא -> כמה תאים לחיוב (תיבות טלפונים עם מחיר משלהן)
   BX.forEach(i=>{if(!$("on"+i).checked||!billed(i))return;const{c,r}=gridDims(i);cells+=c*r;
-    const a=Object.keys(lab[i]).filter(k=>{const[b,a]=k.split(",").map(Number);return b<r&&a<c}).length;   // תאים מיוחדים שעדיין בתוך הגריד
+    const a=accKeys(lab[i]).filter(k=>{const[b,a]=k.split(",").map(Number);return b<r&&a<c}).length;   // תאים מיוחדים שעדיין בתוך הגריד
     acc+=a;posts+=postsCount(i);const fm=FORM[boxM(i).form],rate=fm.phone?phRate():pc,key=fm.phone?"ph":"p_cell";
     G[key]=G[key]||{rate,n:0,name:fm.phone?fm.n:"תאים"};G[key].n+=$("p_acc").checked?c*r:c*r-a});
   const groups=Object.values(G),billable=groups.reduce((x,g)=>x+g.n,0),cellsSum=groups.reduce((x,g)=>x+g.n*g.rate,0);
@@ -934,7 +1089,7 @@ function setSide(h){sideHidden=h;document.querySelector(".panel").style.display=
 (function(){const bar=$("secbar");SECS.forEach(([id,t])=>{const b=document.createElement("button");b.dataset.s=id;b.textContent=t;b.onclick=()=>{if(sideHidden)setSide(false);showSec(id)};bar.appendChild(b)});
   const ab=document.createElement("button");ab.id="bar_add";ab.textContent="＋ תיבה חדשה";ab.title="הוספת תיבה חדשה לגיליון";ab.onclick=()=>$("box_add").click();bar.appendChild(ab);
   const ap=document.createElement("button");ap.id="bar_phone";ap.textContent="＋ תיבת טלפונים";ap.title="הוספת תיבה לטלפונים סלולריים";ap.onclick=()=>$("phone_add").click();bar.appendChild(ap);
-  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 19.12.26 - אופציות ונלווים";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
+  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 23.12.26 - DXF עם layouts ו-CTB בכפתור";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
   const h=document.createElement("button");h.id="sec_hide";h.className="hide";h.onclick=()=>setSide(!sideHidden);bar.appendChild(h);
   let st=null;try{st=JSON.parse(localStorage.getItem("bl_sec")||"null")}catch(e){}
   setSide(!!(st&&st.h))})();
@@ -952,7 +1107,40 @@ const zoomCenter=f=>zoomAt(f,vb[0]+vb[2]/2,vb[1]+vb[3]/2);
 $("zin").onclick=()=>zoomCenter(.7);$("zout").onclick=()=>zoomCenter(1/.7);
 $("zreset").onclick=fitView;$("zsheet").onclick=()=>{vb=[curSheet*SHEET_W-95,-632,521,771];applyVB()};$("svg").ondblclick=$("zreset").onclick;
 $("svg").addEventListener("wheel",e=>{e.preventDefault();const p=toSvg(e.clientX,e.clientY);zoomAt(e.deltaY<0?.85:1/.85,p.x,p.y)},{passive:false});
-let drag=null,tdrag=null,bdrag=null,lastE=null,fclick=null;
+let drag=null,tdrag=null,bdrag=null,lastE=null,fclick=null,adrag=null,accSel=null;
+/* ---------- נלווים: כללים משותפים לשרטוט ולגריד שבפאנל (2026-12-20) ----------
+   נלווה שתופס כמה תאים = אותו סוג כתוב בכל התאים (lab) + איחוד שמור ב-lab._m (accMap).
+   בשרטוט: לחיצה בוחרת נלווה (כיתוב / איחוד - A6). בפאנל: גרירה והרחבה (accPanelDown). הכתיבה תמיד דרך accCommit. */
+// המלבן (ביחידות השרטוט, y למעלה) של תאים b0..b0+h-1 / a0..a0+w-1 בגריד של q
+function accRect(q,b0,a0,w,h){return{x1:q.gx+a0*q.px,x2:q.gx+(a0+w-1)*q.px+q.cw,y2:q.gy+(q.r-1-b0)*q.ph+q.chh,y1:q.gy+(q.r-1-(b0+h-1))*q.ph}}
+function accHitMarkup(q,n){const R=accRect(q,q.b,q.a,q.w,q.h),W=R.x2-R.x1,H=R.y2-R.y1,
+    sel=accSel&&accSel.i===q.i&&accSel.b===q.b&&accSel.a===q.a;
+  return `<g class="ag${sel?" sel":""}" data-an="${n}"><rect class="ahit" x="${R.x1}" y="${-R.y2}" width="${W}" height="${H}"><title>${escx(q.types.join(" + "))} - גרירה, הרחבה וכיווץ: בגריד של התיבה בפאנל</title></rect>`+
+`</g>`}
+function accDown(e){const ag=e.target.closest&&e.target.closest(".ag");
+  if(!ag){if(accSel){accSel=null;$("svg").querySelectorAll(".ag.sel").forEach(g=>g.classList.remove("sel"))}return false}
+  const q=lastE&&lastE.acc[+ag.dataset.an];if(!q)return false;
+  adrag={q,x:e.clientX,y:e.clientY,moved:false};
+  $("svg").setPointerCapture(e.pointerId);return true}
+// המלבן החדש לפי מיקום העכבר + האם מותר (בתוך הגריד ולא על נלווה אחר)
+function accTarget(ad,cell){const q=ad.q;let b0=q.b,a0=q.a,b1=q.b+q.h-1,a1=q.a+q.w-1;
+  if(ad.dir==="right")a1=Math.max(a0,cell.a);else if(ad.dir==="left")a0=Math.min(a1,cell.a);
+  else if(ad.dir==="down")b1=Math.max(b0,cell.b);else if(ad.dir==="up")b0=Math.min(b1,cell.b);
+  else{const db=Math.max(-b0,Math.min(q.r-1-b1,cell.b-ad.start.b)),da=Math.max(-a0,Math.min(q.c-1-a1,cell.a-ad.start.a));b0+=db;b1+=db;a0+=da;a1+=da}
+  const L=lab[q.i]||{},own=(b,a)=>b>=q.b&&b<q.b+q.h&&a>=q.a&&a<q.a+q.w;let ok=true;
+  for(let b=b0;b<=b1;b++)for(let a=a0;a<=a1;a++)if(L[b+","+a]&&!own(b,a))ok=false;
+  return{b0,a0,b1,a1,ok,same:b0===q.b&&a0===q.a&&b1-b0+1===q.h&&a1-a0+1===q.w}}
+// בשרטוט אין גרירה של נלווים (המשתמש: גרירה/הרחבה בפאנל). גרירה שמתחילה על נלווה לא עושה כלום, לחיצה בוחרת אותו
+function accMove(e){const ad=adrag;if(Math.hypot(e.clientX-ad.x,e.clientY-ad.y)>=4)ad.moved=true}
+function accDrop(ad){const q=ad.q;if(ad.moved)return;   // לחיצה = בחירה (A6: תפריט כיתוב / איחוד)
+  accSel={i:q.i,b:q.b,a:q.a};$("svg").querySelectorAll(".ag").forEach(g=>{const z=lastE.acc[+g.dataset.an];g.classList.toggle("sel",!!z&&z.i===q.i&&z.b===q.b&&z.a===q.a)})}
+// כתיבה אחת לכל שינוי מלבן של נלווה (גרירה / הרחבה / כיווץ / איחוד): המלבן הישן נמחק, החדש נכתב, ואיחוד נשמר כשהוא יותר מתא אחד
+function accCommit(q,t){
+  histNow();const L=lab[q.i]=lab[q.i]||{_m:{}},M=L._m=L._m||{},old=M[q.b+","+q.a]||{};delete M[q.b+","+q.a];
+  for(let b=q.b;b<q.b+q.h;b++)for(let a=q.a;a<q.a+q.w;a++)delete L[b+","+a];
+  for(let b=t.b0;b<=t.b1;b++)for(let a=t.a0;a<=t.a1;a++)L[b+","+a]=q.types.slice();
+  const w=t.a1-t.a0+1,h=t.b1-t.b0+1;if(w*h>1||old.txt)M[t.b0+","+t.a0]=Object.assign(old.txt?{txt:old.txt}:{},{w,h});   // הרחבה = איחוד; כיווץ לתא אחד = בלי איחוד
+  accSel={i:q.i,b:t.b0,a:t.a0};accChanged(q.i)}
 // היחידה (תיבה בודדת או שרשרת תיבות מחוברות) שהתיבה mi שייכת אליה
 const unitOf=mi=>((lastE&&lastE.units)||[]).find(u=>u.members?u.members.some(m=>m.i===mi):u.i===mi)||{i:mi};
 /* כפתור היפוך על המסך: לחיצה על מידת רוחב/גובה בשרטוט מציגה כפתור שמעביר אותה (מעל/מתחת, שמאל/ימין) רק לתיבה הזו */
@@ -980,6 +1168,7 @@ function showFlip(k,x,y){if(k==="inst")return showInst(x,y);const md=/^d(\d+)$/.
   const r=b.parentElement.getBoundingClientRect();b.style.display="block";b.style.left=Math.max(60,Math.min(x-r.left-b.offsetWidth/2,r.width-b.offsetWidth-8))+"px";b.style.top=Math.max(8,y-r.top-40)+"px"}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hideFlip()});
 $("svg").addEventListener("pointerdown",e=>{hideFlip();if(e.button===2)return;   // קליק ימני: רק תפריט (contextmenu), בלי גרירה
+  if(accDown(e))return;   // נלווה: לפני התיבה (שה-.bhit שלה מכסה את כל התיבה)
   const bh=e.target.closest&&e.target.closest(".bhit");   // גרירה על תיבה = הזזת התיבה (נדחפת הצידה אם נוגעת באחרת)
   if(bh&&!(e.target.closest&&e.target.closest("[data-k]"))){const mi=+bh.dataset.bi,u=unitOf(mi),i=u.i,f=bpos[i]||{dx:0,dy:0};bdrag={i,mi,x:e.clientX,y:e.clientY,dx:f.dx,dy:f.dy,moved:false};$("svg").setPointerCapture(e.pointerId);return}
   const fe=e.target.closest&&e.target.closest("[data-f]");   // מספר מידה בשרטוט: לחיצה בלבד -> קופצים לשדה שלו
@@ -989,6 +1178,7 @@ $("svg").addEventListener("pointerdown",e=>{hideFlip();if(e.button===2)return;  
   const sg=e.target.closest&&e.target.closest("[data-sheet]");   // לחיצה (בלי גרירה) על גיליון אחר = פותחים אותו; גרירה = הזזת התצוגה
   drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sheet:sg?+sg.dataset.sheet:null,moved:false};$("svg").setPointerCapture(e.pointerId);$("svg").classList.add("dragging")});
 $("svg").addEventListener("pointermove",e=>{
+  if(adrag){accMove(e);return}
   if(bdrag){if(!bdrag.moved&&Math.hypot(e.clientX-bdrag.x,e.clientY-bdrag.y)<4)return;
     bdrag.moved=true;const k=$("svg").getScreenCTM().a,E=lastE,o=E&&E.units&&E.units.find(b=>b.i===bdrag.i);if(!o)return;
     const r=resolveBox(o,E.units,E.s,o.ax+bdrag.dx+(e.clientX-bdrag.x)/k,o.ay+bdrag.dy-(e.clientY-bdrag.y)/k);
@@ -998,7 +1188,7 @@ $("svg").addEventListener("pointermove",e=>{
     tp.dx=Math.round((tdrag.dx+(e.clientX-tdrag.x)/k)*10)/10;tp.dy=Math.round((tdrag.dy-(e.clientY-tdrag.y)/k)*10)/10;syncTx();refresh();return}
   if(!drag)return;if(drag.sheet!=null&&!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<4)return;drag.moved=true;const k=$("svg").getScreenCTM().a;
   vb[0]-=(e.clientX-drag.x)/k;vb[1]-=(e.clientY-drag.y)/k;drag.x=e.clientX;drag.y=e.clientY;applyVB()});
-const endDrag=()=>{drag=null;tdrag=null;bdrag=null;fclick=null;$("svg").classList.remove("dragging")};
+const endDrag=()=>{adrag=null;drag=null;tdrag=null;bdrag=null;fclick=null;$("svg").classList.remove("dragging")};
 // לחיצה (בלי גרירה) על שדה בשרטוט -> קופצים לתיבת העריכה שלו בצד, מסמנים אותה ושמים בה את הסמן
 function fieldInput(k){
   if(k==="stitle")return $("sh_title");
@@ -1011,8 +1201,10 @@ function focusField(k){let el=fieldInput(k);if(!el)return;if(sideHidden)setSide(
   el.scrollIntoView({block:"center",behavior:"smooth"});el.focus({preventScroll:true});
   el.classList.add("selField");el.addEventListener("blur",()=>el.classList.remove("selField"),{once:true});
   el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
-$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag;endDrag();if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved){focusField(t.k);if(t.k==="inst"||t.k==="mount"||t.ti==null)showFlip(t.k,t.x,t.y);else showTextMenu(t.ti,t.k,t.x,t.y)}else if(fc){focusField(fc.f);showFlip(fc.f,fc.x,fc.y)}else if(bd&&!bd.moved){flashBox(bd.mi||bd.i);showBoxMenu(bd.mi||bd.i,bd.x,bd.y)}});
-$("svg").addEventListener("contextmenu",e=>{const bh=e.target.closest&&e.target.closest(".bhit");
+$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag,ad=adrag;endDrag();if(ad){accDrop(ad);return}if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved){focusField(t.k);if(t.k==="inst"||t.k==="mount"||t.ti==null)showFlip(t.k,t.x,t.y);else showTextMenu(t.ti,t.k,t.x,t.y)}else if(fc){focusField(fc.f);showFlip(fc.f,fc.x,fc.y)}else if(bd&&!bd.moved){flashBox(bd.mi||bd.i);showBoxMenu(bd.mi||bd.i,bd.x,bd.y)}});
+$("svg").addEventListener("contextmenu",e=>{const ag=e.target.closest&&e.target.closest(".ag");
+  if(ag&&lastE&&lastE.acc[+ag.dataset.an]){e.preventDefault();endDrag();showBoxMenu(lastE.acc[+ag.dataset.an].i,e.clientX,e.clientY);return}
+  const bh=e.target.closest&&e.target.closest(".bhit");
   if(bh){e.preventDefault();endDrag();showBoxMenu(+bh.dataset.bi,e.clientX,e.clientY);return}
   const te=(e.target.closest&&e.target.closest("[data-ti]"))||[...$("svg").querySelectorAll(".tti")].find(g=>{const r=g.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});   // קליק ימני על טקסט (גם טקסט קבוע של התבנית, שלא תופס לחיצות - נמצא לפי המיקום): שכפול / עריכה / החזרה למקום
   if(te){e.preventDefault();endDrag();showTextMenu(+te.dataset.ti,te.dataset.k||te.dataset.f||null,e.clientX,e.clientY)}});
@@ -1131,12 +1323,12 @@ function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:fl
 <h2 style="margin-top:10px" id="at${i}"></h2>
 <div class="r" style="align-items:flex-end"><div><label>כמה נלווים</label><input id="n${i}" type="number" min="0" value="0"></div><div style="flex:none"><button class="pb" id="add${i}">+ הוסף נלווה</button></div></div>
 <div id="accty${i}" class="stp-wrap"></div><div id="accl${i}"></div>
-<label>לחצי על התאים שבהם יש נלווה (אפשר גם לגרור על כמה תאים). הסוג הוא זה שנבחר למעלה, וכמה תאים צמודים מאותו סוג מתאחדים לתא אחד</label><div class="mini" id="g${i}"></div></div>`}
+<label>לחצי על תא ריק כדי לסמן נלווה (אפשר לגרור על כמה תאים). את הנלווה אפשר לגרור למקום אחר, ולמשוך את הקצה שלו לתא הסמוך - אז התאים מתאחדים לתא אחד</label><div class="mini" id="g${i}"></div></div>`}
 function renderTitles(){BX.forEach((i,k)=>{$("jnw"+i).style.display=k?"":"none";if(!k)$("jn"+i).value="0";$("ot"+i).placeholder=boxTitle(i).replace("'","");$("bt"+i).textContent=boxTitle(i);$("at"+i).textContent="נלווים ב"+boxTitle(i);$("rm"+i).style.display=""});
   const full=BX.length>=MAXBOX;document.querySelectorAll(".dupb").forEach(b=>b.disabled=full);$("box_add").disabled=full;if($("bar_add"))$("bar_add").disabled=full;$("box_join").disabled=full;$("opt_add").disabled=full;$("phone_add").disabled=full;if($("bar_phone"))$("bar_phone").disabled=full;$("box_hint").textContent=full?"אי אפשר יותר מ-"+MAXBOX+" תיבות בגיליון אחד (הן יהיו קטנות מדי לקריאה).":BX.length+" תיבות בגיליון. הן מסתדרות אוטומטית בדף."}
 function addBox(init){
   if(BX.length>=MAXBOX)return 0;
-  const i=nextBox++;BX.push(i);lab[i]={};dirty["w"+i]=0;dirty["h"+i]=0;
+  const i=nextBox++;BX.push(i);lab[i]={_m:{}};dirty["w"+i]=0;dirty["h"+i]=0;
   $("boxes").insertAdjacentHTML("beforeend",boxHTML(i));
   const o=Object.assign({c:4,r:3,mt:mnt.id},init||{});$("c"+i).value=o.c;$("r"+i).value=o.r;$("mt"+i).value=o.mt;$("cnt"+i).value=o.cnt||"1";
   return i}
@@ -1177,13 +1369,40 @@ $("box_join").onclick=()=>{const prev=BX[BX.length-1],i=newBox();if(!i)return;  
 $("usec").onclick=()=>{const t=$("cust_t").value.trim();if(t){tool=t;if(!PAL.includes(t)){PAL.push(t)}renderPal();renderGrids()}};
 function saveBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 // אזהרת תווים שלא קיימים בעברית של CAD (מצטברת מכל הגיליונות)
+/* CTB (2026-12-23, כמו בכלי הזכוכית): טבלת העובי/צבע שכל layout בקובץ משתמש בה בהדפסה. נבחר לפני הייצוא ונשמר במחשב הזה (bl_ctb), לא בפרויקט.
+   הרשימה = הטבלאות המקובלות של CAD; "שם אחר..." = הקלדה חופשית. שם לא תקין חוסם את הורדת ה-DXF עם הודעה אדומה */
+const CTBS=["monochrome.ctb","monochrome-L1.ctb","monochrome-L2-.ctb","acad.ctb","grayscale.ctb","Screening 50%.ctb"],CTB_OTHER="__other",CTB_RE=/^[\w .%()-]{1,60}\.ctb$/i;
+const ctbName=()=>{const s=$("ctb_sel");return !s?CTBS[0]:s.value===CTB_OTHER?$("ctb_name").value.trim():s.value};
+const ctbOk=()=>CTB_RE.test(ctbName());
+function ctbUI(save){const o=$("ctb_sel").value===CTB_OTHER,bad=!ctbOk();xCtbSync();$("ctb_name").style.display=o?"":"none";$("ctb_bad").style.display=bad?"block":"none";
+  $("ctb_name").style.outline=o&&bad?"2px solid #dc2626":"";if(save&&!bad)try{localStorage.setItem("bl_ctb",ctbName())}catch(e){}}
+(function ctbInit(){const s=$("ctb_sel");s.innerHTML=CTBS.map(c=>`<option value="${c}">${c}</option>`).join("")+`<option value="${CTB_OTHER}">שם אחר...</option>`;
+  let v=CTBS[0];try{v=localStorage.getItem("bl_ctb")||v}catch(e){}
+  if(CTBS.includes(v))s.value=v;else{s.value=CTB_OTHER;$("ctb_name").value=v}
+  s.addEventListener("change",()=>{if(s.value===CTB_OTHER){$("ctb_name").value="";ctbUI();$("ctb_name").focus()}else ctbUI(true)});
+  $("ctb_name").addEventListener("input",()=>ctbUI(true));ctbUI()})();
+/* CTB בכפתור ה-DXF של פינת השרטוט (2026-12-23, בקשת המשתמשת): ▾ פותח תפריט עם רשימת ה-CTB, ✓ ליד הנוכחי. בחירה משנה את #ctb_sel (מקור אחד) ולא מורידה.
+   "שם אחר..." פותח את הפאנל ומתמקד בשדה ההקלדה. שם לא תקין = מסגרת אדומה על ▾ */
+function xCtbSync(){const m=$("x_ctbmenu");if(!m)return;const v=ctbName(),own=v&&!CTBS.includes(v)&&ctbOk(),esc=s=>s.replace(/[<>"&]/g,"");
+  const it=c=>`<button type="button" data-ctb="${esc(c)}"${c===v?' class="on"':""}>${c===v?"✓ ":" "}${esc(c)}</button>`;
+  m.innerHTML=`<div class="h" dir="rtl">בחירת CTB להדפסה:</div>`+CTBS.map(it).join("")+(own?it(v):"")+`<button type="button" data-ctb="${CTB_OTHER}" dir="rtl" style="text-align:right"> שם אחר...</button>`;
+  $("x_dxfg").classList.toggle("bad",!ctbOk());$("x_dxf").title="הורד קובץ DXF (כל הגיליונות) · CTB: "+(ctbOk()?v:"לא תקין")}
+const xCtbMenu=open=>{$("x_ctbmenu").hidden=!open};
+$("x_ctbbtn").addEventListener("click",e=>{e.stopPropagation();xCtbSync();xCtbMenu($("x_ctbmenu").hidden)});
+$("x_ctbmenu").addEventListener("click",e=>{const b=e.target.closest("button[data-ctb]");if(!b)return;e.stopPropagation();xCtbMenu(false);const c=b.dataset.ctb,s=$("ctb_sel");
+  if(c===CTB_OTHER){s.value=CTB_OTHER;s.dispatchEvent(new Event("change"));if(sideHidden)setSide(false);const d=$("ctb_name").closest("details");if(d)d.open=true;setTimeout(()=>{$("ctb_name").scrollIntoView({block:"center"});$("ctb_name").focus()},50);return}
+  if(CTBS.includes(c)){s.value=c;s.dispatchEvent(new Event("change"))}});   // a typed name that is already chosen: nothing to change
+document.addEventListener("pointerdown",e=>{if(!e.target.closest("#x_dxfg"))xCtbMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("x_ctbmenu").hidden){xCtbMenu(false);e.stopPropagation()}},true);
+xCtbSync();
+const ctbBlock=()=>{if(ctbOk())return false;ctbUI();($("ctb_sel").value===CTB_OTHER?$("ctb_name"):$("ctb_sel")).focus();return true};   // true = לא מורידים
 function dlWarn(bad){const w=$("dl_warn");w.style.display=bad.size?"block":"none";
   if(bad.size)w.textContent="שים לב: התווים "+[...bad].map(ch=>"“"+ch+"”").join(" ")+" לא קיימים בעברית של CAD ויופיעו בקובץ כ-?. החלף אותם (למשל באות או בסימן רגיל) והורד שוב."}
 const arSfx=()=>($("dxf_arial")&&$("dxf_arial").checked?"_arial":"")+"_"+new Date().toTimeString().slice(0,8).replace(/:/g,"");   // שעה בשם הקובץ: כל הורדה בשם חדש (CAD שמצא קובץ פתוח באותו שם רק עובר אליו ולא טוען את החדש)   // שם הקובץ מראה באיזה מצב נוצר (כדי לא לפתוח בטעות קובץ ישן)
 // כל הגיליונות בקובץ DXF אחד, זה לצד זה: גיליון 1 במקומו הרגיל (הכי ימני), כל גיליון הבא DXF_STEP שמאלה (בקשת שיר 2026-12-16)
-$("dl").onclick=()=>{const ms=allSheetModels(),data=dxf(ms.map((m,k)=>({E:m.E,dx:-k*DXF_STEP})));
+$("dl").onclick=()=>{if(ctbBlock())return;const ms=allSheetModels(),data=dxf(ms.map((m,k)=>({E:m.E,dx:-k*DXF_STEP})));
   saveBlob(new Blob([data],{type:"application/dxf"}),($("fn").value||"quote")+arSfx()+".dxf");dlWarn(new Set(enc.bad||[]))};
-$("dl1").onclick=()=>{autoDims();autoPrice();const data=dxf(build()),bad=new Set(enc.bad||[]);saveBlob(new Blob([data],{type:"application/dxf"}),($("fn").value||"quote")+arSfx()+"_"+(curSheet+1)+".dxf");dlWarn(bad)};
+$("dl1").onclick=()=>{if(ctbBlock())return;autoDims();autoPrice();const data=dxf(build()),bad=new Set(enc.bad||[]);saveBlob(new Blob([data],{type:"application/dxf"}),($("fn").value||"quote")+arSfx()+"_"+(curSheet+1)+".dxf");dlWarn(bad)};
 $("pdf").onclick=printPdf;
 // כפתורי ייצוא בפינת השרטוט: מפעילים את אותם כפתורים שבפאנל (מסלול ייצוא אחד)
 // נקודה אחת לייצוא משולב (כפתורי הפינה ואשף ה-AUTO): מפעילה את הכפתורים שבפאנל. ה-PDF אחרי השהיה קצרה, כדי שהורדת ה-DXF תתחיל לפני שחלון ההדפסה עוצר את הדף
@@ -1251,7 +1470,7 @@ $("sh_title").addEventListener("input",()=>{sheets[curSheet].title=$("sh_title")
    תמונת מצב מלאה של כל העבודה (כל הגיליונות + השדות המשותפים) אחרי כל שינוי (מרוכז: ~0.35 שנ' אחרי הפעולה האחרונה, כך שגרירה או הקלדה = צעד אחד).
    Ctrl+Z / Ctrl+Y (או Ctrl+Shift+Z). בתוך שדה טקסט/מספר פועל ה-Undo של הדפדפן לאותו שדה. עובד גם במקלדת עברית (לפי מקש פיזי). */
 let hist=[],hidx=-1,restoring=false,histTimer=0;const HMAX=100;
-const gFields=()=>[...document.querySelectorAll("input,select,textarea")].filter(e=>e.id&&e.type!=="file"&&!e.closest("#boxes")&&!/^(tx_|undo|redo|proj_)/.test(e.id));   // proj_: בורר הפרויקטים אינו חלק מהמצב
+const gFields=()=>[...document.querySelectorAll("input,select,textarea")].filter(e=>e.id&&e.type!=="file"&&!e.closest("#boxes")&&!/^(tx_|undo|redo|proj_|ctb_)/.test(e.id));   // proj_: בורר הפרויקטים אינו חלק מהמצב
 function snap(){captureSheet();
   return JSON.stringify({sh:sheets.map(x=>{const c=Object.assign({},x);delete c.E;return c}),cur:curSheet,tp:tpos,mnt:mnt.id,tool,
     g:Object.fromEntries(gFields().map(e=>[e.id,e.type==="checkbox"?e.checked:e.value]))})}
@@ -1553,10 +1772,15 @@ function wzRender(fk){const W=$("wiz");if(!W||!WZ.on)return;
 function wzNav(){const W=$("wiz"),S=WZ_STEPS,st=S[WZ.step],last=WZ.step===S.length-1,ok=st.ok();
   W.querySelector(".wz-dots").innerHTML=S.map((s,k)=>`<button class="wz-dot${k===WZ.step?" on":""}${s.ok()?"":" bad"}" data-go="${k}" title="${s.t}"></button>`).join("");
   W.querySelector(".wz-err").textContent=ok?"":st.err||"";
-  W.querySelector(".wz-prev").disabled=WZ.step===0;const nx=W.querySelector(".wz-next");nx.textContent=last?"סיום ✓":"הבא ←";nx.disabled=!ok}
+  W.querySelector(".wz-prev").disabled=WZ.step===0;wzMoreUI(W);const nx=W.querySelector(".wz-next");nx.textContent=last?"סיום ✓":"הבא ←";nx.disabled=!ok}
 function wzGo(k){if(k<0||k>=WZ_STEPS.length)return;WZ.step=k;WZ.pend=k===0&&!boxGroups().length?Math.max(1,WZ.pend):WZ.pend;wzRender();
   const f=$("wiz").querySelector(".wz-b input");if(f)setTimeout(()=>f.focus(),30)}
 function wzOpen(){const W=$("wiz");if(!W)return;WZ.on=true;WZ.draft={};WZ.pend=boxGroups().length?0:1;WZ.dimEdit={};WZ.accNote=0;WZ.notesYes=0;WZ.expDone="";WZ.expWarn="";W.style.display="flex";$("wiz_btn")&&$("wiz_btn").classList.add("on");wzGo(0)}
+// "+ תיבה נוספת" בתחתית כל צעד (חוץ מהראשון, שבו כבר יש כפתור כזה): אותה פעולה כמו addrow - שורת תיבה חדשה בצעד 1,
+// כדי להקליד את הגודל שלה. משם ממשיכים בצעדים כרגיל, והתיבה החדשה מופיעה בכל צעד (נלווים, סוג, מידות...)
+function wzMoreUI(W){const b=W.querySelector(".wz-more"),room=wzRoom()-WZ.pend;b.style.display=WZ.step===0?"none":"";b.disabled=room<=0;
+  b.title=room>0?"מוסיף תיבה חדשה ומחזיר לצעד הראשון כדי להקליד את הגודל שלה":`הגיליון מלא (${MAXBOX} תיבות ואופציות). אפשר לפתוח גיליון חדש.`}
+function wzMoreBox(){if(wzRoom()-WZ.pend<=0)return;histNow();WZ.pend++;WZ.step=0;wzRender("n:p"+(WZ.pend-1))}
 function wzClose(){const W=$("wiz");if(!W)return;WZ.on=false;WZ.pend=0;W.style.display="none";$("wiz_btn")&&$("wiz_btn").classList.remove("on");fitView()}
 function wzNext(){const st=WZ_STEPS[WZ.step];if(!st.ok())return;if(WZ.step===WZ_STEPS.length-1)wzClose();else wzGo(WZ.step+1)}
 // הקלדה בשורת תיבה: מספר תאים -> הסידור הכי מרובע; עמודות/שורות -> בדיוק מה שהוקלד
@@ -1591,10 +1815,10 @@ function wzClick(e){const b=e.target.closest("[data-act]");if(!b||b.disabled)ret
 function wzInit(){const W=document.createElement("div");W.id="wiz";W.setAttribute("role","dialog");W.style.display="none";
   W.innerHTML=`<div class="wz-h"><b>AUTO</b><span class="wz-t"></span><span class="wz-n"></span><button class="wz-x" title="סגור (Esc). מה שמילאת נשאר">✕</button></div>
     <div class="wz-dots"></div><div class="wz-b"></div><div class="wz-err"></div>
-    <div class="wz-f"><button class="wz-prev">→ הקודם</button><button class="wz-next">הבא ←</button></div>`;
+    <div class="wz-f"><button class="wz-prev">→ הקודם</button><button class="wz-more" title="מוסיף תיבה חדשה ומחזיר לצעד הראשון כדי להקליד את הגודל שלה">+ תיבה נוספת</button><button class="wz-next">הבא ←</button></div>`;
   document.body.appendChild(W);
   try{const p=JSON.parse(localStorage.getItem(WZ_POS)||"null");if(p&&p.x>=0&&p.y>=0){W.style.left=Math.min(p.x,innerWidth-200)+"px";W.style.top=Math.min(p.y,innerHeight-120)+"px"}}catch(e){}
-  W.querySelector(".wz-x").onclick=wzClose;W.querySelector(".wz-prev").onclick=()=>wzGo(WZ.step-1);W.querySelector(".wz-next").onclick=wzNext;
+  W.querySelector(".wz-x").onclick=wzClose;W.querySelector(".wz-prev").onclick=()=>wzGo(WZ.step-1);W.querySelector(".wz-next").onclick=wzNext;W.querySelector(".wz-more").onclick=wzMoreBox;
   W.querySelector(".wz-dots").onclick=e=>{const d=e.target.closest("[data-go]");if(d)wzGo(+d.dataset.go)};
   const B=W.querySelector(".wz-b");B.addEventListener("input",wzInput);B.addEventListener("click",wzClick);
   // Esc סוגר גם אחרי לחיצה על כפתור באשף (הציור מחדש מוציא את הפוקוס ל-body), אבל לא כשמקלידים בשדה אחר בדף
