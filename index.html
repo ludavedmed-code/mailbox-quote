@@ -54,6 +54,10 @@ svg{width:100%;height:calc(100vh - 88px);display:block}
 #wiz .wz-h{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1a56db;color:#fff;border-radius:11px 11px 0 0;cursor:move;user-select:none;font-size:14px}
 #wiz .wz-t{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#wiz .wz-n{font-size:12px;color:#dbeafe}
 #wiz .wz-x{width:28px;height:28px;padding:0;background:transparent;font-size:16px;border-radius:6px}#wiz .wz-x:hover{background:#3b82f6}
+#wiz .wz-tabs{display:flex;gap:4px;padding:8px 10px 0;border-bottom:1px solid var(--bd)}
+#wiz .wz-tab{flex:1;padding:6px 4px;font-size:12.5px;font-weight:700;background:transparent;color:var(--fg);border:1px solid var(--bd);border-bottom:none;border-radius:8px 8px 0 0;opacity:.75;white-space:nowrap}
+#wiz .wz-tab:hover{opacity:1;background:rgba(26,86,219,.08)}#wiz .wz-tab.on{opacity:1;background:#1a56db;color:#fff;border-color:#1a56db}
+#wiz .wz-tab.bad:not(.on){color:#dc2626;border-color:#f87171}#wiz .wz-tab:focus-visible{outline:2px solid #60a5fa;outline-offset:1px}
 #wiz .wz-dots{display:flex;gap:5px;justify-content:center;padding:8px 0 2px}
 #wiz .wz-dot{width:8px;height:8px;padding:0;border-radius:8px;background:#cbd5e1;transition:all .2s}#wiz .wz-dot.on{width:22px;background:#1a56db}#wiz .wz-dot.bad{background:#f87171}
 #wiz .wz-b{overflow-y:auto;padding:4px 12px 8px;flex:1}
@@ -167,6 +171,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <label>אימייל</label><input id="email" dir="ltr">
 <label>אתר / שם פרויקט</label><input id="proj">
 <div class="r"><div><label>מחיר (ש"ח + מע"מ)</label><input id="price"></div><div><label>הובלה והתקנה</label><input id="inst"></div></div>
+<div id="price_man" class="info bad" style="display:none"><span></span> <button class="pb" type="button">↺ חזרה למחיר המחושב</button></div>
 <div class="r"><div><label>RAL</label><input id="ral"></div></div>
 <div class="r"><div><label>פתיחה</label><input id="open"></div><div><label>כמות תאים (ריק = אוטומטי)</label><input id="qty"></div></div>
 <div class="r"><div><label>מידות</label><input id="dims" placeholder="למשל mm"></div><div></div></div>
@@ -830,8 +835,16 @@ function dxf(arg){const list=Array.isArray(arg)?arg:[{E:arg,dx:0}];
     const L=d.typ===1?Math.hypot(dx,dy):Math.abs(dx*Math.cos(a)+dy*Math.sin(a));
     return /^\d+$/.test(d.txt)&&Math.round(L*lfac)===+d.txt?"<>":d.txt};
   // the per-dimension style override (what glass does with cadDim's override): same values as the dim style, so a paste into a file whose BLH-QUOTE style differs still looks the same
-  const dstyle=lfac=>[1001,"ACAD",1000,"DSTYLE",1002,"{",1070,40,1040,1,1070,41,1040,AS,1070,42,1040,.6,1070,44,1040,1.5,1070,140,1040,TH,1070,147,1040,2.2,
-    1070,144,1040,+lfac.toFixed(8),1070,77,1070,1,1070,73,1070,0,1070,74,1070,0,1070,78,1070,8,1070,271,1070,0,1070,178,1070,2,1070,176,1070,256,1070,177,1070,256,1070,340,1005,romansH,1002,"}"];
+  // 2026-12-26 (Shir 24.12 #1: after pasting into her file the post dims sat ON the post and the depth arrows flipped outward):
+  // a paste makes CAD REBUILD the dim from its style rules, so the override now carries every placement rule, not only the looks:
+  //  - DIMTAD per dim: the side of the line our text is on (1 = "above" the text's reading direction, 4 = below). A vertical dim
+  //    right of a post has its text on the right = "below" for 90° text; the style's single DIMTAD=1 put it left, on the post.
+  //  - DIMATFIT 2 (move the text first, arrows stay inside while they fit), DIMTIX 0, DIMTOFL 1 (line between the extension
+  //    lines), DIMTMOVE 2 (text moves freely, no leader), DIMSOXD 0, DIMJUST 0, DIMTVP 0.
+  const dimTad=d=>{const a=(d.trot||0)*Math.PI/180,s=(d.mid[0]-d.def[0])*-Math.sin(a)+(d.mid[1]-d.def[1])*Math.cos(a);return s<-.01?4:1};
+  const dstyle=(lfac,d)=>[1001,"ACAD",1000,"DSTYLE",1002,"{",1070,40,1040,1,1070,41,1040,AS,1070,42,1040,.6,1070,44,1040,1.5,1070,140,1040,TH,1070,147,1040,2.2,
+    1070,144,1040,+lfac.toFixed(8),1070,77,1070,dimTad(d),1070,73,1070,0,1070,74,1070,0,1070,78,1070,8,1070,271,1070,0,1070,178,1070,2,1070,176,1070,256,1070,177,1070,256,
+    1070,172,1070,1,1070,174,1070,0,1070,175,1070,0,1070,289,1070,2,1070,279,1070,2,1070,280,1070,0,1070,145,1040,0,1070,340,1005,romansH,1002,"}"];
   const ents=[],blocks=[],psEnts=[];
   // ---- model space: the sheets side by side
   list.forEach(({E,dx})=>{const X=v=>v+(dx||0),own=ms.br;
@@ -859,9 +872,9 @@ function dxf(arg){const list=Array.isArray(arg)?arg:[{E:arg,dx:0}];
     blocks.push(...out);out.length=0;
     emit(()=>{const al=d.typ===1;
       P(0,"DIMENSION",5,m.ent,330,ms.br,100,"AcDbEntity",8,"BLH-TXT1-5",100,"AcDbDimension",2,m.name,10,X(d.def[0]),20,d.def[1],30,0,11,X(d.mid[0]),21,d.mid[1],31,0,
-        70,32+(al?1:0),71,5,1,dimText(d,lfac),3,dsName(k),100,"AcDbAlignedDimension",13,X(d.p13[0]),23,d.p13[1],33,0,14,X(d.p14[0]),24,d.p14[1],34,0);
+        70,32+128+(al?1:0),71,5,1,dimText(d,lfac),3,dsName(k),100,"AcDbAlignedDimension",13,X(d.p13[0]),23,d.p13[1],33,0,14,X(d.p14[0]),24,d.p14[1],34,0);
       if(!al)P(50,d.rot||0,100,"AcDbRotatedDimension");
-      P(...dstyle(lfac))});
+      P(...dstyle(lfac,d))});
     ents.push(...out);out.length=0});
   // ---- paper space: per sheet, the overall paper viewport (id 1) + one viewport aimed at the sheet
   const pw=PAPER.w-2*PAPER.fit,ph=PAPER.h-2*PAPER.fit,bw=SHEET_BOX.x1-SHEET_BOX.x0,bh=SHEET_BOX.y1-SHEET_BOX.y0,vh=Math.max(bh,bw*ph/pw)*1.02;
@@ -1083,11 +1096,18 @@ function priceInfo(){
     G[key]=G[key]||{rate,n:0,name:fm.phone?fm.n:"תאים"};G[key].n+=($("p_acc").checked?c*r:c*r-a)*q});
   const groups=Object.values(G),billable=groups.reduce((x,g)=>x+g.n,0),cellsSum=groups.reduce((x,g)=>x+g.n*g.rate,0);
   return{cells,acc,posts,billable,pc,pp,groups,cellsSum,postsSum:posts*pp,total:cellsSum+posts*pp}}
+// מחיר/הובלה "ידניים" רק כשהוקלד מספר שונה מהמחושב (שיר 24.12: "לפעמים המחירים לא יוצאים טוב נכון" - הקלדה חוזרת של אותו מספר,
+// או הדבקה שלו, הקפיאה את המחיר בלי סימן, ואחרי הוספת תאים המחיר נשאר ישן). נקודה אחת לשדה הרגיל ולאשף.
+function autoValue(id){if(id==="price"){const t=priceInfo().total;return t?String(Math.round(t)):""}
+  return $("p_reg").value==="center"&&BX.length&&instMode()==="price"?String(Math.round(nz("p_inst",1500))):""}
+function manualOf(id,v){const t=String(v).trim();return t!==""&&t.replace(/[,\s]/g,"")!==autoValue(id)?1:0}
 function autoPrice(){
   const P=priceInfo(),center=$("p_reg").value==="center",inst=nz("p_inst",1500),outOfRange=center&&(inst<1500||inst>2000);
   const im=instMode();
   if(!virt){$("p_inst_row").style.display=center?"block":"none";$("inst").disabled=im!=="price";$("inst").style.opacity=im==="price"?1:.4}
   if(!dirty.price)$("price").value=P.total?String(Math.round(P.total)):"";                 // לא דורסים מחיר שהוקלד ידנית
+  if(!virt){const pm=$("price_man"),man=dirty.price&&$("price").value.replace(/[,\s]/g,"")!==String(Math.round(P.total));pm.style.display=man?"":"none";
+    if(man)pm.querySelector("span").innerHTML=`מחיר ידני - לא מתעדכן כשמשנים תיבות. המחושב עכשיו: <b style="white-space:nowrap"><bdi>${fmt(P.total)}</bdi> ש"ח</b>`}
   if(!dirty.inst)$("inst").value=center&&BX.length&&im==="price"?String(Math.round(inst)):"";
   let t=P.groups.length>1?P.groups.map(g=>`${g.name}: ${g.n} × ${fmt(g.rate)} = ${fmt(g.n*g.rate)}`).join("\n"):`תאים: ${P.billable} × ${fmt(P.groups.length?P.groups[0].rate:P.pc)} = ${fmt(P.cellsSum)}`;
   if(P.posts)t+=`\nעמודים: ${P.posts} × ${fmt(P.pp)} = ${fmt(P.postsSum)}`;
@@ -1112,7 +1132,7 @@ function setSide(h){sideHidden=h;document.querySelector(".panel").style.display=
 (function(){const bar=$("secbar");SECS.forEach(([id,t])=>{const b=document.createElement("button");b.dataset.s=id;b.textContent=t;b.onclick=()=>{if(sideHidden)setSide(false);showSec(id)};bar.appendChild(b)});
   const ab=document.createElement("button");ab.id="bar_add";ab.textContent="＋ תיבה חדשה";ab.title="הוספת תיבה חדשה לגיליון";ab.onclick=()=>{const i=newBox();if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ab);
   const ap=document.createElement("button");ap.id="bar_phone";ap.textContent="＋ תיבת טלפונים";ap.title="הוספת תיבה לטלפונים סלולריים";ap.onclick=()=>{const i=newBox({c:2,r:5,mt:"phone"});if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ap);
-  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 24.12.26 - מסך מלא + כפתורים מסודרים";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
+  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 26.12.26 - מידות יציבות בהדבקה";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
   const h=document.createElement("button");h.id="sec_hide";h.className="hide";h.onclick=()=>setSide(!sideHidden);bar.appendChild(h);
   let st=null;try{st=JSON.parse(localStorage.getItem("bl_sec")||"null")}catch(e){}
   setSide(!!(st&&st.h))})();
@@ -1315,14 +1335,14 @@ $("tx_reset").onclick=()=>{if(selKey===ALLK){if(!confirm("לאפס את הייש
 // מאזין אחד לכל שדה (גם לשדות של תיבות שנוספו אחר כך): קורא ל-refresh, ומסמן שדות שהוקלדו ידנית
 function wireInput(i){if(i.id.startsWith("tx_")||i.dataset.wired)return;i.dataset.wired=1;i.addEventListener("input",ev=>{
   if(/^[wh]\d+$/.test(i.id)&&ev.isTrusted)dirty[i.id]=1;     // הוקלד ידנית: מפסיקים לדרוס מהנוסחה
-  if(/^(price|inst)$/.test(i.id)&&ev.isTrusted)dirty[i.id]=i.value!==""?1:0;   // שדה ריק = חוזרים לחישוב אוטומטי
+  if(/^(price|inst)$/.test(i.id)&&ev.isTrusted)dirty[i.id]=manualOf(i.id,i.value);   // שדה ריק או המספר המחושב עצמו = נשאר אוטומטי
   if(i.id.startsWith("p_"))savePricing();
   if(/^[cr]\d+$/.test(i.id))renderGrids();
   if(/^lay_(gx|gy|dx|dy)$/.test(i.id))$(i.id+"_v").textContent=i.value;
   if(/^mt\d+$/.test(i.id)){const n=+i.id.slice(2),m=boxM(n);if(m.xm&&$("xm"+n).dataset.k!==m.xm){$("xm"+n).value=XM[m.xm].def;$("xm"+n).dataset.k=m.xm}showPost(n)}
   refresh()})}
 document.querySelectorAll("input,textarea,select").forEach(wireInput);
-$("p_reset").onclick=()=>{dirty.price=0;dirty.inst=0;refresh()};
+$("p_reset").onclick=$("price_man").querySelector("button").onclick=()=>{dirty.price=0;dirty.inst=0;refresh()};
 $("acc_all").onchange=()=>{if($("acc_all").checked&&BX.length)accSyncAll()};
 $("acc_scope").addEventListener("change",()=>{if($("acc_all").checked&&BX.length)accSyncAll()});
 
@@ -1721,7 +1741,7 @@ function wzClick2(a,b){
   if(a==="dedit"){WZ.dimEdit[+b.dataset.i]=1;return true}
   return false}
 // שדה רגיל בפאנל דרך האשף: אותו מסלול כמו הקלדה (אירוע input -> refresh, שמירת מחירון, סימון "ארוך מדי"). מחיר/הובלה שהוקלדו = ידני; ריק = חוזר לחישוב
-function wzSet(id,v){const e=$(id);if(!e)return;e.value=v;if(id==="price"||id==="inst")dirty[id]=String(v).trim()!==""?1:0;e.dispatchEvent(new Event("input",{bubbles:true}))}
+function wzSet(id,v){const e=$(id);if(!e)return;e.value=v;if(id==="price"||id==="inst")dirty[id]=manualOf(id,v);e.dispatchEvent(new Event("input",{bubbles:true}))}
 const wzAttr=v=>String(v==null?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 // גוונים נפוצים לתיבות דואר. הצבע לתצוגה בלבד (קירוב); בשרטוט נכתב רק הקוד
 const RAL_COMMON=[["9016","לבן",'#F1F0EA'],["9010","לבן טהור",'#F4F4ED'],["9005","שחור",'#0A0A0D'],["7016","אנטרציט",'#383E42'],["7021","אפור כהה",'#2E3236'],["9006","כסוף",'#A1A1A0'],["9007","כסוף כהה",'#878581'],["7035","אפור בהיר",'#CBD0CC'],["8017","חום",'#45302B'],["1013","שמנת",'#E3D9C6'],["6005","ירוק",'#0F4336'],["5010","כחול",'#13447C'],["3000","אדום",'#A72920']];
@@ -1812,6 +1832,8 @@ const WZ_STEPS=[
   {t:"פרטי פרויקט",body:wzStepProj,ok:()=>true},
   {t:"הערות נוספות",body:wzStepNotes,ok:()=>true},
   {t:"ייצוא",body:wzStepExport,ok:()=>true}];
+// לשוניות לפי נושא (שיר 24.12: "להוסיף לשוניות לחלון הצף לפי נושאים"): כל לשונית קופצת לצעד הראשון שלה; הנקודות נשארות למעבר בין הצעדים שבתוכה
+const WZ_TABS=[{t:"תיבות",from:0,to:4},{t:"מחיר והובלה",from:5,to:5},{t:"פרטי פרויקט",from:6,to:7},{t:"ייצוא",from:8,to:8}];
 function wzRender(fk){const W=$("wiz");if(!W||!WZ.on)return;
   const a=document.activeElement,inW=a&&W.contains(a)&&a.dataset&&a.dataset.k;fk=fk||(inW?a.dataset.k:"");const pos=inW&&a.selectionStart!=null?a.selectionStart:null;
   if(WZ.only&&!wzGroups().length){wzClose();return}   // התיבה נמחקה (✕ או בטל)
@@ -1822,12 +1844,19 @@ function wzRender(fk){const W=$("wiz");if(!W||!WZ.on)return;
   if(fk){const e=W.querySelector(`[data-k="${fk}"]`);if(e){e.focus();if(pos!=null)try{e.setSelectionRange(pos,pos)}catch(x){}}}}
 // נקודות, הודעת שגיאה וכפתורי הקודם/הבא - נקודה אחת, נקראת גם בלי לבנות מחדש את גוף הצעד (בזמן הקלדת מידה)
 function wzNav(){const W=$("wiz"),S=wzSteps(),st=S[WZ.step],last=WZ.step===S.length-1,ok=st.ok();
+  const T=WZ_TABS.filter(t=>t.from<S.length),tb=W.querySelector(".wz-tabs");tb.style.display=T.length>1?"":"none";
+  tb.innerHTML=T.map(t=>{const to=Math.min(t.to,S.length-1),on=WZ.step>=t.from&&WZ.step<=to,bad=S.slice(t.from,to+1).some(s=>!s.ok());
+    return `<button class="wz-tab${on?" on":""}${bad?" bad":""}" role="tab" aria-selected="${on}" data-go="${t.from}" title="${S.slice(t.from,to+1).map(s=>s.t).join(" · ")}">${t.t}</button>`}).join("");
   W.querySelector(".wz-dots").innerHTML=S.map((s,k)=>`<button class="wz-dot${k===WZ.step?" on":""}${s.ok()?"":" bad"}" data-go="${k}" title="${s.t}"></button>`).join("");
   W.querySelector(".wz-err").textContent=ok?"":st.err||"";
   W.querySelector(".wz-prev").disabled=WZ.step===0;wzMoreUI(W);const nx=W.querySelector(".wz-next");nx.textContent=last?"סיום ✓":"הבא ←";nx.disabled=!ok;W.querySelector(".wz-fin").style.display=last?"none":""}   // בצעד האחרון "הבא" עצמו הוא הסיום
 function wzGo(k){if(k<0||k>=wzSteps().length)return;WZ.step=k;WZ.pend=!WZ.only&&k===0&&!boxGroups().length?Math.max(1,WZ.pend):WZ.pend;wzRender();
   const f=$("wiz").querySelector(".wz-b input");if(f)setTimeout(()=>f.focus(),30)}
-function wzOpen(only){const W=$("wiz");if(!W)return;WZ.on=true;WZ.only=only&&$("box"+only)?only:0;WZ.draft={};WZ.pend=WZ.only||boxGroups().length?0:1;WZ.dimEdit={};WZ.accNote=0;WZ.notesYes=0;WZ.expDone="";WZ.expWarn="";W.style.display="flex";$("wiz_btn")&&$("wiz_btn").classList.add("on");wzGo(0)}
+function wzOpen(only){const W=$("wiz");if(!W)return;WZ.on=true;WZ.only=only&&$("box"+only)?only:0;WZ.draft={};WZ.pend=WZ.only||boxGroups().length?0:1;WZ.dimEdit={};WZ.accNote=0;WZ.notesYes=0;WZ.expDone="";WZ.expWarn="";W.style.display="flex";$("wiz_btn")&&$("wiz_btn").classList.add("on");wzGo(0);wzInView()}
+// החלון נפתח תמיד בתוך המסך (במסך צר הוא יצא ימינה מחוץ למסך כי נפתח 70px משמאל)
+function wzInView(){const W=$("wiz");if(!W||!WZ.on)return;const r=W.getBoundingClientRect();
+  if(r.right>innerWidth-4)W.style.left=Math.max(4,innerWidth-r.width-4)+"px";if(r.left<4)W.style.left="4px";if(r.top<4)W.style.top="4px"}
+addEventListener("resize",()=>wzInView());
 // "+ תיבה נוספת" בתחתית כל צעד (חוץ מהראשון, שבו כבר יש כפתור כזה): אותה פעולה כמו addrow - שורת תיבה חדשה בצעד 1,
 // כדי להקליד את הגודל שלה. משם ממשיכים בצעדים כרגיל, והתיבה החדשה מופיעה בכל צעד (נלווים, סוג, מידות...)
 function wzMoreUI(W){const b=W.querySelector(".wz-more"),room=wzRoom()-WZ.pend;b.style.display=WZ.step===0||WZ.only?"none":"";b.disabled=room<=0;
@@ -1875,12 +1904,12 @@ function wzClick(e){const b=e.target.closest("[data-act]");if(!b||b.disabled)ret
   wzRender()}
 function wzInit(){const W=document.createElement("div");W.id="wiz";W.setAttribute("role","dialog");W.style.display="none";
   W.innerHTML=`<div class="wz-h"><b>AUTO</b><span class="wz-t"></span><span class="wz-n"></span><button class="wz-x" title="סגור (Esc). מה שמילאת נשאר">✕</button></div>
-    <div class="wz-dots"></div><div class="wz-b"></div><div class="wz-err"></div>
+    <div class="wz-tabs" role="tablist"></div><div class="wz-dots"></div><div class="wz-b"></div><div class="wz-err"></div>
     <div class="wz-f"><button class="wz-prev">→ הקודם</button><button class="wz-more" title="מוסיף תיבה חדשה ומחזיר לצעד הראשון כדי להקליד את הגודל שלה">+ תיבה נוספת</button><button class="wz-fin" title="סוגר את האשף עכשיו. כל מה שכבר הוזן נשאר בשרטוט; צעד עם שגיאה נפתח במקום">סיום ✓</button><button class="wz-next">הבא ←</button></div>`;
   document.body.appendChild(W);
   try{const p=JSON.parse(localStorage.getItem(WZ_POS)||"null");if(p&&p.x>=0&&p.y>=0){W.style.left=Math.min(p.x,innerWidth-200)+"px";W.style.top=Math.min(p.y,innerHeight-120)+"px"}}catch(e){}
   W.querySelector(".wz-x").onclick=wzClose;W.querySelector(".wz-prev").onclick=()=>wzGo(WZ.step-1);W.querySelector(".wz-next").onclick=wzNext;W.querySelector(".wz-fin").onclick=wzFinish;W.querySelector(".wz-more").onclick=wzMoreBox;
-  W.querySelector(".wz-dots").onclick=e=>{const d=e.target.closest("[data-go]");if(d)wzGo(+d.dataset.go)};
+  W.querySelector(".wz-dots").onclick=W.querySelector(".wz-tabs").onclick=e=>{const d=e.target.closest("[data-go]");if(d)wzGo(+d.dataset.go)};
   const B=W.querySelector(".wz-b");B.addEventListener("input",wzInput);B.addEventListener("click",wzClick);
   // Esc סוגר גם אחרי לחיצה על כפתור באשף (הציור מחדש מוציא את הפוקוס ל-body), אבל לא כשמקלידים בשדה אחר בדף
   document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!WZ.on)return;const a=document.activeElement;if(!a||a===document.body||W.contains(a)){e.stopPropagation();wzClose()}});
