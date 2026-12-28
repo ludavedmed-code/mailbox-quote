@@ -41,7 +41,7 @@ button{width:100%;padding:11px;font-size:16px;border:0;border-radius:6px;backgro
 svg{width:100%;height:calc(100vh - 88px);display:block}
 .mini{display:grid;gap:2px;direction:ltr}.mini b{font-weight:400;font-size:9px;height:20px;border:1px solid var(--bd);border-radius:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;white-space:nowrap}.mini b.on{background:var(--ac);color:#fff}
 .mini b.accb{position:relative;cursor:move;height:auto;min-height:20px;touch-action:none}.mini b.accb span{pointer-events:none;overflow:hidden;text-overflow:ellipsis}
-.mini .gh{position:absolute;background:#fff;opacity:0;border-radius:2px}.mini b.accb:hover .gh{opacity:.9}
+.mini .gh{position:absolute;background:#fff;opacity:0;border-radius:2px}.mini b.accb:hover .gh{opacity:.9}.mini .ged{position:absolute;bottom:0;left:6px;font-style:normal;font-size:10px;line-height:1;cursor:pointer;opacity:.75;padding:1px}.mini .ged:hover{opacity:1;background:rgba(0,0,0,.25);border-radius:2px}.mini input.gedin{width:100%;height:100%;min-height:18px;margin:0;padding:0 2px;font-size:11px;border:0;border-radius:2px;color:#111;background:#fff;direction:rtl}
 .mini .gh-up{top:1px;left:30%;width:40%;height:3px;cursor:ns-resize}.mini .gh-down{bottom:1px;left:30%;width:40%;height:3px;cursor:ns-resize}
 .mini .gh-left{left:1px;top:20%;height:60%;width:3px;cursor:ew-resize}.mini .gh-right{right:1px;top:20%;height:60%;width:3px;cursor:ew-resize}
 .mini u.gghost{pointer-events:none;border:2px dashed #0af;background:rgba(0,170,255,.25);border-radius:3px;z-index:2}.mini u.gghost.bad{border-color:#f33;background:rgba(255,40,40,.25)}.pb{width:auto!important;padding:5px 8px!important;font-size:12px!important;margin:0!important;background:var(--bg)!important;color:var(--fg)!important;border:1px solid var(--bd)!important}.pb.sel{background:var(--ac)!important;color:#fff!important}
@@ -76,7 +76,7 @@ svg{width:100%;height:calc(100vh - 88px);display:block}
 #wiz .wz-del{width:26px;height:26px;padding:0;font-size:13px;background:transparent;color:#dc2626;border:1px solid var(--bd)}#wiz .wz-del:hover{background:#fee2e2}
 #wiz .wz-add{width:auto;padding:6px 12px;font-size:13px;background:#16a34a}#wiz .wz-add:disabled{background:#9ca3af;cursor:not-allowed}
 #wiz .wz-cnt{margin-top:6px}
-#wiz .wz-grid{display:grid;gap:2px;margin-top:8px;direction:ltr;overflow-x:auto}#wiz .wz-cell{width:auto;min-width:0;height:24px;padding:0 2px;font-size:10px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px;overflow:hidden;white-space:nowrap}#wiz .wz-cell:hover{border-color:#1a56db}#wiz .wz-cell.on{background:#16a34a;color:#fff;border-color:#16a34a}
+#wiz .wz-mg{margin-top:8px;overflow-x:auto}#wiz .wz-mg b{height:24px;font-size:10px}#wiz .wz-mg b.accb{height:auto;min-height:24px}#wiz .wz-grid{display:grid;gap:2px;margin-top:8px;direction:ltr;overflow-x:auto}#wiz .wz-cell{width:auto;min-width:0;height:24px;padding:0 2px;font-size:10px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px;overflow:hidden;white-space:nowrap}#wiz .wz-cell:hover{border-color:#1a56db}#wiz .wz-cell.on{background:#16a34a;color:#fff;border-color:#16a34a}
 #wiz .wz-sub{border-top:1px dashed var(--bd);margin-top:8px;padding-top:6px;font-size:13px}#wiz .wz-small{font-size:12px}
 #wiz .wz-accs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#wiz .stp button:disabled{opacity:.35;cursor:not-allowed}
 #wiz .wz-lab{display:block;font-size:13px;margin:0}#wiz .wz-lab select{margin-top:4px}#wiz .wz-info{color:#1a56db;opacity:1;font-weight:700}#wiz .wz-dinfo{opacity:1}#wiz .wz-pb{white-space:pre-line;opacity:.85}#wiz label.wz-pf{margin-top:6px}#wiz .wz-go{display:block;width:100%;margin:8px 0 4px;padding:10px;font-size:15px;font-weight:700;background:#1a56db}#wiz .wz-go:hover{background:#1e40af}
@@ -297,7 +297,7 @@ const nzf=x=>{const n=parseFloat(x);return isNaN(n)?0:n};
 const SLOT={price:[61,96],phone:[274,369],date:[-35.7,27.9],contact:[-35.4,23],email:[228.6,369],hp:[228.6,369],cust:[273.5,366],inst:[15,54],proj:[279,418],qty:[139,238],mount:[42,134],ral:[-85,-52]},SLOT_PAD=1.5;
 // רוחב טקסט בפונט ה-SHX (כמו שהתצוגה מציירת אותו). TECHNO1 מימין לשמאל: נקודת ההכנסה בקצה הימני; romans: בקצה השמאלי
 // גובה כיתוב נלווה שנכנס ב-90% מרוחב התא (אותה מדידת SHX כמו ב-DXF). "אשפתון"/"ד.חוזר" יצאו מהתא (שיר 2026-12-19)
-const accFitH=(q,h,cellW)=>{const w=textW("TECHNO1",rawOf("TECHNO1",q),h),max=cellW*0.9;return w&&w>max?h*max/w:h};
+const accFitH=(q,h,cellW,st="TECHNO1")=>{const w=textW(st,rawOf(st,q),h),max=cellW*0.9;return w&&w>max?h*max/w:h};
 const textW=(st,raw,h)=>{const F=SHX[st];if(!F)return null;let w=0;for(const ch of raw){const g=F.g[cp1255(ch)];w+=g?g[0]:12}return w*h/F.cap*SHX_W};
 /* תווית של שדה מילוי: הקצה השמאלי שלה (כולל הגדלת "גודל טקסט" בבלוק העליון והרוחב ב-CAD). ערך שורה אחת חייב להסתיים לפני הנקודה הזאת */
 const LABEL_OF={cust:"לכבוד:",phone:"טל':",email:"אימייל:",hp:"ח.פ:",contact:"איש קשר:",date:"תאריך:",price:"מחיר :",inst:"הובלה והתקנה :"};
@@ -670,11 +670,12 @@ function drawOption(E,o,s,TS){
       if(!am0.first)continue;   // כיתוב אחד לתא ממוזג, במרכזו
       pushAcc(b,a,am0.w,am0.h,[am0.t]);
       cx+=(am0.w-1)*PITCHX*s/2;cy-=(am0.h-1)*PH*s/2;
-      const q=am0.t,h1=accFitH(q,ha*(q.length>6?0.85:1),((am0.w-1)*PITCHX+CELLW)*s);T("BLH-3","TECHNO1",h1,cx,cy,4,0,q,rawOf("TECHNO1",q));
+      const q=am0.txt||am0.t,st=heb(q)||!am0.txt?"TECHNO1":"romans",h1=accFitH(q,ha*(q.length>6?0.85:1),((am0.w-1)*PITCHX+CELLW)*s,st);T("BLH-3",st,h1,cx,cy,4,0,q,rawOf(st,q));   // txt = כיתוב משלו (✎)
     }else if(ql&&ql.length){
       pushAcc(b,a,1,1,ql.slice());
-      const h1=ha*(ql.some(q=>q.length>6)?0.85:1);
-      if(ql.length===1)T("BLH-3","TECHNO1",accFitH(ql[0],h1,CELLW*s),cx,cy,4,0,ql[0],rawOf("TECHNO1",ql[0]));
+      const h1=ha*(ql.some(q=>q.length>6)?0.85:1),own=ql.length===1&&o.lab._m&&o.lab._m[b+","+a]&&o.lab._m[b+","+a].txt;
+      if(own){const st=heb(own)?"TECHNO1":"romans";T("BLH-3",st,accFitH(own,ha*(own.length>6?0.85:1),CELLW*s,st),cx,cy,4,0,own,rawOf(st,own))}   // כיתוב משלו לתא בודד (✎)
+      else if(ql.length===1)T("BLH-3","TECHNO1",accFitH(ql[0],h1,CELLW*s),cx,cy,4,0,ql[0],rawOf("TECHNO1",ql[0]));
       else{const h2=h1*0.65;ql.forEach((q,qi)=>T("BLH-3","TECHNO1",accFitH(q,h2,CELLW*s),cx,cy+(qi-(ql.length-1)/2)*h2*1.3,4,0,q,rawOf("TECHNO1",q)))}
     }else{T(f.detail?"BLH2":"BLH-3","romans",th*(f.detail?.75:1),f.detail?cx-CELLW*s*0.24:cx,f.detail?cy-5*s:cy,4,0,""+n,""+n);n++}
   }
@@ -1093,21 +1094,31 @@ document.addEventListener("pointerup",()=>{const d=pdrag;if(!d)return;pdrag=null
   for(let b=q.b;b<q.b+q.h;b++)for(let a=q.a;a<q.a+q.w;a++){if(same)delete L[b+","+a];else L[b+","+a]=[tool]}
   accChanged(q.i)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pdrag){pdrag=null;accPanelGhost()}});
-function renderGrids(){BX.forEach(i=>{const{c,r}=gridDims(i),g=$("g"+i);if(!g||!g.style)return;
-  g.style.gridTemplateColumns=`repeat(${c},1fr)`;g.innerHTML="";
+/* גריד נלווים אחד לפאנל ולעורך הצף (שיר 2026-12-28: "בעורך הצף וגם ברגיל ... לגרור את הנלווה לתאים נוספים ולאחד תאים"): אותה פונקציה, אותם כללים.
+   num = מספרי התאים בתאים הריקים (בעורך הצף, כמו קודם) */
+function renderGrids(){BX.forEach(i=>{const g=$("g"+i);if(!g||!g.style)return;fillGrid(i,g);renderAcc(i)});renderAccAll();wzGridsSync()}
+function fillGrid(i,g,num){const{c,r}=gridDims(i);
+  g.style.gridTemplateColumns=`repeat(${c},${num?"minmax(24px,1fr)":"1fr"})`;g.innerHTML="";let cn=parseInt($("s"+i).value)||1;
   // נלווה = בלוק אחד בגריד (תא ממוזג תופס כמה משבצות), עם 4 ידיות להרחבה; תא ריק = משבצת לצביעה (accPanelBlocks / accPanelDown)
   // סדר הרכיבים = סדר התאים (נלווה במקום התא השמאלי-העליון שלו), כמו לפני השינוי
   const blocks=accPanelBlocks(i),cover={},at={};blocks.forEach((q,n)=>{at[q.b+","+q.a]=n;for(let b=q.b;b<q.b+q.h;b++)for(let a=q.a;a<q.a+q.w;a++)cover[b+","+a]=1});
   const addBlock=(q,n)=>{const e=document.createElement("b");e.className="on accb";e.style.gridRow=`${q.b+1} / span ${q.h}`;e.style.gridColumn=`${q.a+1} / span ${q.w}`;
     e.dataset.bn=n;e.title=`${q.types.join(" + ")} - גרור למקום אחר, משוך קצה כדי להרחיב (התאים מתאחדים), לחיצה = הסרה`;
-    e.innerHTML=`<span>${escx(q.txt||q.types.join("/"))}</span>`+["up","down","left","right"].map(d=>`<i class="gh gh-${d}" data-dir="${d}"></i>`).join("");
-    e.onpointerdown=ev=>accPanelDown(ev,i,q,g);g.appendChild(e)};
+    e.innerHTML=`<span>${escx(q.txt||q.types.join("/"))}</span>`+["up","down","left","right"].map(d=>`<i class="gh gh-${d}" data-dir="${d}"></i>`).join("")+(q.types.length===1?`<i class="ged" title="עריכת הכיתוב בתוך הנלווה">✎</i>`:"");
+    e.onpointerdown=ev=>{if(ev.target.closest(".ged")){ev.preventDefault();ev.stopPropagation();accEditTxt(e,q);return}accPanelDown(ev,i,q,g)};g.appendChild(e)};
   for(let b=0;b<r;b++)for(let a=0;a<c;a++){const k=b+","+a;if(k in at)addBlock(blocks[at[k]],at[k]);if(cover[k])continue;const e=document.createElement("b");
-    e.style.gridRow=String(b+1);e.style.gridColumn=String(a+1);e.dataset.cell=k;
+    e.style.gridRow=String(b+1);e.style.gridColumn=String(a+1);e.dataset.cell=k;if(num){e.textContent=cn;e.title="תא "+cn+": לחיצה שמה כאן "+tool}cn++;
     e.onpointerdown=ev=>{ev.preventDefault();try{e.releasePointerCapture(ev.pointerId)}catch(x){}paint={i,mode:"add"};paintCell(i,k,e,"add")};
     e.onpointerenter=()=>{if(paint&&paint.i===i&&!lab[i][k])paintCell(i,k,e,paint.mode)};
-    g.appendChild(e)}
-  renderAcc(i)});renderAccAll()}
+    g.appendChild(e)}}
+/* כיתוב משלו לנלווה (שיר 2026-12-28: "צריך אפשרות לערוך את הכתב בתוך הנלווה"): נשמר ב-lab._m["b,a"].txt (תא בודד או ממוזג), מוצג בגריד ובשרטוט/DXF במקום שם הסוג. ריק = חוזר לשם הסוג */
+function accSetTxt(i,b,a,txt){const L=lab[i];if(!L)return;txt=String(txt||"").replace(/\s+/g," ").trim().slice(0,40);const k=b+","+a,M=L._m||(L._m={}),m=M[k];
+  if(m){if(txt)m.txt=txt;else delete m.txt}else if(txt)M[k]={w:1,h:1,txt};else return;
+  histNow();accChanged(i)}
+function accEditTxt(el,q){if(el.querySelector("input"))return;const sp=el.querySelector("span"),inp=document.createElement("input");inp.className="gedin";inp.value=q.txt||"";inp.placeholder=q.types[0];inp.maxLength=40;
+  sp.style.display="none";el.appendChild(inp);inp.focus();inp.select();let done=false;
+  const fin=ok=>{if(done)return;done=true;const v=inp.value;inp.remove();sp.style.display="";if(ok&&v.trim()!==(q.txt||""))accSetTxt(q.i,q.b,q.a,v)};
+  inp.onpointerdown=ev=>ev.stopPropagation();inp.onkeydown=ev=>{ev.stopPropagation();if(ev.key==="Enter"){ev.preventDefault();fin(true)}else if(ev.key==="Escape"){ev.preventDefault();fin(false)}};inp.onblur=()=>fin(true)}
 // נלווים לכל התיבות בגיליון ביחד: + / − לכל סוג פועל על כל התיבה (בלי לדרוס את שאר הנלווים של כל תיבה, גם כשהסימון "זהים בכל האופציות" כבוי)
 function allBoxes(fn){const keep=$("acc_all").checked;$("acc_all").checked=false;try{BX.forEach(fn)}finally{$("acc_all").checked=keep}renderGrids();refresh()}
 function renderAccAll(){const w=$("acc_global");if(!w||!w.style)return;w.innerHTML="";
@@ -1168,7 +1179,7 @@ function setSide(h){sideHidden=h;document.querySelector(".panel").style.display=
 (function(){const bar=$("secbar");SECS.forEach(([id,t])=>{const b=document.createElement("button");b.dataset.s=id;b.textContent=t;b.onclick=()=>{if(sideHidden)setSide(false);showSec(id)};bar.appendChild(b)});
   const ab=document.createElement("button");ab.id="bar_add";ab.textContent="＋ תיבה חדשה";ab.title="הוספת תיבה חדשה לגיליון";ab.onclick=()=>{const i=newBox();if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ab);
   const ap=document.createElement("button");ap.id="bar_phone";ap.textContent="＋ תיבת טלפונים";ap.title="הוספת תיבה לטלפונים סלולריים";ap.onclick=()=>{const i=newBox({c:2,r:5,mt:"phone"});if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ap);
-  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 28.12.26 - ח.פ, הסתרת שם, טקסט ארוך, עמודים: גובה אחד, מרחק מהקצה, מידה ברצף";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
+  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 28.12.26 - ח.פ, הסתרת שם, טקסט ארוך, נלווים: גרירה ואיחוד בעורך הצף, עריכת כיתוב";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
   const h=document.createElement("button");h.id="sec_hide";h.className="hide";h.onclick=()=>setSide(!sideHidden);bar.appendChild(h);
   let st=null;try{st=JSON.parse(localStorage.getItem("bl_sec")||"null")}catch(e){}
   setSide(!!(st&&st.h))})();
@@ -1735,16 +1746,13 @@ const wzAccN=(i,t)=>accList(i).filter(x=>x.ok&&x.t===t).length;
 const wzSep=g=>$("as"+g.id).value==="1";
 function wzAccDone(i){const g=groupOf(i);if(g&&!wzSep(g))syncGroup(i);renderGrids();refresh()}
 function wzAcc(i,type,d){if(d>0)addAcc(i,type);else dropAcc(i,type);wzAccDone(i)}
-function wzCell(i,k){const cur=lab[i][k]||[];if(cur.length===1&&cur[0]===tool)delete lab[i][k];else lab[i][k]=[tool];wzAccDone(i)}
-function wzGrid(i){const{c,r}=gridDims(i);let n=parseInt($("s"+i).value)||1,h=`<div class="wz-grid" style="grid-template-columns:repeat(${c},minmax(24px,1fr))">`;
-  for(let b=0;b<r;b++)for(let a=0;a<c;a++){const k=b+","+a,q=lab[i][k]||[];
-    if(q.length)h+=`<button class="wz-cell on" data-act="cell" data-i="${i}" data-cell="${k}" title="${q.join("/")} - לחיצה מסירה">${q.join("/")}</button>`;
-    else{h+=`<button class="wz-cell" data-act="cell" data-i="${i}" data-cell="${k}" title="תא ${n}: לחיצה שמה כאן ${tool}">${n}</button>`;n++}}
-  return h+`</div>`}
+function wzGrid(i){return `<div class="mini wz-mg" data-wzg="${i}"></div>`}   // מתמלא ב-wzGridsSync = fillGrid, אותו גריד כמו בפאנל
+function wzGridsSync(){const W=$("wiz");if(!W||!WZ.on)return;W.querySelectorAll("[data-wzg]").forEach(el=>{const i=+el.dataset.wzg;if($("box"+i))fillGrid(i,el,true)});
+  W.querySelectorAll('.wz-accs [data-act="accm"]').forEach(b=>{const i=+b.dataset.i,t=PAL[+b.dataset.ti];if(!$("box"+i)||!t)return;const n=wzAccN(i,t);b.nextElementSibling.textContent=n;b.disabled=!n})}   // אחרי גרירה בגריד: גם המספרים ליד + / −
 function wzAccBox(i){const{c,r}=gridDims(i),full=accList(i).filter(x=>x.ok).length>=c*r;
   return `<div class="wz-accs">`+PAL.map((t,ti)=>{const n=wzAccN(i,t);return `<div class="stp"><span>${t}</span><button data-act="accm" data-i="${i}" data-ti="${ti}" title="הסר ${t}"${n?"":" disabled"}>−</button><b>${n}</b><button data-act="accp" data-i="${i}" data-ti="${ti}" title="הוסף ${t} בתא הפנוי האחרון"${full?" disabled":""}>+</button></div>`}).join("")+`</div>`+wzGrid(i)}
 function wzStepAcc(){const G=wzGroups();
-  let h=`<p class="wz-p">נלווים: כפתורי + / − מוסיפים בתאים האחרונים. כדי לשים נלווה בתא מסוים: בחר סוג ולחץ על התא בגריד (לחיצה נוספת מסירה). אין נלווים? לחץ "הבא".</p>`+
+  let h=`<p class="wz-p">נלווים: כפתורי + / − מוסיפים בתאים האחרונים. בגריד: בחר סוג ולחץ על תא (לחיצה על נלווה מסירה), גרור נלווה למקום אחר, משוך את הקצה שלו לתאים הסמוכים כדי לאחד תאים, ו-✎ לעריכת הכיתוב. אין נלווים? לחץ "הבא".</p>`+
     `<div class="wz-row"><b class="wz-small">סוג לסימון בגריד:</b><div class="wz-chips">${PAL.map((t,ti)=>`<button class="wz-chip${t===tool?" on":""}" data-act="tool" data-ti="${ti}">${t}</button>`).join("")}</div></div>`;
   G.forEach(g=>{const sep=wzSep(g);
     h+=`<div class="wz-row"><div class="wz-rh"><b>${wzGTitle(g)}</b></div>`+
@@ -1788,7 +1796,6 @@ function wzInput2(e,f,key){const el=e.target,v=wzInt(el.value);
   return false}
 function wzClick2(a,b){
   if(a==="accp"||a==="accm"){const i=+b.dataset.i,t=PAL[+b.dataset.ti];if($("box"+i)&&t)wzAcc(i,t,a==="accp"?1:-1);return true}
-  if(a==="cell"){const i=+b.dataset.i;if($("box"+i)&&lab[i])wzCell(i,b.dataset.cell);return true}
   if(a==="tool"){const t=PAL[+b.dataset.ti];if(t){tool=t;renderPal()}return true}
   if(a==="asame"||a==="asep"){const g=groupOf(+b.dataset.g);if(g){$("as"+g.id).value=a==="asep"?"1":"";if(a==="asame")syncGroup(g.id);renderGrids();refresh()}return true}
   if(a==="dstd"){const i=+b.dataset.i;dirty["w"+i]=0;dirty["h"+i]=0;$("d"+i).value="";delete WZ.dimEdit[i];refresh();return true}
@@ -1895,7 +1902,7 @@ function wzRender(fk){const W=$("wiz");if(!W||!WZ.on)return;
   const S=wzSteps(),st=S[WZ.step],last=WZ.step===S.length-1;
   W.querySelector(".wz-h b").textContent=WZ.only?boxTitle(wzGroups()[0].id):"AUTO";
   W.querySelector(".wz-t").textContent=st.t;W.querySelector(".wz-n").textContent=(WZ.step+1)+" מתוך "+S.length;
-  W.querySelector(".wz-b").innerHTML=st.body();wzNav();
+  W.querySelector(".wz-b").innerHTML=st.body();wzGridsSync();wzNav();
   if(fk){const e=W.querySelector(`[data-k="${fk}"]`);if(e){e.focus();if(pos!=null)try{e.setSelectionRange(pos,pos)}catch(x){}}}}
 // נקודות, הודעת שגיאה וכפתורי הקודם/הבא - נקודה אחת, נקראת גם בלי לבנות מחדש את גוף הצעד (בזמן הקלדת מידה)
 function wzNav(){const W=$("wiz"),S=wzSteps(),st=S[WZ.step],last=WZ.step===S.length-1,ok=st.ok();
