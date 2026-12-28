@@ -95,7 +95,7 @@ svg{width:100%;height:calc(100vh - 88px);display:block}
 .vtop #vfull[aria-pressed="true"]{background:#dc2626;border-color:#dc2626}.vtop #vfields[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
 body.vfull{overflow:hidden}
 body.vfull .view{position:fixed;inset:0;z-index:30;border-radius:0;border:0;min-width:0}
-body.vfull.vpanel .view{right:360px}
+body.vfull.vpanel .view{right:var(--pw,360px)}   /* אותו רוחב כמו התפריט (שאפשר לגרור) - אחרת נפתח רווח בין השרטוט לתפריט */
 body.vfull .view>svg{height:100vh}
 body.vfull.vpanel .panel{position:fixed;top:0;bottom:0;right:0;width:var(--pw,360px);overflow-y:auto;overscroll-behavior:contain;z-index:31;background:var(--bg);padding:8px;box-sizing:border-box;box-shadow:0 0 24px rgba(0,0,0,.35)}
 body.vfull #instpick,body.vfull #flipbtn{z-index:35}
@@ -167,10 +167,10 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <label style="margin-top:8px">סוג עמוד (כמו בקובץ הדוגמה)</label><select id="post_t"><option value="A">עמוד 208 - לבן (כמו 800 בדוגמה)</option><option value="B">עמוד 148 - לבן (כמו 700 בדוגמה)</option><option value="D">עמוד 168 - צהוב (כמו 1000 בדוגמה)</option><option value="E">עמוד עם בסיס עגול (כמו 887 בדוגמה)</option></select>
 <label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input id="post_dim" type="checkbox" checked style="width:auto"> הצג מידת גובה לכל עמוד</label>
 <small>לחיצה על כפתור כאן קובעת את סוג ההתקנה לכל התיבות. בכל תיבה (למטה) אפשר לשנות סוג התקנה בנפרד.</small></div><div class="card" data-sec="details"><h2>פרטי הצעה</h2>
-<div class="r"><div><label>תאריך</label><input id="date"></div><div><label>טלפון</label><input id="phone"></div></div>
+<div class="r"><div><label>תאריך</label><input id="date"></div><div><label style="display:flex;gap:6px;align-items:center">טלפון <span style="flex:1"></span><input id="phone_on" type="checkbox" checked style="width:auto;margin:0" title="הצג בשרטוט"> הצג</label><input id="phone"></div></div>
 <label>לכבוד</label><input id="cust">
 <label>איש קשר</label><input id="contact">
-<label>אימייל</label><input id="email" dir="ltr">
+<label style="display:flex;gap:6px;align-items:center">אימייל <span style="flex:1"></span><input id="email_on" type="checkbox" checked style="width:auto;margin:0"> הצג בשרטוט</label><input id="email" dir="ltr">
 <label style="display:flex;gap:6px;align-items:center">ח.פ <span style="flex:1"></span><input id="hp_on" type="checkbox" checked style="width:auto;margin:0"> הצג בשרטוט</label><input id="hp" dir="ltr">
 <label>אתר / שם פרויקט</label><input id="proj">
 <div class="r"><div><label>מחיר (ש"ח + מע"מ)</label><input id="price"></div><div><label>הובלה והתקנה</label><input id="inst"></div></div>
@@ -308,10 +308,13 @@ const FROWS={R:["cust","phone","email","hp"],L:["date","contact"]},ROW_GAP=2,SLO
 /* ערך ארוך (שיר 2026-12-16: "לא רואים מה מקלידים"): לפני שמקטינים, כל הקווים של אותה עמודה מתחילים שמאלה יותר - רק כמה שצריך לערך הארוך בעמודה -
    אל השטח הפנוי: העמודה הימנית עד ROW_FREE אחרי התוויות של העמודה השמאלית, השמאלית עד שולי הדף. כל העמודה זזה יחד, כך שהשורות נשארות באותו אורך */
 const ROW_FREE=8;
-function rowLayout(){const TS=parseFloat($("tsz").value)||1,out={},cols={};
-  for(const side in FROWS){const rs=[];
-    FROWS[side].forEach(k=>{if(k==="hp"&&!hpOn())return;const t=ST.T.find(t=>!t[12]&&rawOf(t[1],t[10]).trim()===LABEL_OF[k]);if(!t)return;const s0=SLOT0[k];
+let ROWHID=new Set();   // אובייקטי תבנית (תווית/קו) של שורות כבויות - לא מצוירים
+function rowLayout(){const TS=parseFloat($("tsz").value)||1,out={},cols={},ys={};ROWHID=new Set();
+  for(const side in FROWS){const rs=[];ys[side]=[];
+    FROWS[side].forEach(k=>{const t=ST.T.find(t=>!t[12]&&rawOf(t[1],t[10]).trim()===LABEL_OF[k]);if(!t)return;const s0=SLOT0[k];
       const ln=ST.L.find(l=>Math.abs(l[2]-l[4])<.01&&Math.abs(t[4]-l[2])<4&&Math.min(l[1],l[3])<s0[1]&&Math.max(l[1],l[3])>s0[0]);
+      if(ln)ys[side].push(ln[2]);
+      if(!rowOn(k)){ROWHID.add(t);if(ln)ROWHID.add(ln);return}
       const vt=ST.T.find(t=>t[12]===k),val=String(($(k)&&$(k).value)||"").trim(),vh=vt?vt[2]*TS*((tpos[k]&&tpos[k].sz)||1):0;   // הערך בגודל מלא: אותו גובה כמו ב-build/fitField
       rs.push({k,t,w:textW(t[1],t[10],t[2]*TS)||0,ln,vw:vt&&val?(textW(vt[1],rawOf(vt[1],val),vh)||0):0})});
     if(rs.length)cols[side]=rs}
@@ -319,9 +322,9 @@ function rowLayout(){const TS=parseFloat($("tsz").value)||1,out={},cols={};
   for(const side in cols){const rs=cols[side],colon=colonOf(rs),r=colon-ROW_GAP,l0=Math.min(...rs.map(o=>SLOT0[o.k][0]));
     const o=side==="R"&&cols.L?cols.L:null,stop=o?colonOf(o)+Math.max(...o.map(x=>x.w))+ROW_FREE:PG.x0+4;   // ימנית: אחרי הקצה הימני של התוויות השמאליות; שמאלית: שולי הדף
     const need=Math.max(...rs.map(o=>o.vw))+2*SLOT_PAD+.5,l=r-l0>=need?l0:Math.max(Math.min(stop,l0),r-need);
-    rs.forEach(o=>{const s0=SLOT0[o.k];out[o.k]={colon,labX:colon+o.w,lab:o.t,ln:o.ln,slot:[l,r],dl:l-s0[0],dr:r-s0[1],dc:(l+r)/2-(s0[0]+s0[1])/2}})}
+    rs.forEach((o,n)=>{const s0=SLOT0[o.k],dy=o.ln&&ys[side][n]!=null?ys[side][n]-o.ln[2]:0;out[o.k]={colon,labX:colon+o.w,lab:o.t,ln:o.ln,slot:[l,r],dl:l-s0[0],dr:r-s0[1],dc:(l+r)/2-(s0[0]+s0[1])/2,dy}})}   // dy: השורה עולה למקום של שורה כבויה שמעליה
   return out}
-function applyRows(){YMAX=hpOn()?445:462;PG.y1=hpOn()?451:468;ROWL=rowLayout();for(const k in SLOT0)SLOT[k]=SLOT0[k].slice();for(const k in SLOTC0)SLOTC[k]=SLOTC0[k];
+function applyRows(){ROWL=rowLayout();const n4=FROWS.R.filter(k=>rowOn(k)).length>=4;YMAX=n4?445:462;PG.y1=n4?451:468;for(const k in SLOT0)SLOT[k]=SLOT0[k].slice();for(const k in SLOTC0)SLOTC[k]=SLOTC0[k];
   for(const k in ROWL){SLOT[k]=ROWL[k].slot.slice();SLOTC[k]=(ROWL[k].slot[0]+ROWL[k].slot[1])/2}}
 /* הזזת ערך בשורה: romans מעוגן משמאל זז עם תחילת הקו, TECHNO1 (נקודת הכנסה בקצה הימני) עם סוף הקו, ממורכז עם המרכז */
 const rowDx=(k,st,j)=>{const r=ROWL[k];if(!r)return 0;return j===1||j===4?r.dc:st==="TECHNO1"?r.dr:r.dl};
@@ -359,7 +362,7 @@ const shx=s=>s.replace(/[A-Za-z\d%][A-Za-z\d%.,:\/@_-]*/g,m=>[...m].reverse().jo
 const rawOf=(st,s)=>st=="TECHNO1"?(heb(s)?shx(s):[...s].reverse().join("")):s;
 /* שורת "ח.פ" מתחת ל"אימייל" (שיר 2026-12-28: "צריך להוסיף שדה מתחת לאימייל: ח.פ"). נוספת לתבנית עצמה (תווית, ערך וקו מילוי בשורה אחת מתחת לאימייל),
    כך שכל המנגנון של שורות הבלוק העליון (rowLayout, fitField, לחיצה לעריכה, DXF) חל עליה בלי קוד נפרד */
-const HP={lab:null,val:null,ln:null},hpOn=()=>!$("hp_on")||$("hp_on").checked;   // hp_on: שורת ח.פ בשרטוט (תווית, קו וערך) - אפשר לכבות (המשתמשת 2026-12-28)
+const HP={lab:null,val:null,ln:null},ROW_TOG=["phone","email","hp"],rowOn=k=>{const e=ROW_TOG.includes(k)&&$(k+"_on");return !e||e.checked},hpOn=()=>rowOn("hp");   /* <k>_on: "הצג בשרטוט" לשורות טל' / אימייל / ח.פ (המשתמשת 2026-12-28). שורה כבויה לא מצוירת והשורות שמתחתיה עולות למקומה */
 (()=>{const HP_DY=16.611,f=(a,b)=>ST.T.find(t=>b?t[12]===b:!t[12]&&rawOf(t[1],t[10]).trim()===a),lab=f("אימייל:"),val=f(null,"email"),ln=ST.L.find(l=>l[0]==="BLH2"&&Math.abs(l[2]-470.758)<.01&&Math.abs(l[4]-470.758)<.01);
   if(!lab||!val||!ln||ST.T.some(t=>t[12]==="hp"))return;
   const L=lab.slice();L[4]-=HP_DY;L[6]-=HP_DY;L[10]=rawOf("TECHNO1","ח.פ:");ST.T.push(L);HP.lab=L;
@@ -500,8 +503,8 @@ function build(){
   const L=(ly,a,b,c,d)=>E.L.push({ly,a,b,c,d});
   const T=(...a)=>addT(E,...a);
   applyRows();const rowLn=new Set(Object.values(ROWL).map(r=>r.ln).filter(Boolean));   // שורות הבלוק העליון: הקווים המקוריים מוחלפים בקווים המסודרים
-  Object.values(ROWL).forEach(r=>{if(r.ln)L(r.ln[0],r.slot[0],r.ln[2],r.slot[1],r.ln[2])});
-  ST.L.forEach(l=>{if(rowLn.has(l))return;if(l===HP.ln&&!hpOn())return;if(l[0]===PRICE_LINE[0]&&Math.abs(l[1]-PRICE_LINE[1])<.1&&Math.abs(l[3]-PRICE_LINE[2])<.1&&Math.abs(l[2]-PRICE_LINE[3])<.1&&Math.abs(l[4]-PRICE_LINE[3])<.1)return;   // שיר 2026-12-26: "להוריד את הקו הירוק מתחת למחיר"
+  Object.values(ROWL).forEach(r=>{if(r.ln)L(r.ln[0],r.slot[0],r.ln[2]+r.dy,r.slot[1],r.ln[2]+r.dy)});
+  ST.L.forEach(l=>{if(rowLn.has(l)||ROWHID.has(l))return;if(l[0]===PRICE_LINE[0]&&Math.abs(l[1]-PRICE_LINE[1])<.1&&Math.abs(l[3]-PRICE_LINE[2])<.1&&Math.abs(l[2]-PRICE_LINE[3])<.1&&Math.abs(l[4]-PRICE_LINE[3])<.1)return;   // שיר 2026-12-26: "להוריד את הקו הירוק מתחת למחיר"
   if(l[2]===l[4]&&Math.abs(Math.min(l[1],l[3])-INST_LINE[0])<.1&&Math.abs(Math.max(l[1],l[3])-INST_LINE[1])<.1&&Math.abs(l[2]-INST_LINE[2])<.1)return;L(l[0],l[1],l[2],l[3],l[4])});
   ST.A.forEach(a=>E.A.push({ly:a[0],x:a[1],y:a[2],r:a[3],a1:a[4],a2:a[5]}));
   ST.C.forEach(c=>E.C.push({ly:c[0],x:c[1],y:c[2],r:c[3]}));
@@ -540,18 +543,18 @@ function build(){
   const cells=opts.reduce((a,o)=>a+(o.cnt?o.c*o.r*o.q:0),0);   // כמות תיבות זהות מכפילה
   // סופרים רק תאים מיוחדים שעדיין בתוך הגריד (אחרי הקטנת עמודות/שורות נשארים מפתחות ישנים)
   const nacc=opts.reduce((a,o)=>a+(!o.cnt?0:o.q*accKeys(o.lab).filter(k=>{const[b,c]=k.split(",").map(Number);return b<o.r&&c<o.c}).length),0);
-  const val={date:v("date"),phone:v("phone"),cust:v("cust"),contact:v("contact"),email:v("email"),hp:hpOn()?v("hp"):"",proj:v("proj"),
+  const val={date:v("date"),phone:rowOn("phone")?v("phone"):"",cust:v("cust"),contact:v("contact"),email:rowOn("email")?v("email"):"",hp:hpOn()?v("hp"):"",proj:v("proj"),
     price:v("price"),inst:instMode()==="price"?v("inst"):INST_TXT[instMode()],mount:[...new Set(opts.map(o=>o.m.mount))].join(" / ")||(BX.length?mnt.mount:""),ral:v("ral"),qty:v("qty")||(!BX.length?"":(cells-nacc)+" תאים"+(nacc?("+ "+nacc+" נלווים"):""))};
   // טקסט שמגדילים לפי "גודל טקסט": כל מה שבגוף הדף. לא נוגעים בכותרת העליונה, בחותמות ובטבלת האישורים (צפופים).
   const grow=t=>t[4]>400&&t[4]<520&&t[0]!=="BLH-TXT1-5"&&t[2]<9;   // גודל הטקסט הכללי חל רק על בלוק הפרטים העליון (לכבוד, טל', תאריך...). טבלת התחתית (מחיר, הובלה, מקום תיבות, הערות) נשארת בגודל התבנית של שיר - בגודל 125% היא גלשה ונכנסה אחת בתוך השנייה ב-CAD
   const im=instMode();
-  ST.T.forEach(t=>{if(t===HP.lab&&!hpOn())return;let s2=t[10],raw=t[10];
+  ST.T.forEach(t=>{if(ROWHID.has(t))return;let s2=t[10],raw=t[10];
     if(im!=="price"&&!t[12]&&((Math.abs(t[3]-INST_UNIT[0])<.01&&Math.abs(t[4]-INST_UNIT[1])<.01)||(Math.abs(t[3]-INST_LABEL[0])<.01&&Math.abs(t[4]-INST_LABEL[1])<.01)))return;   // היחידה "ש"ח + מע"מ" והתווית "הובלה והתקנה :" לא מוצגות כשהשדה הוא טקסט
     const rl=!t[12]&&Object.values(ROWL).find(r=>r.lab===t),rdx=t[12]?rowDx(t[12],t[1],t[7]):0;   // תווית בשורות העליונות: קצה ימני בטור הנקודתיים; ערך: זז עם הקו שלו
     const txt=im!=="price"&&t[12]==="inst",st=txt?"TECHNO1":t[1],X0=txt?INST_X:rl?rl.labX:t[3]+rdx,X5=txt?INST_X:rl?rl.labX:t[5]+rdx;
     if(t[12]){if(!(t[12] in val))return;const n=val[t[12]];if(n==='')return;s2=n;raw=rawOf(st,n);}
     else s2=rawOf(t[1],s2);  // טקסט התבנית שמור כבר הפוך (raw); לתצוגה מחזירים לסדר רגיל
-    const p=placeText(t[12],X0,t[4],X5,t[6],t[7]),hh=txt?INST_H:t[2]*(grow(t)?TS:1),ax=t[12]?alignedX(t[12],st,raw,hh):null,px=ax!=null?ax+tpos[t[12]].dx:p.x;
+    const ry=rl?rl.dy:t[12]&&ROWL[t[12]]?ROWL[t[12]].dy:0,p=placeText(t[12],X0,t[4]+ry,X5,t[6]+ry,t[7]),hh=txt?INST_H:t[2]*(grow(t)?TS:1),ax=t[12]?alignedX(t[12],st,raw,hh):null,px=ax!=null?ax+tpos[t[12]].dx:p.x;
     const rAnc=t[12]&&st==="TECHNO1"&&ax==null&&!(tpos[t[12]]&&tpos[t[12]].center)?X0:null,ft=t[12]?fitField(t[12],st,s2,hh,rAnc):null,L=ft?ft.lines:[s2],h1=ft?hh*ft.f:hh,_sm=ft&&ft.f<FIT_WARN?((E.small||(E.small={}))[t[12]]=ft.f):0,lh=h1*((t[12]&&tpos[t[12]]&&tpos[t[12]].sz)||1)*1.3;
     L.forEach((ln,li)=>{const dy=(WRAP_DOWN[t[12]]?0:(L.length-1)/2*lh)-li*lh,rw=ft?rawOf(st,ln):raw,ax1=ft?alignedX(t[12],st,rw,h1):ax,px0=ft?(ax1!=null?ax1+tpos[t[12]].dx:p.x):px,lim=t[12]&&st==="TECHNO1"&&ax1==null&&!(tpos[t[12]]&&tpos[t[12]].center)?labelLeft(t[12]):null,dxk=(tpos[t[12]]&&tpos[t[12]].dx)||0,px1=lim==null?px0:px0+Math.min(0,lim-SLOT_PAD-(px0-dxk));   // ערך TECHNO1 (מעוגן בקצה הימני) לא נכנס מתחת לתווית שלידו; כמה שורות: ממורכזות סביב השורה המקורית
       T(t[0],st,h1,px1,p.y+dy,ax1!=null?0:p.j,t[8],ln,rw,t[11],t[9],t[12]);const e=E.T[E.T.length-1];e.ax=ax1!=null?px1:p.ax;e.ay=p.ay+dy;
@@ -757,7 +760,7 @@ function sheetMarkup(E,print,passive){
 }
 // כל שדות המילוי: מהתבנית (שורות ST עם מפתח) + השדות הנוספים (XF). מיקום אחרי יישור/הסטה של המשתמש.
 function fieldSlots(){const out=[];
-  ST.T.forEach(t=>{if(!t[12]||(t[12]==="hp"&&!hpOn()))return;const p=placeText(t[12],t[3],t[4],t[5],t[6],t[7]),c=p.j==1||p.j==4;
+  ST.T.forEach(t=>{if(!t[12]||!rowOn(t[12]))return;const ry=ROWL[t[12]]?ROWL[t[12]].dy:0,p=placeText(t[12],t[3],t[4]+ry,t[5],t[6]+ry,t[7]),c=p.j==1||p.j==4;
     out.push({k:t[12],x:c?p.ax:p.x,y:c?p.ay:p.y,h:t[2],anc:c?"middle":t[1]=="TECHNO1"?"end":"start",mid:p.j==4})});
   Object.keys(XF).forEach(k=>{const f=XF[k],p=placeText(k,f.x,f.y,f.x,f.y,f.j),c=p.j==1;
     out.push({k,x:c?p.ax:p.x,y:p.y,h:7.259,anc:c?"middle":"end",mid:false})});
@@ -765,7 +768,10 @@ function fieldSlots(){const out=[];
 const LABEL_HIT={"הובלה והתקנה :":"inst","מקום":"mount","תיבות":"mount"};   /* כותרת "מקום תיבות" בתבנית מורכבת משתי מילים נפרדות */   // תוויות קבועות בתבנית שגם לחיצה עליהן פותחת את הבורר
 function labelHits(){let o="";ST.T.forEach(t=>{if(t[12])return;const k=LABEL_HIT[rawOf(t[1],t[10]).trim()];if(!k||(k==="inst"&&instMode()!=="price"))return;const w=(textW(t[1],t[10],t[2])||40)+4,x=t[1]==="TECHNO1"?t[3]-w:t[3]-1;
     o+=`<rect class="fhit" data-k="${k}" x="${x}" y="${-(t[4]+t[2]*1.15)}" width="${w}" height="${t[2]*1.4}" fill="transparent"><title>${TXN[k]} - לחץ לבחירה</title></rect>`});return o}
-function fieldHits(){const W=46;return labelHits()+fieldSlots().map(f=>{const x=f.anc=="end"?f.x-W:f.anc=="middle"?f.x-W/2:f.x,y=-(f.y+(f.mid?f.h*.7:f.h*1.15));
+/* שורות הבלוק העליון: כל השורה (מתחילת הקו עד סוף התווית) לחיצה = השדה בתפריט, גרירה = הזזת התצוגה כמו קודם (data-row, לא data-k שגורר את הטקסט). עד 2026-12-28 רק 46 יחידות בתחילת הקו היו לחיצות */
+function rowHits(){let o="";for(const k in ROWL){const r=ROWL[k];if(!r.ln)continue;const y=r.ln[2]+r.dy,w=r.labX-r.slot[0]+2;
+  o+=`<rect class="fhit" data-row="${k}" x="${r.slot[0]-1}" y="${-(y+11)}" width="${w}" height="12.5" fill="transparent"><title>${TXN[k]||k} - לחץ לעריכה</title></rect>`}return o}
+function fieldHits(){const W=46;return rowHits()+labelHits()+fieldSlots().map(f=>{const x=f.anc=="end"?f.x-W:f.anc=="middle"?f.x-W/2:f.x,y=-(f.y+(f.mid?f.h*.7:f.h*1.15));
   return `<rect class="fhit" data-k="${f.k}" x="${x}" y="${y}" width="${W}" height="${f.h*1.4}" fill="transparent"><title>${TXN[f.k]||f.k} - לחץ לעריכה</title></rect>`}).join("")}
 /* כל הגיליונות זה לצד זה בקנבס (כמו ב-glass order / frame order): הפעיל חי (אפשר לערוך), השאר מצוירים מהעותק האחרון שלהם; לחיצה על גיליון אחר פותחת אותו */
 const SHEET_W=560,escx=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -1149,7 +1155,7 @@ function setSide(h){sideHidden=h;document.querySelector(".panel").style.display=
 (function(){const bar=$("secbar");SECS.forEach(([id,t])=>{const b=document.createElement("button");b.dataset.s=id;b.textContent=t;b.onclick=()=>{if(sideHidden)setSide(false);showSec(id)};bar.appendChild(b)});
   const ab=document.createElement("button");ab.id="bar_add";ab.textContent="＋ תיבה חדשה";ab.title="הוספת תיבה חדשה לגיליון";ab.onclick=()=>{const i=newBox();if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ab);
   const ap=document.createElement("button");ap.id="bar_phone";ap.textContent="＋ תיבת טלפונים";ap.title="הוספת תיבה לטלפונים סלולריים";ap.onclick=()=>{const i=newBox({c:2,r:5,mt:"phone"});if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ap);
-  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 28.12.26 - ח.פ, הסתרת שם, טקסט ארוך, רוחב תפריט";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
+  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 28.12.26 - ח.פ, הסתרת שם, טקסט ארוך, רוחב תפריט, כיבוי שורות";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
   const h=document.createElement("button");h.id="sec_hide";h.className="hide";h.onclick=()=>setSide(!sideHidden);bar.appendChild(h);
   let st=null;try{st=JSON.parse(localStorage.getItem("bl_sec")||"null")}catch(e){}
   setSide(!!(st&&st.h))})();
@@ -1247,7 +1253,7 @@ $("svg").addEventListener("pointerdown",e=>{hideFlip();if(e.button===2)return;  
   const el=e.target.closest&&e.target.closest("[data-k]");   // לחיצה על טקסט = בחירה, וגרירה = הזזה שלו (לא של הדף)
   if(el){const k=el.dataset.k,tp=getTp(k);tdrag={k,ti:el.dataset.ti!=null?+el.dataset.ti:null,x:e.clientX,y:e.clientY,dx:tp.dx,dy:tp.dy,moved:false};$("svg").setPointerCapture(e.pointerId);selectKey(k);return}
   const sg=e.target.closest&&e.target.closest("[data-sheet]");   // לחיצה (בלי גרירה) על גיליון אחר = פותחים אותו; גרירה = הזזת התצוגה
-  drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sheet:sg?+sg.dataset.sheet:null,moved:false};$("svg").setPointerCapture(e.pointerId);$("svg").classList.add("dragging")});
+  const rw=e.target.closest&&e.target.closest("[data-row]");drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sheet:sg?+sg.dataset.sheet:null,row:rw?rw.dataset.row:null,moved:false};$("svg").setPointerCapture(e.pointerId);$("svg").classList.add("dragging")});
 $("svg").addEventListener("pointermove",e=>{
   if(adrag){accMove(e);return}
   if(qdrag){if(!qdrag.moved&&Math.hypot(e.clientX-qdrag.x,e.clientY-qdrag.y)<4)return;qdrag.moved=true;const k=$("svg").getScreenCTM().a;
@@ -1275,12 +1281,12 @@ function fieldInput(k){
   if(k==="mount")return $("mnt_btns").querySelector("button.sel")||$("mnt_btns").querySelector("button");
   if(String(k).startsWith("free:")){const i=free.findIndex(f=>"free:"+f.id===k);return i<0?null:$("fl_list").querySelectorAll("input[type=text]")[i]}
   return $(k)}
-function focusField(k){let el=fieldInput(k);if(!el)return;if(sideHidden)setSide(false);if(!el.offsetParent){const d=el.closest("details");if(d)d.open=true}
+function focusField(k){let el=fieldInput(k);if(!el)return;if(sideHidden)setSide(false);if(document.body.classList.contains("vfull")&&!document.body.classList.contains("vpanel")){document.body.classList.add("vpanel");fieldsUI()}   /* מסך מלא עם "שדות" כבוי: השדה היה מאחורי השרטוט - פותחים את התפריט (המשתמשת 2026-12-28) */if(!el.offsetParent){const d=el.closest("details");if(d)d.open=true}
   document.querySelectorAll(".selField").forEach(x=>x.classList.remove("selField"));
   el.scrollIntoView({block:"center",behavior:"smooth"});el.focus({preventScroll:true});
   el.classList.add("selField");el.addEventListener("blur",()=>el.classList.remove("selField"),{once:true});
   el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
-$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag,ad=adrag,qd=qdrag;endDrag();if(ad){accDrop(ad);return}if(qd){if(qd.moved)histNow();else{focusField("q"+qd.i);showFlip("q"+qd.i,qd.x,qd.y)}return}if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved){focusField(t.k);if(t.k==="inst"||t.k==="mount"||t.ti==null)showFlip(t.k,t.x,t.y);else showTextMenu(t.ti,t.k,t.x,t.y)}else if(fc&&fc.moved)histNow();else if(fc){focusField(fc.f);showFlip(fc.f,fc.x,fc.y)}else if(bd&&!bd.moved){flashBox(bd.mi||bd.i);showBoxMenu(bd.mi||bd.i,bd.x,bd.y)}});
+$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag,ad=adrag,qd=qdrag;endDrag();if(ad){accDrop(ad);return}if(qd){if(qd.moved)histNow();else{focusField("q"+qd.i);showFlip("q"+qd.i,qd.x,qd.y)}return}if(sd&&sd.row&&!sd.moved){focusField(sd.row);return}if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved){focusField(t.k);if(t.k==="inst"||t.k==="mount"||t.ti==null)showFlip(t.k,t.x,t.y);else showTextMenu(t.ti,t.k,t.x,t.y)}else if(fc&&fc.moved)histNow();else if(fc){focusField(fc.f);showFlip(fc.f,fc.x,fc.y)}else if(bd&&!bd.moved){flashBox(bd.mi||bd.i);showBoxMenu(bd.mi||bd.i,bd.x,bd.y)}});
 $("svg").addEventListener("contextmenu",e=>{const ag=e.target.closest&&e.target.closest(".ag");
   if(ag&&lastE&&lastE.acc[+ag.dataset.an]){e.preventDefault();endDrag();showBoxMenu(lastE.acc[+ag.dataset.an].i,e.clientX,e.clientY);return}
   const bh=e.target.closest&&e.target.closest(".bhit");
@@ -1565,7 +1571,7 @@ function histNow(){clearTimeout(histTimer);if(restoring)return;const st=snap();i
 function histSoon(){clearTimeout(histTimer);histTimer=setTimeout(histNow,350)}
 function restoreState(str){const o=JSON.parse(str),n0=sheets.length;restoring=true;
   try{sheets=o.sh;curSheet=o.cur;
-    gFields().forEach(e=>{if(!(e.id in o.g))return;if(e.type==="checkbox")e.checked=!!o.g[e.id];else e.value=o.g[e.id]});if(!("hp_on" in o.g)&&$("hp_on"))$("hp_on").checked=true;
+    gFields().forEach(e=>{if(!(e.id in o.g))return;if(e.type==="checkbox")e.checked=!!o.g[e.id];else e.value=o.g[e.id]});ROW_TOG.forEach(k=>{if(!((k+"_on") in o.g)&&$(k+"_on"))$(k+"_on").checked=true});
     Object.keys(tpos).forEach(k=>delete tpos[k]);Object.assign(tpos,o.tp);mnt=mntById(o.mnt);tool=o.tool;
     savePricing();applySheet(curSheet,true);renderMntBtns();renderPal();renderGrids();renderTxKeys();renderFree();renderTabs();
     restoring=false;refresh();if(sheets.length!==n0)fitView();if(WZ.on){WZ.pend=WZ.only||boxGroups().length?0:1;wzRender()}}
