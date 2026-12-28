@@ -61,7 +61,7 @@ svg{width:100%;height:calc(100vh - 88px);display:block}
 #wiz .wz-tab:hover{opacity:1;background:rgba(26,86,219,.08)}#wiz .wz-tab.on{opacity:1;background:#1a56db;color:#fff;border-color:#1a56db}
 #wiz .wz-tab.bad:not(.on){color:#dc2626;border-color:#f87171}#wiz .wz-tab:focus-visible{outline:2px solid #60a5fa;outline-offset:1px}
 #wiz .wz-dots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px 10px 2px}
-#wiz .wz-dot{display:inline-block;width:auto;flex:0 0 auto;margin:0;padding:3px 9px;font-size:12px;border-radius:999px;background:transparent;color:var(--fg);border:1px solid var(--bd);opacity:.8;white-space:nowrap}#wiz .wz-dot:hover{opacity:1;border-color:#1a56db}#wiz .wz-dot.on{opacity:1;background:#dbeafe;color:#1e3a8a;border-color:#1a56db;font-weight:700}#wiz .wz-dot.bad{color:#dc2626;border-color:#f87171}#wiz .wz-dot:focus-visible{outline:2px solid #60a5fa;outline-offset:1px}#wiz label.wz-hn{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:13px;cursor:pointer}#wiz label.wz-hn input{width:auto;margin:0;padding:0}
+#wiz .wz-dot{display:inline-block;width:auto;flex:0 0 auto;margin:0;padding:3px 9px;font-size:12px;border-radius:999px;background:transparent;color:var(--fg);border:1px solid var(--bd);opacity:.8;white-space:nowrap}#wiz .wz-dot:hover{opacity:1;border-color:#1a56db}#wiz .wz-dot.on{opacity:1;background:#dbeafe;color:#1e3a8a;border-color:#1a56db;font-weight:700}#wiz .wz-dot.bad{color:#dc2626;border-color:#f87171}#wiz .wz-dot:focus-visible{outline:2px solid #60a5fa;outline-offset:1px}#wiz .wz-posts{flex-wrap:wrap;align-items:flex-end}#wiz label.wz-pin{flex:2;min-width:180px}#wiz label.wz-pin input{width:100%;padding:0}#wiz label.wz-hn{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:13px;cursor:pointer}#wiz label.wz-hn input{width:auto;margin:0;padding:0}
 #wiz .wz-b{overflow-y:auto;padding:4px 12px 8px;flex:1}
 #wiz .wz-p{font-size:13px;margin:6px 0 8px;line-height:1.45}
 #wiz .wz-row{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin-bottom:8px}
@@ -405,6 +405,15 @@ function renderMntBtns(){
     b.onclick=()=>setMountAll(m);p.appendChild(b)});
 }
 // גובה עמוד במ"מ: שדה ריק/לא-מספר = 1000 (ברירת מחדל), 0 = בלי עמוד (לא להפוך ל-1000)
+/* גובה העמודים (שיר 2026-12-28: "אותו גובה לשניהם", המשתמשת: גם 3 עמודים). מקום אחד: כרטיס, עורך צף. עמוד אחד = ph, 2-3 עמודים = plx, ו-prx/pmx מועתקים ממנו */
+function setPostsH(i,val){if(!$("plx"+i))return;const m=boxM(i);if(m.posts===1){$("ph"+i).value=val;return}["plx","prx","pmx"].forEach(k=>$(k+i).value=val)}
+const postInMax=(Wmm,posts)=>Math.max(0,Math.floor((Wmm/2-postT().w*(posts===3?1.5:1))/10)*10);   // העמודים לא נוגעים זה בזה (ובאמצעי)
+function setPostsIn(i,val){if(!$("pin"+i))return;const n=Math.max(0,Math.round(parseFloat(val)||0));$("pin"+i).value=n;$("pinn"+i).value=n}
+/* מצב הכרטיס אחרי כל שינוי: גבול הסליידר לפי רוחב התיבה, והערה כשבפרויקט ישן העמודים בגבהים שונים */
+function postsUI(){BX.forEach(i=>{const m=boxM(i);if(!$("pin"+i)||m.posts<2)return;const mx=postInMax(parseFloat($("w"+i).value)||0,m.posts);
+  $("pin"+i).max=mx;$("pinn"+i).max=mx;if(document.activeElement!==$("pinn"+i))$("pinn"+i).value=$("pin"+i).value;
+  const hs=(m.posts===3?["plx","prx","pmx"]:["plx","prx"]).map(k=>postMm(k+i)),dif=hs.some(h=>h!==hs[0]),n=$("pmis"+i);
+  n.style.display=dif?"block":"none";if(dif)n.textContent="בפרויקט הזה העמודים בגבהים שונים ("+hs.join(" / ")+"). הקלדת גובה כאן משווה את כולם."})}
 const postMm=id=>{const n=parseFloat($(id).value);return isNaN(n)?1000:Math.max(0,n)};
 const postsMax=o=>o.m.posts===1?o.ph:o.m.posts===2?Math.max(o.plx,o.prx):o.m.posts===3?Math.max(o.plx,o.prx,o.pmx):0;
 const postsCount=i=>{const m=boxM(i);return m.posts===1?(postMm("ph"+i)>0?1:0):m.posts===2?(postMm("plx"+i)>0)+(postMm("prx"+i)>0):m.posts===3?(postMm("plx"+i)>0)+(postMm("prx"+i)>0)+(postMm("pmx"+i)>0):0};
@@ -448,6 +457,7 @@ const DIMOFF=[-4,80],dimOff=(i,f)=>{const x=parseFloat($(f+i)&&$(f+i).value);ret
 const qmSet=(i,dx,dy)=>{if(!$("qmx"+i))return;$("qmx"+i).value=dx?String(dx):"";$("qmy"+i).value=dy?String(dy):""};
 const qtyRoom=o=>{const qm=qtyMark(o);return qm?QTY_GAP+qm.w+4:0};   // רוחב שנשמר מימין לתיבה בשביל "4X"
 const qtyMark=o=>{if(!(o.q>1))return null;const h=2.3*TH*(parseFloat($("tsz").value)||1),s=o.q+"X";return{s,h,w:(textW("romans",s,h)||s.length*h*.9)}};
+const hDimOn=o=>o.hr?!o.hideR:!o.hideL;   // האם לתיבה מצוירת מידת גובה (בתיבות מחוברות - רק בקצה)
 function topClash(o,s){const g=o.g,cH=o.m.canopy?CANOPY_H*s:0,dxu=g.dx*s,Ws=g.W*s,wd=String(o.Wv||g.W).length*TH*.8;
   const wdR=!o.hideL&&depthPos(o,s)==="tl"&&narrowDepth(o,s),yd=(wdR?g.dy*s+o.dpo*.866+9:7.94)+cH+(o.wb?0:o.wo||0);   // מורמת מעל כל מידת העומק האלכסונית (קצה עליון + הטקסט שלה)
   const nm=boxName(o),stN=heb(nm)?"TECHNO1":"romans",wN=textW(stN,rawOf(stN,nm),6.416*(parseFloat($("tsz").value)||1))||30;
@@ -515,7 +525,7 @@ function build(){
   const opts=[];
   BX.forEach(i=>{if(!$("on"+i).checked)return;const{c,r}=gridDims(i);
     const o={i,c,r,m:boxM(i),L:BX.indexOf(i),Wv:v("w"+i),Hv:v("h"+i),Dv:v("d"+i),s:+v("s"+i)||1,lab:lab[i],ot:v("ot"+i).trim(),hn:v("hn"+i)==="1",ox:v("ox"+i).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
-      ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i),pmx:postMm("pmx"+i),pmp:midPos(i),xm:xmOf(i),jn:v("jn"+i)==="1",cnt:v("cnt"+i)!=="0",q:boxQty(i),qm:qmOff(i),wo:dimOff(i,"wo"),ho:dimOff(i,"ho"),wb:v("wb"+i)==="1",hr:v("hr"+i)==="1",dp:["tl","br","bl"].includes(v("dp"+i))?v("dp"+i):"auto",dpo:Math.min(40,Math.max(4,parseFloat(v("dpo"+i))||9.67))};o.g=optGeom(o);opts.push(o)});
+      ph:postMm("ph"+i),plx:postMm("plx"+i),prx:postMm("prx"+i),pmx:postMm("pmx"+i),pmp:midPos(i),pin:Math.max(0,parseFloat(v("pin"+i))||0),xm:xmOf(i),jn:v("jn"+i)==="1",cnt:v("cnt"+i)!=="0",q:boxQty(i),qm:qmOff(i),wo:dimOff(i,"wo"),ho:dimOff(i,"ho"),wb:v("wb"+i)==="1",hr:v("hr"+i)==="1",dp:["tl","br","bl"].includes(v("dp"+i))?v("dp"+i):"auto",dpo:Math.min(40,Math.max(4,parseFloat(v("dpo"+i))||9.67))};o.g=optGeom(o);opts.push(o)});
   opts.forEach((o,k)=>{if(o.jn&&k>0){const q=opts[k-1];o.s=q.s+q.c*q.r}});   /* תיבה מחוברת: המספור ממשיך מהתיבה הקודמת כאילו זו תיבה אחת */
   // קנה מידה אחד לכל התיבות: אוטומטי (נכנס לדף) או ידני. הסליידר הרציף משלב בין שני סידורים שכנים
   const pct=parseFloat($("scale").value),manual=pct>0,sMan=S0*Math.min(150,Math.max(10,pct))/100;
@@ -681,12 +691,14 @@ function drawOption(E,o,s,TS){
   if(o.wb){const ex=ext(o,s),yw=yB-ex.down0-ex.jx-7.94-(o.wo||0);   // רוחב מתחת לתיבה (מתחת לעמודים/רגליים/מידה מחוברת אם יש)
     addDim(E,0,[xr,yw],[(x0+xr)/2,yw-DTO],[x0,yB],[xr,yB],0,[[x0,yB-.6,x0,yw-1.5],[xr,yB-.6,xr,yw-1.5],[x0,yw,xr,yw]],[AR(x0,yw,Math.PI),AR(xr,yw,0)],ov[0],0)}
   else addDim(E,0,[xr,yd],[(x0+xr)/2,yd+DTO],[x0,yT],[xr,yT],0,[[x0,yT+.6,x0,yd+1.5],[xr,yT+.6,xr,yd+1.5],[x0,yd,xr,yd]],[AR(x0,yd,Math.PI),AR(xr,yd,0)],ov[0],0);E.D[E.D.length-1].k="w"+o.i;E.D[E.D.length-1].dg={f:"wo"+o.i,ux:0,uy:o.wb?-1:1,v:o.wo||0,min:DIMOFF[0],max:DIMOFF[1]};   // dg = גרירת הקו: לאיזה שדה, ובאיזה כיוון "החוצה"   // k = שדה ההזנה של המידה (לחיצה על המספר בשרטוט קופצת אליו)
-  if(o.hr?!o.hideR:!o.hideL){const hx=o.hr?xr:x0,hs=o.hr?1:-1,xo=o.ho||0;   // גובה: משמאל (ברירת מחדל) או מימין: נמדד על הפאה הקדמית, באותו מרחק (6.23) מהקצה כמו בצד שמאל
+  if(hDimOn(o)){const hx=o.hr?xr:x0,hs=o.hr?1:-1,xo=o.ho||0;   // גובה: משמאל (ברירת מחדל) או מימין: נמדד על הפאה הקדמית, באותו מרחק (6.23) מהקצה כמו בצד שמאל
     dimVert(E,hx,yB,yT,ov[2],"h"+o.i,hs,xo);E.D[E.D.length-1].dg={f:"ho"+o.i,ux:hs,uy:0,v:xo,min:DIMOFF[0],max:DIMOFF[1]};   // בתיבות מחוברות: מידת הגובה והעומק רק בתיבה השמאלית ביותר
     /* דפנות צד עד הרצפה (שיר 2026-12-15 "פונקציה שתשנה רק את הגובה"): שרשרת על אותו קו - התיבה (h) + הדפנות (xm) - ומידה כוללת מבחוץ.
        לחיצה על הדפנות או על הכולל פותחת את אורך הדפנות: רק הן משתנות, התיבה והתאים נשארים. עד 2026-12-16 הכולל פתח את גובה התיבה */
     if(o.m.xm==='legs'&&o.xm>0){const yF=yB-o.xm*s;dimVert(E,hx,yF,yB,String(Math.round(o.xm)),"xm"+o.i,hs,xo);
-      dimVert(E,hx,yF,yT,String(Math.round((parseFloat(ov[2])||g.H)+o.xm)),"xm"+o.i,hs,xo+LEGS_DIM_OUT)}}
+      dimVert(E,hx,yF,yT,String(Math.round((parseFloat(ov[2])||g.H)+o.xm)),"xm"+o.i,hs,xo+LEGS_DIM_OUT)}
+    /* עמודים (שיר 2026-12-28: "המידה של העמוד צריכה להיות רציפה אחרי המידה של התיבה"): מידה אחת על אותו קו, מתחתית התיבה עד הקרקע. עד היום: מידה ליד כל עמוד, שעלתה על העמוד אחרי הדבקה בקובץ */
+    const pm=postsMax(o);if(o.m.posts&&pm>0&&$("post_dim").checked){dimVert(E,hx,yB-pm*s,yB,String(Math.round(pm)),(o.m.posts===1?"ph":"plx")+o.i,hs,xo)}}
   // מידת עומק: על הקצה האלכסוני העליון-שמאלי (ברירת מחדל), או למטה-ימין / למטה-שמאל; מרחק הקו מהקצה (dpo) ניתן לשינוי
   const a=Math.PI/6,dk=depthPos(o,s),bx=dk==="br"?xr:x0,by=dk==="tl"?yT:yB,ux=dk==="tl"?-Math.sin(a):Math.sin(a),uy=dk==="tl"?Math.cos(a):-Math.cos(a),of=o.dpo||9.67,x1=bx+ux*of,y1=by+uy*of,x2=bx+dxu+ux*of,y2=by+dyu+uy*of;
   if(!o.hideL){addDim(E,1,[x2,y2],[(x1+x2)/2+ux*DTO,(y1+y2)/2+uy*DTO],[bx,by],[bx+dxu,by+dyu],0,[[bx+ux*.6,by+uy*.6,x1+ux*1.5,y1+uy*1.5],[bx+dxu+ux*.6,by+dyu+uy*.6,x2+ux*1.5,y2+uy*1.5],[x1,y1,x2,y2]],[AR(x1,y1,a+Math.PI),AR(x2,y2,a)],ov[1],30);E.D[E.D.length-1].k="d"+o.i;E.D[E.D.length-1].dg={f:"dpo"+o.i,ux,uy,v:of,min:4,max:40}}
@@ -709,16 +721,17 @@ function drawMount(E,o,s,x0,xr,yB,yT){
     L(ly,cxp-pl2,yG,cxp+pl2,yG);L(ly,cxp+pl2,yG,cxp+pl2,yG+ptk);L(ly,cxp+pl2,yG+ptk,cxp-pl2,yG+ptk);L(ly,cxp-pl2,yG+ptk,cxp-pl2,yG);   // לוחית בסיס
     L(ly,cxp-gr2,yG,cxp-pl2,yG);L(ly,cxp+pl2,yG,cxp+gr2,yG);}                     // קו הקרקע משני צדי הלוחית
     L('BLH-axis',cxp,yG+2*s,cxp,yTp);                                              // ציר העמוד
-    if($("post_dim").checked)dimVert(E,cxp+h2,yG,yTp,String(Math.round(hMm)),key,1);   // מידת גובה העמוד (במ"מ), מימין לעמוד
+    if($("post_dim").checked&&!hDimOn(o))dimVert(E,cxp+h2,yG,yTp,String(Math.round(hMm)),key,1);   // מידת גובה העמוד ליד העמוד - רק כשאין מידת גובה לתיבה (תיבה מחוברת). אחרת: ברצף אחרי מידת התיבה (ראו drawOption)
     return {px:cxp-h2,px2:cxp+h2,yTp,yBt:yG};
   };
   // נישה/ויטרינה: בלי קווים נוספים, כמו ב-MBOX.LSP (ההבדל הוא רק בנוסחת המידות)
   if(o.m.posts===1){
     post(cx,o.ph,"ph"+o.i);
   }else if(o.m.posts===2||o.m.posts===3){
-    post(x0+pw/2,o.plx,"plx"+o.i);       // עמוד שמאלי (בצד x0)
-    post(xr-pw/2,o.prx,"prx"+o.i);       // עמוד ימני
-    if(o.m.posts===3){const lo=x0+pw*1.5,hi=xr-pw*1.5,mx=o.pmp>0?x0+o.pmp*s:cx;   // האמצעי: במרחק מהשמאל, לא נוגע בשני הקצוות
+    const ins=Math.min(o.pin||0,postInMax(o.g.W,o.m.posts))*s;   // שיר 2026-12-28: סליידר "מרחק העמודים מהקצה" - שני העמודים זזים פנימה באותו מרחק
+    post(x0+ins+pw/2,o.plx,"plx"+o.i);       // עמוד שמאלי (בצד x0)
+    post(xr-ins-pw/2,o.prx,"prx"+o.i);       // עמוד ימני
+    if(o.m.posts===3){const lo=x0+ins+pw*1.5,hi=xr-ins-pw*1.5,mx=o.pmp>0?x0+o.pmp*s:cx;   // האמצעי: במרחק מהשמאל, לא נוגע בשני הקצוות
       post(Math.min(Math.max(mx,lo),Math.max(lo,hi)),o.pmx,"pmx"+o.i)}
   }
   if(o.m.canopy){
@@ -1155,7 +1168,7 @@ function setSide(h){sideHidden=h;document.querySelector(".panel").style.display=
 (function(){const bar=$("secbar");SECS.forEach(([id,t])=>{const b=document.createElement("button");b.dataset.s=id;b.textContent=t;b.onclick=()=>{if(sideHidden)setSide(false);showSec(id)};bar.appendChild(b)});
   const ab=document.createElement("button");ab.id="bar_add";ab.textContent="＋ תיבה חדשה";ab.title="הוספת תיבה חדשה לגיליון";ab.onclick=()=>{const i=newBox();if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ab);
   const ap=document.createElement("button");ap.id="bar_phone";ap.textContent="＋ תיבת טלפונים";ap.title="הוספת תיבה לטלפונים סלולריים";ap.onclick=()=>{const i=newBox({c:2,r:5,mt:"phone"});if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ap);
-  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 28.12.26 - ח.פ, הסתרת שם, טקסט ארוך, רוחב תפריט, כיבוי שורות";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
+  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 28.12.26 - ח.פ, הסתרת שם, טקסט ארוך, עמודים: גובה אחד, מרחק מהקצה, מידה ברצף";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
   const h=document.createElement("button");h.id="sec_hide";h.className="hide";h.onclick=()=>setSide(!sideHidden);bar.appendChild(h);
   let st=null;try{st=JSON.parse(localStorage.getItem("bl_sec")||"null")}catch(e){}
   setSide(!!(st&&st.h))})();
@@ -1309,7 +1322,7 @@ function markLong(E){const sm=E.small||{};document.querySelectorAll(".panel inpu
   for(const k in sm){const i=$(k);if(!i||i.tagName!=="INPUT"||!i.closest(".panel"))continue;i.classList.add("toolong");
     let n=i.nextElementSibling;if(!n||!n.classList.contains("toolong-n")){n=document.createElement("small");n.className="toolong-n";n.dataset.k=k;i.after(n)}
     n.textContent="הטקסט ארוך מדי לשורה ולכן יוצא קטן בדף ("+Math.round(sm[k]*100)+"% מהגודל הרגיל) - כדאי לקצר"}}
-function refresh(){try{autoDims();autoPrice();const E=build();lastE=E;markLong(E);if(sheets[curSheet])sheets[curSheet].E=E;if(sheets.length>1)refreshOthers();updateInfo(E);preview(E);if(typeof histSoon==="function"&&!restoring)histSoon()}catch(e){console.error(e)}}
+function refresh(){try{autoDims();autoPrice();const E=build();lastE=E;postsUI();markLong(E);if(sheets[curSheet])sheets[curSheet].E=E;if(sheets.length>1)refreshOthers();updateInfo(E);preview(E);if(typeof histSoon==="function"&&!restoring)histSoon()}catch(e){console.error(e)}}
 function todayStr(){const td=new Date();return String(td.getDate()).padStart(2,"0")+"/"+String(td.getMonth()+1).padStart(2,"0")+"/"+td.getFullYear()}
 $("date").value=todayStr();
 /* ---------- ארגון טקסט: בורר, יישור, הסטה, שורות חופשיות ---------- */
@@ -1395,9 +1408,10 @@ function boxHTML(i){return `<div class="card" id="box${i}"><h2 style="display:fl
 <label>סוג התקנה</label><select id="mt${i}">${MNTS.map(m=>`<option value="${m.id}">${m.lbl}</option>`).join("")}</select>
 <div id="xmw${i}" style="display:none"><label id="xml${i}"></label><input id="xm${i}" type="number" step="10" min="0"><small id="xmt${i}"></small></div>
 <div id="pp${i}" style="display:none"><div id="pl1_${i}"><label>גובה עמוד (מ"מ)</label><input id="ph${i}" type="number" value="1000" step="50" min="0"></div>
-<div id="pl2_${i}" style="display:none"><label>גובה עמוד ימין (מ"מ, 0=ללא)</label><input id="prx${i}" type="number" value="1000" step="50" min="0">
-<label>גובה עמוד שמאל (מ"מ, 0=ללא)</label><input id="plx${i}" type="number" value="1000" step="50" min="0">
-<div id="pl3_${i}" style="display:none"><label>גובה עמוד אמצעי (מ"מ, 0=ללא)</label><input id="pmx${i}" type="number" value="1000" step="50" min="0">
+<div id="pl2_${i}" style="display:none"><label>גובה העמודים (מ"מ, 0=ללא) - אותו גובה לכל העמודים</label><input id="plx${i}" type="number" value="1000" step="50" min="0"><small id="pmis${i}" style="display:none;color:#b45309"></small>
+<span hidden><input id="prx${i}" type="number" value="1000"><input id="pmx${i}" type="number" value="1000"></span>
+<label>מרחק העמודים מקצה התיבה (מ"מ) - שווה בשני הצדדים</label><div class="r" style="align-items:center"><input id="pin${i}" type="range" min="0" max="800" step="10" value="0" style="flex:3"><input id="pinn${i}" type="number" min="0" step="10" value="0" style="flex:1"></div>
+<div id="pl3_${i}" style="display:none">
 <label>מרחק העמוד האמצעי מהקצה השמאלי (מ"מ, ריק = באמצע)</label><input id="pmp${i}" type="number" step="10" min="0"></div></div></div>
 <div class="r"><div><label>עמודות</label><input id="c${i}" type="number" value="4" min="1" max="40"></div><div><label>שורות</label><input id="r${i}" type="number" value="3" min="1" max="40"></div></div>
 <div class="r"><div><label>אורך</label><input id="w${i}" type="number"></div><div><label>גובה</label><input id="h${i}" type="number"></div><div><label>עומק</label><input id="d${i}" type="number" value="" placeholder="360"></div></div>
@@ -1430,6 +1444,9 @@ function wireBox(i){
   $("dup"+i).onclick=()=>dupBox(i);
   $("mt"+i).addEventListener("change",syncPhoneReg);   // בחירת "תיבת טלפונים" בכרטיס התיבה -> איסוף ממפעלנו כברירת מחדל
   $("cnt"+i).addEventListener("change",()=>{renderTitles();refresh()});
+  $("plx"+i).addEventListener("input",()=>{setPostsH(i,$("plx"+i).value);refresh()});   // אחד לכולם
+  $("pin"+i).addEventListener("input",()=>{setPostsIn(i,$("pin"+i).value);refresh()});
+  $("pinn"+i).addEventListener("input",()=>{if($("pinn"+i).value==="")return;setPostsIn(i,$("pinn"+i).value);refresh()});
   $("q"+i).addEventListener("change",()=>{const n=boxQty(i);if($("q"+i).value!==String(n))$("q"+i).value=n;refresh()});   // ביציאה מהשדה: מציגים את הכמות שבאמת נספרת
   $("bp"+i).onclick=()=>{bpos[unitOf(i).i]={dx:0,dy:0};qmSet(i,0,0);refresh()};
   showPost(i)}
@@ -1501,7 +1518,7 @@ $("x_dxf").onclick=()=>exportNow(1,0);$("x_pdf").onclick=()=>exportNow(0,1);$("x
 /* ---------- גיליונות: כל גיליון = דף A4 עם תיבות משלו ----------
    ה-DOM תמיד מציג גיליון אחד (הנוכחי). captureSheet שומר אותו ל-sheets[curSheet], applySheet טוען גיליון אחר לתוך ה-DOM.
    כל מה שיוצא (PDF/DXF/מחיר) עובר דרך applySheet+build, כך שיש רק מסלול בנייה אחד. משותף לכל הגיליונות: פרטי לקוח, תמחור, מיקום טקסטים (tpos). */
-const SH_BOXF=["cnt","og","as","q","hn","qmx","qmy","wo","ho","wb","hr","dp","dpo","jn","mt","ph","plx","prx","pmx","pmp","xm","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
+const SH_BOXF=["cnt","og","as","q","hn","pin","qmx","qmy","wo","ho","wb","hr","dp","dpo","jn","mt","ph","plx","prx","pmx","pmp","xm","c","r","w","h","d","s","ot","ox"],SH_FLD=["price","inst","qty"],SH_LAY=["lay_gx","lay_gy","lay_dx","lay_dy"],MAXSHEET=20;
 let sheets=[{title:"",eq:0}],curSheet=0;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function newSheetState(){return{title:"",eq:0,boxes:[],
@@ -1516,7 +1533,7 @@ function applySheet(k,quiet){curSheet=k;const sh=sheets[k];
   Object.keys(lab).forEach(x=>delete lab[x]);Object.keys(bpos).forEach(x=>delete bpos[x]);
   Object.keys(dirty).forEach(x=>{if(/^[wh]\d+$/.test(x))delete dirty[x]});
   (sh.boxes||[]).forEach(b=>{const i=addBox();wireBox(i);$("on"+i).checked=b.on;
-    SH_BOXF.forEach(kk=>$(kk+i).value=b.v[kk]??(kk==="jn"||kk==="wb"||kk==="hr"||kk==="hn"?"0":kk==="cnt"||kk==="q"?"1":""));dirty["w"+i]=b.dw;dirty["h"+i]=b.dh;lab[i]=clone(b.lab);bpos[i]=clone(b.bpos);showPost(i)});
+    SH_BOXF.forEach(kk=>$(kk+i).value=b.v[kk]??(kk==="jn"||kk==="wb"||kk==="hr"||kk==="hn"||kk==="pin"?"0":kk==="cnt"||kk==="q"?"1":""));dirty["w"+i]=b.dw;dirty["h"+i]=b.dh;lab[i]=clone(b.lab);bpos[i]=clone(b.bpos);showPost(i)});
   const L=sh.lay||newSheetState().lay;SH_LAY.forEach(kk=>{$(kk).value=L[kk];$(kk+"_v").textContent=L[kk]});
   const F=sh.fld||newSheetState().fld;SH_FLD.forEach(kk=>$(kk).value=F[kk]);dirty.price=sh.dp||0;dirty.inst=sh.di||0;
   free.length=0;clone(sh.free||[]).forEach(f=>free.push(f));fid=sh.fid||0;$("sh_title").value=sh.title||"";
@@ -1530,7 +1547,7 @@ function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,
   BX=boxes.map((_,j)=>j+1);lab={};bpos={};dirty={price:sh.dp||0,inst:sh.di||0};
   boxes.forEach((b,j)=>{const i=j+1;lab[i]=b.lab;bpos[i]=b.bpos;dirty["w"+i]=b.dw;dirty["h"+i]=b.dh});
   free=sh.free||(sh.free=[]);fid=sh.fid||0;curSheet=k;virt=true;
-  $=id=>{const m=/^(on|mt|ph|plx|prx|pmx|pmp|xm|c|r|w|h|d|s|ot|ox|jn|cnt|og|as|q|hn|qmx|qmy|wo|ho|wb|hr|dp|dpo)(\d+)$/.exec(id);
+  $=id=>{const m=/^(on|mt|ph|plx|prx|pmx|pmp|pin|xm|c|r|w|h|d|s|ot|ox|jn|cnt|og|as|q|hn|qmx|qmy|wo|ho|wb|hr|dp|dpo)(\d+)$/.exec(id);
     if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f]??"")},set value(x){b.v[f]=x}}}
     if(/^(wh|xmt)\d+$/.test(id))return{textContent:"",style:{}};   // style: autoDims צובע את הכיתוב באדום כשהתא קטן מדי (2026-12-16)
     if(id in L)return{get value(){return String(L[id])},set value(x){L[id]=x}};
@@ -1741,8 +1758,13 @@ function wzStepType(){const G=wzGroups(),opt=sel=>MNTS.map(m=>`<option value="${
   let h=`<p class="wz-p">בחר סוג לכל תיבה (נישה, עמודים, טלפונים ועוד). הסוג חל גם על האופציות של אותה תיבה.</p>`;
   if(G.length>1)h+=`<div class="wz-row"><label class="wz-lab">אותו סוג לכל התיבות<select data-k="mtall:0"><option value="">בחר...</option>${opt("")}</select></label></div>`;
   G.forEach(g=>{h+=`<div class="wz-row"><label class="wz-lab"><b>${wzGTitle(g)}</b><select data-k="mt:${g.id}">${opt($("mt"+g.id).value)}</select></label>`+
-    (boxM(g.id).form==="phone"?`<small>תיבת טלפונים: ההובלה מסומנת אוטומטית כ"איסוף ממפעלנו" (אפשר לשנות בשלב המחיר).</small>`:"")+`</div>`});
+    (boxM(g.id).form==="phone"?`<small>תיבת טלפונים: ההובלה מסומנת אוטומטית כ"איסוף ממפעלנו" (אפשר לשנות בשלב המחיר).</small>`:"")+wzPosts(g.id)+`</div>`});
   return h}
+/* עמודים בעורך הצף (שיר 2026-12-28): גובה אחד לכל העמודים + מרחק מהקצה. אותן פונקציות כמו בכרטיס (setPostsH / setPostsIn) */
+function wzPosts(i){const m=boxM(i);if(!m.posts)return"";const h=m.posts===1?$("ph"+i).value:$("plx"+i).value;
+  let o=`<div class="wz-in wz-posts"><label>גובה העמודים (מ"מ)<input type="text" inputmode="numeric" data-k="ph:${i}" value="${wzAttr(h)}"></label>`;
+  if(m.posts>=2){const mx=postInMax(parseFloat($("w"+i).value)||0,m.posts),v=$("pin"+i).value;o+=`<label class="wz-pin">מרחק מהקצה: <b data-note="pin:${i}">${v}</b> מ"מ<input type="range" min="0" max="${mx}" step="10" data-k="pin:${i}" value="${v}"></label>`}
+  return o+`</div>`}
 // מידות: לכל תיבה ולכל אופציה בנפרד (לכל סידור מידה אחרת). "סטנדרטית" = לפי הנוסחה; עריכה = רק התאים משתנים (cellSize)
 const wzDimMan=i=>!!(dirty["w"+i]||dirty["h"+i]||$("d"+i).value!==""||WZ.dimEdit[i]);
 function wzStepDims(){let h=`<p class="wz-p">תיבה סטנדרטית מחושבת לפי הנוסחה. בעריכת מידות התאים גדלים או קטנים, והדפנות והרווחים נשארים.</p>`;
@@ -1755,6 +1777,9 @@ function wzStepDims(){let h=`<p class="wz-p">תיבה סטנדרטית מחוש�
 // הקלדה בשדות השלבים 3-5. מחזיר true אם טופל
 function wzInput2(e,f,key){const el=e.target,v=wzInt(el.value);
   if(f==="mt"||f==="mtall"){if(!el.value)return true;histNow();wzSetType(f==="mt"?wzMembers(boxGroups().find(g=>g.id===+key)||{id:0,opts:[]}).filter(Boolean):BX.slice(),el.value);wzRender();return true}
+  if(f==="ph"||f==="pin"){const g=boxGroups().find(x=>x.id===+key)||{id:+key,opts:[]},mem=wzMembers(g).filter(i=>i&&boxM(i).posts);   // התיבה והאופציות שלה
+    if(f==="ph"){if(el.value.trim()===""||!(v>=0))return true;mem.forEach(i=>setPostsH(i,v))}else{mem.forEach(i=>setPostsIn(i,el.value));const b=$("wiz").querySelector(`[data-note="pin:${key}"]`);if(b)b.textContent=$("pin"+key).value}
+    refresh();return true}
   if(f==="W"||f==="H"||f==="D"){const i=+key;if(!$("w"+i))return true;
     if(f==="D"){if(el.value.trim()===""){$("d"+i).value=""}else if(v>0){$("d"+i).value=v}else return true}
     else{if(!(v>0))return true;const k=(f==="W"?"w":"h")+i;$(k).value=v;dirty[k]=1}
