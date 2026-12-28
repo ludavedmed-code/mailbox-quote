@@ -41,7 +41,8 @@ button{width:100%;padding:11px;font-size:16px;border:0;border-radius:6px;backgro
 svg{width:100%;height:calc(100vh - 88px);display:block}
 .mini{display:grid;gap:2px;direction:ltr}.mini b{font-weight:400;font-size:9px;height:20px;border:1px solid var(--bd);border-radius:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;white-space:nowrap}.mini b.on{background:var(--ac);color:#fff}
 .mini b.accb{position:relative;cursor:move;height:auto;min-height:20px;touch-action:none}.mini b.accb span{pointer-events:none;overflow:hidden;text-overflow:ellipsis}
-.mini .gh{position:absolute;background:#fff;opacity:0;border-radius:2px}.mini b.accb:hover .gh{opacity:.9}.mini .ged{position:absolute;bottom:0;left:6px;font-style:normal;font-size:10px;line-height:1;cursor:pointer;opacity:.75;padding:1px}.mini .ged:hover{opacity:1;background:rgba(0,0,0,.25);border-radius:2px}.mini input.gedin{width:100%;height:100%;min-height:18px;margin:0;padding:0 2px;font-size:11px;border:0;border-radius:2px;color:#111;background:#fff;direction:rtl}
+.mini .gh{position:absolute;background:#fff;opacity:0;border-radius:2px}.mini b.accb:hover .gh{opacity:.9}.mini .gdel{position:absolute;top:0;right:6px;font-style:normal;font-size:10px;line-height:1;cursor:pointer;opacity:.7;padding:1px 2px;border-radius:3px}.mini .gdel:hover{opacity:1;background:#c62828;color:#fff}
+.mini .ged{position:absolute;bottom:0;left:6px;font-style:normal;font-size:10px;line-height:1;cursor:pointer;opacity:.75;padding:1px}.mini .ged:hover{opacity:1;background:rgba(0,0,0,.25);border-radius:2px}.mini input.gedin{width:100%;height:100%;min-height:18px;margin:0;padding:0 2px;font-size:11px;border:0;border-radius:2px;color:#111;background:#fff;direction:rtl}
 .mini .gh-up{top:1px;left:30%;width:40%;height:3px;cursor:ns-resize}.mini .gh-down{bottom:1px;left:30%;width:40%;height:3px;cursor:ns-resize}
 .mini .gh-left{left:1px;top:20%;height:60%;width:3px;cursor:ew-resize}.mini .gh-right{right:1px;top:20%;height:60%;width:3px;cursor:ew-resize}
 .mini u.gghost{pointer-events:none;border:2px dashed #0af;background:rgba(0,170,255,.25);border-radius:3px;z-index:2}.mini u.gghost.bad{border-color:#f33;background:rgba(255,40,40,.25)}.pb{width:auto!important;padding:5px 8px!important;font-size:12px!important;margin:0!important;background:var(--bg)!important;color:var(--fg)!important;border:1px solid var(--bd)!important}.pb.sel{background:var(--ac)!important;color:#fff!important}
@@ -90,6 +91,13 @@ svg{width:100%;height:calc(100vh - 88px);display:block}
 #xbar{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
 /* מסך מלא (כמו בזכוכית): השרטוט על כל החלון, ☰ שדות = הפאנל לצידו */
 .vtop{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+#xd_hint{order:-1;max-width:100%;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,90,160,.8);padding:2px 8px;border-radius:6px;pointer-events:none}
+body.xdmode .zhint{display:none}   /* בזמן סימון קו מידה: ההסבר הקטן מחליף את שורת העזרה, לא מסתיר את השרטוט (המשתמשת 2026-12-29) */
+#xd_hint[hidden]{display:none}
+body.xdmode #svg{cursor:crosshair}
+#xbar #x_dim[aria-pressed=true]{background:var(--ac);border-color:#fff}
+.xdhit{cursor:move}
+.xdhit.sel{stroke:#0af;stroke-width:.6;stroke-dasharray:1.5 1}
 .vtop button{width:auto;height:34px;padding:0 12px;font:700 13px Arial,sans-serif;border:1px solid #666;border-radius:8px;background:rgba(40,40,40,.85);color:#fff;white-space:nowrap}
 .vtop button:hover{background:var(--ac)}
 .vtop #vfull[aria-pressed="true"]{background:#dc2626;border-color:#dc2626}.vtop #vfields[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
@@ -233,7 +241,7 @@ svg .bhit{cursor:move}svg .bhit:hover{stroke:#0af;stroke-width:.4;stroke-dasharr
 <div class="view"><svg id="svg" viewBox="-95 -632 521 771"></svg>
 <button id="flipbtn" style="display:none"></button><div id="instpick" style="display:none"></div>
 <div class="zoom"><button id="zin" title="הגדל">+</button><button id="zout" title="הקטן">−</button><button id="zreset" title="כל הגיליונות בתצוגה אחת">⟲</button><button id="zsheet" title="הגדל לגיליון הפתוח" style="font-size:17px">▣</button><button id="undo" title="בטל (Ctrl+Z)" disabled>↶</button><button id="redo" title="שחזר (Ctrl+Y)" disabled>↷</button></div>
-<div class="vtop"><button id="vfull" aria-pressed="false" title="השרטוט במסך מלא (Esc לסגירה)">⛶ מסך מלא</button><button id="vfields" aria-pressed="true" title="הסתרת הפאנל - השרטוט על כל המסך" hidden>☰ שדות</button></div><div class="vbot"><div id="xbar"><span id="x_dxfg"><button id="x_dxf" title="הורד קובץ DXF (כל הגיליונות)">DXF</button><button id="x_ctbbtn" title="בחירת CTB להדפסה של ה-layouts">▾</button><div id="x_ctbmenu" role="menu" hidden></div></span><button id="x_pdf" title="הורד PDF (נפתח חלון ההדפסה: בחר שמור כ-PDF)">PDF</button><button id="x_both" title="קודם יורד ה-DXF, ואחר כך נפתח חלון ההדפסה ל-PDF">DXF + PDF</button><button id="x_dup" title="עותק מלא של הגיליון הפתוח (כל התיבות והמיקומים) - נפתח כגיליון חדש">⧉ שכפל גיליון</button></div>
+<div class="vtop"><button id="vfull" aria-pressed="false" title="השרטוט במסך מלא (Esc לסגירה)">⛶ מסך מלא</button><button id="vfields" aria-pressed="true" title="הסתרת הפאנל - השרטוט על כל המסך" hidden>☰ שדות</button></div><div class="vbot"><div id="xd_hint" hidden></div><div id="xbar"><span id="x_dxfg"><button id="x_dxf" title="הורד קובץ DXF (כל הגיליונות)">DXF</button><button id="x_ctbbtn" title="בחירת CTB להדפסה של ה-layouts">▾</button><div id="x_ctbmenu" role="menu" hidden></div></span><button id="x_pdf" title="הורד PDF (נפתח חלון ההדפסה: בחר שמור כ-PDF)">PDF</button><button id="x_both" title="קודם יורד ה-DXF, ואחר כך נפתח חלון ההדפסה ל-PDF">DXF + PDF</button><button id="x_dim" aria-pressed="false" title="קו מידה נוסף: לחץ כאן ואז על שתי נקודות בשרטוט (נצמד לפינות ולקווים של התיבה). אחר כך אפשר לגרור אותו או ללחוץ עליו כדי למחוק">📏 + קו מידה</button><button id="x_dup" title="עותק מלא של הגיליון הפתוח (כל התיבות והמיקומים) - נפתח כגיליון חדש">⧉ שכפל גיליון</button></div>
 <div class="zhint">לחיצה על מידה = כפתור היפוך · גרירת קו מידה = הזזת הקו · גלגלת העכבר = זום · גרירה = הזזה · לחיצה כפולה = איפוס · ⛶ = מסך מלא</div></div></div>
 <div id="printArea"></div>
 <script>
@@ -279,7 +287,7 @@ function layoutRows(opts){const pat=rowPattern(opts.length);
   let i=0;return pat.map(k=>{const r=opts.slice(i,i+k);i+=k;return r})}
 /* ---------- ארגון טקסט: מירכוז והסטה לכל שדה, ושורות חופשיות ----------
    tpos[מפתח] = {dx,dy,center}: הסטה ביחידות שרטוט (יחידה ~0.4 מ"מ על A4) ויישור ממורכז. SLOTC = מרכז האזור של כל שדה בתבנית (קירוב מהקווים בתבנית; מכוונים בהסטה). */
-const tpos={};let free=[];let fid=0,selKey="cust";
+const tpos={};let free=[];let fid=0,selKey="cust";let xdim=[],xdid=0;   // xdim: קווי מידה נוספים של הגיליון (ראה xdDraw)
 const ALLK="*all";   // "כל הטקסטים ביחד": כל שינוי בפאנל "ארגון טקסט" חל על כל שדות המילוי והשורות החופשיות
 // "הובלה והתקנה": במקום מחיר אפשר טקסט (דרופ-דאון inst_mode). הטקסט בעברית (TECHNO1), הקצה הימני ב-INST_X (לפני התווית), בלי היחידה "ש"ח + מע"מ".
 const PRICE_LINE=["BLH-3",61,105,33.4];   // קו המילוי הירוק מתחת לערך המחיר בתבנית - הוסר לבקשת שיר (2026-12-26)
@@ -580,10 +588,11 @@ function build(){
   const stt=$("sh_title")?$("sh_title").value.trim():"";
   if(stt){const tp=tpos.stitle||{dx:0,dy:0,center:1},st=heb(stt)?"TECHNO1":"romans",X=165.6+tp.dx,Y=521+tp.dy;
     T("BLH-5",st,9*TS,X,Y,tp.center?1:0,0,stt,rawOf(st,stt),null,1,"stitle");E.T[E.T.length-1].ax=X;E.T[E.T.length-1].ay=Y}
-  opts.forEach(o=>drawOption(E,o,s,TS));
+  E.nL=E.L.length;opts.forEach(o=>drawOption(E,o,s,TS));   // E.nL: מכאן והלאה קווי התיבות (נקודות ההצמדה של קו מידה נוסף)
   U.forEach(u=>{if(!u.members||u.members.length<2)return;   // תיבות מחוברות: מידת האורך הכולל מתחת, כמו 3960 ב-Drawing7
     const A=u.members[0],Z=u.members[u.members.length-1],xr=A.xR-A.g.dx*s,x0=Z.xR-(Z.g.dx+Z.g.W)*s,yB=u.yB,yd=yB-6.23,tot=Math.round(u.members.reduce((a,m)=>a+m.g.W,0));
     addDim(E,0,[xr,yd],[(x0+xr)/2,yd-DTO],[x0,yB],[xr,yB],0,[[x0,yB-.6,x0,yd-1.5],[xr,yB-.6,xr,yd-1.5],[x0,yd,xr,yd]],[AR(x0,yd,Math.PI),AR(xr,yd,0)],String(tot),0)});
+  xdDraw(E);
   return E;
 }
 
@@ -594,6 +603,29 @@ const addDim=(E,typ,def,mid,p13,p14,rot,lines,arr,txt,trot)=>E.D.push({n:"*D"+(E
 const LEGS_DIM_OUT=9;   // מידת הגובה הכולל של תיבה עם דפנות צד: כמה רחוק מחוץ לשרשרת (תיבה + דפנות)
 function dimVert(E,x,yB,yT,txt,key,side=-1,xo=0){const xd=x+side*(6.23+xo);   /* side -1 = משמאל לקו המדוד (כמו תמיד), +1 = מימין */
   addDim(E,0,[xd,yT],[xd+side*DTO,(yT+yB)/2],[x,yB],[x,yT],90,[[x+side*.6,yB,xd+side*1.5,yB],[x+side*.6,yT,xd+side*1.5,yT],[xd,yB,xd,yT]],[AR(xd,yB,-Math.PI/2),AR(xd,yT,Math.PI/2)],txt,90);E.D[E.D.length-1].k=key}
+/* ---------- קווי מידה נוספים (שיר 2026-12-28 סעיף 9: "קו מידה שמודד למשל מפרופיל לפרופיל או מקצה לקצה") ----------
+   לכל גיליון רשימה xdim של {id,dir:"h"|"v",off,a,b}. נקודה = {i,fx,fy,x,y}: i = התיבה שהנקודה עליה, fx/fy = המקום היחסי בחזית התיבה
+   (0..1, כך שהמידה נשארת צמודה כשהתיבה זזה או משנה מידה), x/y = המיקום האחרון בדף (משמש אם התיבה נמחקה).
+   בזמן עריכה i = מזהה התיבה ב-DOM; בגיליון השמור i = המקום שלה ברשימה (המזהים מתחדשים בכל טעינת גיליון). off = מרחק קו המידה מהנקודה הראשונה */
+const XD_OFF=20;   // מחוץ למידות של התיבה עצמה (רוחב/גובה ב-6.23 + המספר שלהן)
+const xdMap=(L,f)=>clone(L||[]).map(d=>{[d.a,d.b].forEach(p=>{const n=p.i==null?null:f(p.i);p.i=n==null||n<0?null:n});return d});
+const xdOut=(L,bx)=>xdMap(L,i=>bx.indexOf(i));   // מזהה -> מקום ברשימה
+const xdIn=(L,bx)=>xdMap(L,n=>bx[n]??null);      // מקום ברשימה -> מזהה
+function xdPt(E,p){const b=p.i!=null&&(E.boxes||[]).find(o=>o.i===p.i);
+  if(b){const x0=b.xR-(b.g.dx+b.g.W)*E.s;p.x=x0+p.fx*b.g.W*E.s;p.y=b.yB+p.fy*b.g.H*E.s}
+  return[p.x,p.y]}
+function xdDraw(E){const s=E.s||S0;xdim.forEach(d=>{const[ax,ay]=xdPt(E,d.a),[bx,by]=xdPt(E,d.b);if(![ax,ay,bx,by].every(Number.isFinite))return;
+  if(d.dir==="v"){const xd=ax+d.off,lo=ay<=by?[ax,ay]:[bx,by],hi=ay<=by?[bx,by]:[ax,ay],y1=lo[1],y2=hi[1],sg=x=>xd<x?-1:1,t=xd<(ax+bx)/2?-1:1;
+    addDim(E,0,[xd,y2],[xd+t*DTO,(y1+y2)/2],lo,hi,90,[[lo[0]+sg(lo[0])*.6,y1,xd+sg(lo[0])*1.5,y1],[hi[0]+sg(hi[0])*.6,y2,xd+sg(hi[0])*1.5,y2],[xd,y1,xd,y2]],
+      [AR(xd,y1,-Math.PI/2),AR(xd,y2,Math.PI/2)],String(Math.round((y2-y1)/s)),90)}
+  else{const yd=ay+d.off,lf=ax<=bx?[ax,ay]:[bx,by],rt=ax<=bx?[bx,by]:[ax,ay],x1=lf[0],x2=rt[0],sg=y=>yd<y?-1:1,t=yd<(ay+by)/2?-1:1;
+    addDim(E,0,[x2,yd],[(x1+x2)/2,yd+t*DTO],lf,rt,0,[[x1,lf[1]+sg(lf[1])*.6,x1,yd+sg(lf[1])*1.5],[x2,rt[1]+sg(rt[1])*.6,x2,yd+sg(rt[1])*1.5],[x1,yd,x2,yd]],
+      [AR(x1,yd,Math.PI),AR(x2,yd,0)],String(Math.round((x2-x1)/s)),0)}
+  E.D[E.D.length-1].xd=d.id})}
+// ברירת המחדל של מקום הקו: מחוץ לתיבה, בצד הקרוב לנקודות (נקודות בחצי התחתון -> מתחת, בחצי השמאלי -> משמאל)
+function xdDefOff(d){const a=d.a,b=d.b;
+  if(d.dir==="v"){const left=a.i==null&&b.i==null?true:((a.fx??0)+(b.fx??0))/2<.5;return(left?Math.min(a.x,b.x)-XD_OFF:Math.max(a.x,b.x)+XD_OFF)-a.x}
+  const low=a.i!=null||b.i!=null?((a.fy??1)+(b.fy??1))/2<.5:false;return(low?Math.min(a.y,b.y)-XD_OFF:Math.max(a.y,b.y)+XD_OFF)-a.y}
 function drawOption(E,o,s,TS){
   const g=o.g,f=g.f,x0=o.xR-(g.dx+g.W)*s,xr=x0+g.W*s,yB=o.yB,yT=o.yT,dxu=g.dx*s,dyu=g.dy*s,tc=topClash(o,s);
   const cs=cellSize(f,o.c,o.r,g.W,g.H,o.m.xm==='plinth'?o.xm:0),PITCHX=cs.px,CELLW=cs.cw,CELLH=cs.ch,PH=cs.ph;   // מידות התא בפועל (נוסחת סוג התיבה + חלוקה שווה של מידה שהוקלדה) - cellSize
@@ -770,6 +802,8 @@ function sheetMarkup(E,print,passive){
     if(SHX[t.st]){o+=shxText(t,SHX[t.st],X,Y,ctr,print,passive,k(COL[t.col||LC[t.ly]]||"#fff"));return}
     const h=heb(t.s),anc=ctr?"middle":(t.st=="TECHNO1"||t.j==2?"end":"start"),sc=t.st=="NATA"?.8:1;   // TECHNO1 נכתב מימין לשמאל: נקודת ההכנסה בקצה הימני; שאר הפונטים משמאל
     o+=`<text ${t.k&&!print&&!passive?`data-k="${t.k}" `:t.f&&!print&&!passive?`data-f="${t.f}" `+(t.qm?`data-qm="${t.qm}" `:""):""}${!print&&!passive&&t.ti!=null?`data-ti="${t.ti}" `+(!t.k&&!t.f?`class="tti" pointer-events="none" `:""):""}x="${X}" y="${-Y}" font-size="${t.h}" fill="${k(COL[t.col||LC[t.ly]]||"#fff")}" text-anchor="${anc}" dominant-baseline="${t.j==4?"central":"alphabetic"}" font-family="Arial" transform="rotate(${-t.rot} ${X} ${-Y})" ${t.s.length>3&&!h?`textLength="${t.s.length*t.h*.62*sc}" lengthAdjust="spacingAndGlyphs"`:""}>${(h?"‫"+t.s+"‬":t.s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</text>`});   /* RLE..PDF: מחרוזת עברית נקראת מימין גם כשהיא מתחילה בספרות; רק בתצוגה/PDF, לא ב-DXF */
+  if(!print&&!passive)E.D.forEach(d=>{if(d.xd==null)return;const l=d.lines[d.lines.length-1],xs=[l[0],l[2],d.mid[0]],ys=[l[1],l[3],d.mid[1]],x1=Math.min(...xs)-4,x2=Math.max(...xs)+4,y1=Math.min(...ys)-4,y2=Math.max(...ys)+4;
+    o+=`<rect class="xdhit${xdSel===d.xd?" sel":""}" data-xd="${d.xd}" x="${x1}" y="${-y2}" width="${x2-x1}" height="${y2-y1}" fill="transparent"><title>קו מידה נוסף - גרור להזזת הקו, לחיצה = מחיקה / שינוי כיוון</title></rect>`});   // קו מידה נוסף: מעל המספר שלו
   return o;
 }
 // כל שדות המילוי: מהתבנית (שורות ST עם מפתח) + השדות הנוספים (XF). מיקום אחרי יישור/הסטה של המשתמש.
@@ -1104,14 +1138,20 @@ function fillGrid(i,g,num){const{c,r}=gridDims(i);
   const blocks=accPanelBlocks(i),cover={},at={};blocks.forEach((q,n)=>{at[q.b+","+q.a]=n;for(let b=q.b;b<q.b+q.h;b++)for(let a=q.a;a<q.a+q.w;a++)cover[b+","+a]=1});
   const addBlock=(q,n)=>{const e=document.createElement("b");e.className="on accb";e.style.gridRow=`${q.b+1} / span ${q.h}`;e.style.gridColumn=`${q.a+1} / span ${q.w}`;
     e.dataset.bn=n;e.title=`${q.types.join(" + ")} - גרור למקום אחר, משוך קצה כדי להרחיב (התאים מתאחדים), לחיצה = הסרה`;
-    e.innerHTML=`<span>${escx(q.txt||q.types.join("/"))}</span>`+["up","down","left","right"].map(d=>`<i class="gh gh-${d}" data-dir="${d}"></i>`).join("")+(q.types.length===1?`<i class="ged" title="עריכת הכיתוב בתוך הנלווה">✎</i>`:"");
-    e.onpointerdown=ev=>{if(ev.target.closest(".ged")){ev.preventDefault();ev.stopPropagation();accEditTxt(e,q);return}accPanelDown(ev,i,q,g)};g.appendChild(e)};
+    e.innerHTML=`<span>${escx(q.txt||q.types.join("/"))}</span>`+["up","down","left","right"].map(d=>`<i class="gh gh-${d}" data-dir="${d}"></i>`).join("")+(q.types.length===1?`<i class="ged" title="עריכת הכיתוב בתוך הנלווה">✎</i>`:"")+`<i class="gdel" title="הסר את הנלווה (התא חוזר להיות תא רגיל)">✕</i>`;
+    e.onpointerdown=ev=>{if(ev.target.closest(".gdel")){ev.preventDefault();ev.stopPropagation();accDel(i,q.b,q.a);return}if(ev.target.closest(".ged")){ev.preventDefault();ev.stopPropagation();accEditTxt(e,q);return}accPanelDown(ev,i,q,g)};g.appendChild(e)};
   for(let b=0;b<r;b++)for(let a=0;a<c;a++){const k=b+","+a;if(k in at)addBlock(blocks[at[k]],at[k]);if(cover[k])continue;const e=document.createElement("b");
     e.style.gridRow=String(b+1);e.style.gridColumn=String(a+1);e.dataset.cell=k;if(num){e.textContent=cn;e.title="תא "+cn+": לחיצה שמה כאן "+tool}cn++;
     e.onpointerdown=ev=>{ev.preventDefault();try{e.releasePointerCapture(ev.pointerId)}catch(x){}paint={i,mode:"add"};paintCell(i,k,e,"add")};
     e.onpointerenter=()=>{if(paint&&paint.i===i&&!lab[i][k])paintCell(i,k,e,paint.mode)};
     g.appendChild(e)}}
 /* כיתוב משלו לנלווה (שיר 2026-12-28: "צריך אפשרות לערוך את הכתב בתוך הנלווה"): נשמר ב-lab._m["b,a"].txt (תא בודד או ממוזג), מוצג בגריד ובשרטוט/DXF במקום שם הסוג. ריק = חוזר לשם הסוג */
+/* הסרת נלווה (המשתמשת 2026-12-29: "בנלווים אין דרך לבטל נלווה"): כל התאים שלו, האיחוד והכיתוב. מה-✕ בגריד (פאנל ועורך צף) ומ-Delete על נלווה שנבחר בשרטוט */
+function accDel(i,b,a){const L=lab[i];if(!L)return;const q=accPanelBlocks(i).find(z=>b>=z.b&&b<z.b+z.h&&a>=z.a&&a<z.a+z.w);if(!q)return;
+  histNow();for(let y=q.b;y<q.b+q.h;y++)for(let x=q.a;x<q.a+q.w;x++)delete L[y+","+x];if(L._m)delete L._m[q.b+","+q.a];
+  if(accSel&&accSel.i===i)accSel=null;accChanged(i)}
+document.addEventListener("keydown",e=>{if((e.key!=="Delete"&&e.key!=="Backspace")||!accSel||(typeof xdSel!=="undefined"&&xdSel!=null)||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable)return;
+  e.preventDefault();accDel(accSel.i,accSel.b,accSel.a)});
 function accSetTxt(i,b,a,txt){const L=lab[i];if(!L)return;txt=String(txt||"").replace(/\s+/g," ").trim().slice(0,40);const k=b+","+a,M=L._m||(L._m={}),m=M[k];
   if(m){if(txt)m.txt=txt;else delete m.txt}else if(txt)M[k]={w:1,h:1,txt};else return;
   histNow();accChanged(i)}
@@ -1179,7 +1219,7 @@ function setSide(h){sideHidden=h;document.querySelector(".panel").style.display=
 (function(){const bar=$("secbar");SECS.forEach(([id,t])=>{const b=document.createElement("button");b.dataset.s=id;b.textContent=t;b.onclick=()=>{if(sideHidden)setSide(false);showSec(id)};bar.appendChild(b)});
   const ab=document.createElement("button");ab.id="bar_add";ab.textContent="＋ תיבה חדשה";ab.title="הוספת תיבה חדשה לגיליון";ab.onclick=()=>{const i=newBox();if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ab);
   const ap=document.createElement("button");ap.id="bar_phone";ap.textContent="＋ תיבת טלפונים";ap.title="הוספת תיבה לטלפונים סלולריים";ap.onclick=()=>{const i=newBox({c:2,r:5,mt:"phone"});if(i){accSyncAll();wzOpen(i)}};bar.appendChild(ap);
-  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 28.12.26 - ח.פ, הסתרת שם, טקסט ארוך, נלווים: גרירה ואיחוד בעורך הצף, עריכת כיתוב";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
+  const vs=document.createElement("span");vs.id="build_ver";vs.textContent="גרסה 28.12.26 - קו מידה נוסף (שתי נקודות בשרטוט)";vs.title="אם לא כתוב כאן גרסה 16.12.26 - זו לשונית ישנה, סגור ופתח מחדש";bar.appendChild(vs);
   const h=document.createElement("button");h.id="sec_hide";h.className="hide";h.onclick=()=>setSide(!sideHidden);bar.appendChild(h);
   let st=null;try{st=JSON.parse(localStorage.getItem("bl_sec")||"null")}catch(e){}
   setSide(!!(st&&st.h))})();
@@ -1196,7 +1236,7 @@ function fieldsUI(){const on=document.body.classList.contains("vpanel"),f=$("vfi
 $("vfull").onclick=()=>setFull(!isFull());
 $("vfields").onclick=()=>{document.body.classList.toggle("vpanel");fieldsUI()};
 // Esc: קודם נסגר מה שפתוח (אשף / תפריט / בורר), רק לחיצה נוספת יוצאת ממסך מלא. capture = לפני מאזיני ה-Esc האחרים
-window.addEventListener("keydown",e=>{if(e.key!=="Escape"||!isFull())return;const open=(typeof WZ!=="undefined"&&WZ.on)||[$("instpick"),$("flipbtn")].some(x=>x&&getComputedStyle(x).display!=="none")||!$("x_ctbmenu").hidden;if(!open)setFull(false)},true);
+window.addEventListener("keydown",e=>{if(e.key!=="Escape"||!isFull())return;const open=xdMode||(typeof WZ!=="undefined"&&WZ.on)||[$("instpick"),$("flipbtn")].some(x=>x&&getComputedStyle(x).display!=="none")||!$("x_ctbmenu").hidden;if(!open)setFull(false)},true);
 addEventListener("beforeprint",()=>{if(isFull())setFull(false)});
 const toSvg=(cx,cy)=>{const s=$("svg"),p=s.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(s.getScreenCTM().inverse())};
 function zoomAt(f,px,py){ // f<1 = הגדלה; (px,py) = הנקודה שנשארת במקומה
@@ -1214,7 +1254,7 @@ let drag=null,tdrag=null,bdrag=null,qdrag=null,lastE=null,fclick=null,adrag=null
 function accRect(q,b0,a0,w,h){return{x1:q.gx+a0*q.px,x2:q.gx+(a0+w-1)*q.px+q.cw,y2:q.gy+(q.r-1-b0)*q.ph+q.chh,y1:q.gy+(q.r-1-(b0+h-1))*q.ph}}
 function accHitMarkup(q,n){const R=accRect(q,q.b,q.a,q.w,q.h),W=R.x2-R.x1,H=R.y2-R.y1,
     sel=accSel&&accSel.i===q.i&&accSel.b===q.b&&accSel.a===q.a;
-  return `<g class="ag${sel?" sel":""}" data-an="${n}"><rect class="ahit" x="${R.x1}" y="${-R.y2}" width="${W}" height="${H}"><title>${escx(q.types.join(" + "))} - גרירה, הרחבה וכיווץ: בגריד של התיבה בפאנל</title></rect>`+
+  return `<g class="ag${sel?" sel":""}" data-an="${n}"><rect class="ahit" x="${R.x1}" y="${-R.y2}" width="${W}" height="${H}"><title>${escx(q.types.join(" + "))} - גרירה, הרחבה וכיווץ: בגריד של התיבה בפאנל · לחיצה ואז Delete = הסרה</title></rect>`+
 `</g>`}
 function accDown(e){const ag=e.target.closest&&e.target.closest(".ag");
   if(!ag){if(accSel){accSel=null;$("svg").querySelectorAll(".ag.sel").forEach(g=>g.classList.remove("sel"))}return false}
@@ -1267,6 +1307,9 @@ function showFlip(k,x,y){if(k==="inst")return showInst(x,y);const md=/^d(\d+)$/.
   const r=b.parentElement.getBoundingClientRect();b.style.display="block";b.style.left=Math.max(60,Math.min(x-r.left-b.offsetWidth/2,r.width-b.offsetWidth-8))+"px";b.style.top=Math.max(8,y-r.top-40)+"px"}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hideFlip()});
 $("svg").addEventListener("pointerdown",e=>{hideFlip();if(e.button===2)return;   // קליק ימני: רק תפריט (contextmenu), בלי גרירה
+  if(xdMode){e.preventDefault();xdClick(e);return}   // מצב "+ קו מידה": כל לחיצה היא נקודה
+  const xe=e.target.closest&&e.target.closest("[data-xd]");xdSelect(xe?+xe.dataset.xd:null);
+  if(xe){const d=xdim.find(q=>q.id===+xe.dataset.xd);if(d){xdrag={id:d.id,x:e.clientX,y:e.clientY,off:d.off,moved:false};$("svg").setPointerCapture(e.pointerId);return}}
   if(accDown(e))return;   // נלווה: לפני התיבה (שה-.bhit שלה מכסה את כל התיבה)
   const qe=e.target.closest&&e.target.closest("[data-qm]");   // "4X" של כמות: גרירה = הזזה שלו בלבד, לחיצה = שדה הכמות
   if(qe){const i=+qe.dataset.qm,f=qmOff(i);qdrag={i,x:e.clientX,y:e.clientY,dx:f.dx,dy:f.dy,moved:false};$("svg").setPointerCapture(e.pointerId);return}
@@ -1279,6 +1322,9 @@ $("svg").addEventListener("pointerdown",e=>{hideFlip();if(e.button===2)return;  
   const sg=e.target.closest&&e.target.closest("[data-sheet]");   // לחיצה (בלי גרירה) על גיליון אחר = פותחים אותו; גרירה = הזזת התצוגה
   const rw=e.target.closest&&e.target.closest("[data-row]");drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sheet:sg?+sg.dataset.sheet:null,row:rw?rw.dataset.row:null,moved:false};$("svg").setPointerCapture(e.pointerId);$("svg").classList.add("dragging")});
 $("svg").addEventListener("pointermove",e=>{
+  if(xdMode){xdHover(e);return}
+  if(xdrag){if(!xdrag.moved&&Math.hypot(e.clientX-xdrag.x,e.clientY-xdrag.y)<4)return;xdrag.moved=true;const k=$("svg").getScreenCTM().a,d=xdim.find(q=>q.id===xdrag.id);if(!d)return;
+    d.off=Math.round((xdrag.off+(d.dir==="v"?(e.clientX-xdrag.x)/k:-(e.clientY-xdrag.y)/k))*2)/2;refresh();return}
   if(adrag){accMove(e);return}
   if(qdrag){if(!qdrag.moved&&Math.hypot(e.clientX-qdrag.x,e.clientY-qdrag.y)<4)return;qdrag.moved=true;const k=$("svg").getScreenCTM().a;
     qmSet(qdrag.i,Math.round((qdrag.dx+(e.clientX-qdrag.x)/k)*10)/10,Math.round((qdrag.dy-(e.clientY-qdrag.y)/k)*10)/10);refresh();return}
@@ -1295,7 +1341,7 @@ $("svg").addEventListener("pointermove",e=>{
     tp.dx=Math.round((tdrag.dx+(e.clientX-tdrag.x)/k)*10)/10;tp.dy=Math.round((tdrag.dy-(e.clientY-tdrag.y)/k)*10)/10;syncTx();refresh();return}
   if(!drag)return;if(drag.sheet!=null&&!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<4)return;drag.moved=true;const k=$("svg").getScreenCTM().a;
   vb[0]-=(e.clientX-drag.x)/k;vb[1]-=(e.clientY-drag.y)/k;drag.x=e.clientX;drag.y=e.clientY;applyVB()});
-const endDrag=()=>{qdrag=null;adrag=null;drag=null;tdrag=null;bdrag=null;fclick=null;$("svg").classList.remove("dragging")};
+const endDrag=()=>{xdrag=null;qdrag=null;adrag=null;drag=null;tdrag=null;bdrag=null;fclick=null;$("svg").classList.remove("dragging")};
 // לחיצה (בלי גרירה) על שדה בשרטוט -> קופצים לתיבת העריכה שלו בצד, מסמנים אותה ושמים בה את הסמן
 /* מיקום קו מידה לאורך כיוון הגרירה שלו (dg.ux/uy), ביחידות שרטוט: למדידה בזמן גרירה */
 function dimPos(k){const d=lastE&&lastE.D&&lastE.D.find(d=>d.k===k&&d.dg);if(!d)return null;const l=d.lines[d.lines.length-1];return l[0]*d.dg.ux+l[1]*d.dg.uy}
@@ -1310,7 +1356,7 @@ function focusField(k){let el=fieldInput(k);if(!el)return;if(sideHidden)setSide(
   el.scrollIntoView({block:"center",behavior:"smooth"});el.focus({preventScroll:true});
   el.classList.add("selField");el.addEventListener("blur",()=>el.classList.remove("selField"),{once:true});
   el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
-$("svg").addEventListener("pointerup",()=>{const t=tdrag,sd=drag,fc=fclick,bd=bdrag,ad=adrag,qd=qdrag;endDrag();if(ad){accDrop(ad);return}if(qd){if(qd.moved)histNow();else{focusField("q"+qd.i);showFlip("q"+qd.i,qd.x,qd.y)}return}if(sd&&sd.row&&!sd.moved){focusField(sd.row);return}if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved){focusField(t.k);if(t.k==="inst"||t.k==="mount"||t.ti==null)showFlip(t.k,t.x,t.y);else showTextMenu(t.ti,t.k,t.x,t.y)}else if(fc&&fc.moved)histNow();else if(fc){focusField(fc.f);showFlip(fc.f,fc.x,fc.y)}else if(bd&&!bd.moved){flashBox(bd.mi||bd.i);showBoxMenu(bd.mi||bd.i,bd.x,bd.y)}});
+$("svg").addEventListener("pointerup",()=>{if(xdrag){const x=xdrag;endDrag();if(x.moved)histNow();else xdMenu(x.id,x.x,x.y);return}const t=tdrag,sd=drag,fc=fclick,bd=bdrag,ad=adrag,qd=qdrag;endDrag();if(ad){accDrop(ad);return}if(qd){if(qd.moved)histNow();else{focusField("q"+qd.i);showFlip("q"+qd.i,qd.x,qd.y)}return}if(sd&&sd.row&&!sd.moved){focusField(sd.row);return}if(sd&&sd.sheet!=null&&!sd.moved)switchSheet(sd.sheet);else if(t&&!t.moved){focusField(t.k);if(t.k==="inst"||t.k==="mount"||t.ti==null)showFlip(t.k,t.x,t.y);else showTextMenu(t.ti,t.k,t.x,t.y)}else if(fc&&fc.moved)histNow();else if(fc){focusField(fc.f);showFlip(fc.f,fc.x,fc.y)}else if(bd&&!bd.moved){flashBox(bd.mi||bd.i);showBoxMenu(bd.mi||bd.i,bd.x,bd.y)}});
 $("svg").addEventListener("contextmenu",e=>{const ag=e.target.closest&&e.target.closest(".ag");
   if(ag&&lastE&&lastE.acc[+ag.dataset.an]){e.preventDefault();endDrag();showBoxMenu(lastE.acc[+ag.dataset.an].i,e.clientX,e.clientY);return}
   const bh=e.target.closest&&e.target.closest(".bhit");
@@ -1318,6 +1364,43 @@ $("svg").addEventListener("contextmenu",e=>{const ag=e.target.closest&&e.target.
   const te=(e.target.closest&&e.target.closest("[data-ti]"))||[...$("svg").querySelectorAll(".tti")].find(g=>{const r=g.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});   // קליק ימני על טקסט (גם טקסט קבוע של התבנית, שלא תופס לחיצות - נמצא לפי המיקום): שכפול / עריכה / החזרה למקום
   if(te){e.preventDefault();endDrag();showTextMenu(+te.dataset.ti,te.dataset.k||te.dataset.f||null,e.clientX,e.clientY)}});
 function flashBox(i){const c=$("box"+i);if(!c)return;c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}$("svg").addEventListener("pointercancel",endDrag);
+
+/* ---------- "+ קו מידה": שתי לחיצות בשרטוט. כל לחיצה נצמדת לקצה הקרוב של קו בתיבה (פינה, פרופיל, עמוד), ואם אין - לנקודה הקרובה על קו ---------- */
+let xdMode=null,xdSel=null,xdrag=null;
+function xdHint(txt){const h=$("xd_hint");if(!xdMode){h.hidden=true;return}h.hidden=false;
+  h.textContent=txt||(xdMode.pts.length?"קו מידה: לחץ על הנקודה השנייה · Esc = ביטול":"קו מידה: לחץ על הנקודה הראשונה (נצמד לפינות ולקווים) · Esc = ביטול")}
+function xdStart(){if(xdMode)return xdStop();hideFlip();xdSelect(null);xdMode={pts:[]};document.body.classList.add("xdmode");$("x_dim").setAttribute("aria-pressed","true");xdHint()}
+function xdStop(){xdMode=null;document.body.classList.remove("xdmode");$("x_dim").setAttribute("aria-pressed","false");const g=$("xdov");if(g)g.remove();xdHint()}
+function xdSelect(id){xdSel=id;$("svg").querySelectorAll(".xdhit").forEach(r=>r.classList.toggle("sel",+r.dataset.xd===id))}
+// נקודת העכבר ביחידות הדף של הגיליון הפתוח (הגיליונות מוזזים זה לצד זה ב-SHEET_W)
+function xdSvgPt(e){const sv=$("svg"),p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());return[q.x-curSheet*SHEET_W,-q.y]}
+function xdSnap(e){const E=lastE,[x,y]=xdSvgPt(e);if(!E)return{x,y,snap:0};const R=12/$("svg").getScreenCTM().a,LS=E.L.slice(E.nL||0);let best=null,bd=R;
+  LS.forEach(l=>[[l.a,l.b],[l.c,l.d]].forEach(([px,py])=>{const dd=Math.hypot(px-x,py-y);if(dd<bd){bd=dd;best={x:px,y:py,snap:1}}}));
+  if(!best){bd=R*.7;LS.forEach(l=>{const vx=l.c-l.a,vy=l.d-l.b,L2=vx*vx+vy*vy;if(!L2)return;const t=Math.max(0,Math.min(1,((x-l.a)*vx+(y-l.b)*vy)/L2)),px=l.a+t*vx,py=l.b+t*vy,dd=Math.hypot(px-x,py-y);if(dd<bd){bd=dd;best={x:px,y:py,snap:2}}})}
+  return best||{x,y,snap:0}}
+// התיבה שהנקודה שייכת לה: בתוך אזור התיבה (כולל עמודים ומידות), ואם יש כמה - הקרובה לחזית
+function xdAnchor(E,x,y){const s=E.s,fd=o=>{const x0=o.xR-(o.g.dx+o.g.W)*s,xr=x0+o.g.W*s;return Math.hypot(Math.max(x0-x,0,x-xr),Math.max(o.yB-y,0,y-o.yT))};
+  const b=(E.boxes||[]).filter(o=>{const q=boxBBox(o,s);return x>=o.xR+q.l-1&&x<=o.xR+q.r+1&&y>=o.yB+q.b-1&&y<=o.yB+q.t+1}).sort((p,q)=>fd(p)-fd(q))[0];
+  if(!b)return{i:null,x,y};const x0=b.xR-(b.g.dx+b.g.W)*s;return{i:b.i,fx:(x-x0)/(b.g.W*s),fy:(y-b.yB)/(b.g.H*s),x,y}}
+const xdDir=(a,b)=>Math.abs(b.x-a.x)>=Math.abs(b.y-a.y)?"h":"v";
+function xdHover(e){const sv=$("svg");let g=$("xdov");if(!g){sv.insertAdjacentHTML("beforeend",'<g id="xdov" pointer-events="none"></g>');g=$("xdov")}
+  const p=xdSnap(e),k=sv.getScreenCTM().a,r=5/k,tx=curSheet*SHEET_W,a=xdMode.pts[0];let o="";
+  if(a){o+=`<line x1="${a.x+tx}" y1="${-a.y}" x2="${p.x+tx}" y2="${-p.y}" stroke="#0af" stroke-width="${1.2/k}" stroke-dasharray="${4/k} ${3/k}"/><circle cx="${a.x+tx}" cy="${-a.y}" r="${r*.7}" fill="#0af"/>`;
+    const dir=xdDir(a,p),mm=Math.round(Math.abs(dir==="h"?p.x-a.x:p.y-a.y)/((lastE&&lastE.s)||S0));xdHint("קו מידה "+(dir==="h"?"לרוחב":"לגובה")+" "+mm+" · לחץ על הנקודה השנייה · Esc = ביטול")}
+  o+=p.snap===1?`<rect x="${p.x+tx-r}" y="${-p.y-r}" width="${2*r}" height="${2*r}" fill="none" stroke="#fa0" stroke-width="${1.5/k}"/>`:p.snap===2?`<path d="M${p.x+tx-r} ${-p.y+r}L${p.x+tx} ${-p.y-r}L${p.x+tx+r} ${-p.y+r}Z" fill="none" stroke="#fa0" stroke-width="${1.5/k}"/>`:`<circle cx="${p.x+tx}" cy="${-p.y}" r="${r*.5}" fill="none" stroke="#aaa" stroke-width="${1/k}"/>`;
+  g.innerHTML=o}
+function xdClick(e){const E=lastE;if(!E)return;const p=xdSnap(e);
+  if(!xdMode.pts.length){xdMode.pts.push(p);xdHint();xdHover(e);return}
+  const a=xdMode.pts[0],dir=xdDir(a,p);if(Math.abs(dir==="h"?p.x-a.x:p.y-a.y)<.5)return;   // אותה נקודה (או מידה 0) - מחכים לנקודה אחרת
+  const d={id:++xdid,dir,off:0,a:xdAnchor(E,a.x,a.y),b:xdAnchor(E,p.x,p.y)};d.off=xdDefOff(d);
+  xdim.push(d);xdStop();xdSel=d.id;refresh();histNow()}
+function xdDel(id){const n=xdim.length;xdim=xdim.filter(d=>d.id!==id);if(xdim.length===n)return;if(xdSel===id)xdSel=null;hideFlip();refresh();histNow()}
+function xdMenu(id,x,y){const d=xdim.find(q=>q.id===id);if(!d)return;
+  showPick("קו מידה נוסף",[{label:"✕ מחק קו מידה",fn:()=>xdDel(id)},
+    {label:d.dir==="h"?"↕ מדוד לגובה במקום לרוחב":"↔ מדוד לרוחב במקום לגובה",fn:()=>{d.dir=d.dir==="h"?"v":"h";d.off=xdDefOff(d);refresh();histNow()}}],x,y)}
+$("x_dim").onclick=xdStart;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&xdMode){xdStop();e.stopPropagation();return}
+  if((e.key==="Delete"||e.key==="Backspace")&&xdSel!=null&&!xdMode&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.target.isContentEditable){e.preventDefault();xdDel(xdSel)}},true);
 
 /* ---------- חיבור ---------- */
 function updateInfo(E){const f=E.fit,el=$("scale_info");
@@ -1533,12 +1616,12 @@ const SH_BOXF=["cnt","og","as","q","hn","pin","qmx","qmy","wo","ho","wb","hr","d
 let sheets=[{title:"",eq:0}],curSheet=0;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function newSheetState(){return{title:"",eq:0,boxes:[],
-  lay:{lay_gx:LAY0.gx,lay_gy:LAY0.gy,lay_dx:0,lay_dy:0},fld:{price:"",inst:"",qty:""},dp:0,di:0,free:[],fid:0}}
+  lay:{lay_gx:LAY0.gx,lay_gy:LAY0.gy,lay_dx:0,lay_dy:0},fld:{price:"",inst:"",qty:""},dp:0,di:0,free:[],fid:0,xd:[],xdid:0}}
 function captureSheet(){const sh=sheets[curSheet];if(!sh)return;
   sh.title=$("sh_title").value;
   sh.boxes=BX.map(i=>({on:$("on"+i).checked,v:Object.fromEntries(SH_BOXF.map(k=>[k,$(k+i).value])),dw:dirty["w"+i]||0,dh:dirty["h"+i]||0,lab:clone(lab[i]||{}),bpos:clone(bpos[i]||{dx:0,dy:0})}));
   sh.lay=Object.fromEntries(SH_LAY.map(k=>[k,$(k).value]));sh.fld=Object.fromEntries(SH_FLD.map(k=>[k,$(k).value]));
-  sh.dp=dirty.price;sh.di=dirty.inst;sh.free=clone(free);sh.fid=fid}
+  sh.dp=dirty.price;sh.di=dirty.inst;sh.free=clone(free);sh.fid=fid;sh.xd=xdOut(xdim,BX);sh.xdid=xdid}
 function applySheet(k,quiet){curSheet=k;const sh=sheets[k];
   $("boxes").innerHTML="";BX=[];nextBox=1;   // מספור מחדש: מזהי התיבות ב-DOM תמיד 1..n של הגיליון המוצג
   Object.keys(lab).forEach(x=>delete lab[x]);Object.keys(bpos).forEach(x=>delete bpos[x]);
@@ -1548,16 +1631,17 @@ function applySheet(k,quiet){curSheet=k;const sh=sheets[k];
   const L=sh.lay||newSheetState().lay;SH_LAY.forEach(kk=>{$(kk).value=L[kk];$(kk+"_v").textContent=L[kk]});
   const F=sh.fld||newSheetState().fld;SH_FLD.forEach(kk=>$(kk).value=F[kk]);dirty.price=sh.dp||0;dirty.inst=sh.di||0;
   free.length=0;clone(sh.free||[]).forEach(f=>free.push(f));fid=sh.fid||0;$("sh_title").value=sh.title||"";
+  xdim=xdIn(sh.xd,BX);xdid=sh.xdid||0;xdSel=null;if(xdMode)xdStop();
   renderTitles();
   if(!quiet){renderGrids();renderTxKeys();renderFree();renderTabs();refresh()}}
 // כל הגיליונות כמודלים מוכנים (להורדה/הדפסה): טוענים כל גיליון ל-DOM, בונים, ובסוף חוזרים לגיליון שהיה פתוח
 let virt=false;
 // מריץ fn כאילו גיליון k הוא הפתוח, בלי לגעת ב-DOM: $ מוחלף בגרסה שקוראת מהעותק השמור של הגיליון, וגם BX/lab/bpos/free/dirty
-function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,curSheet,virt},real=$,def=newSheetState();
+function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,xdim,xdid,dirty,curSheet,virt},real=$,def=newSheetState();
   const boxes=sh.boxes||(sh.boxes=[]),L=sh.lay||(sh.lay=def.lay),F=sh.fld||(sh.fld=def.fld);
   BX=boxes.map((_,j)=>j+1);lab={};bpos={};dirty={price:sh.dp||0,inst:sh.di||0};
   boxes.forEach((b,j)=>{const i=j+1;lab[i]=b.lab;bpos[i]=b.bpos;dirty["w"+i]=b.dw;dirty["h"+i]=b.dh});
-  free=sh.free||(sh.free=[]);fid=sh.fid||0;curSheet=k;virt=true;
+  free=sh.free||(sh.free=[]);fid=sh.fid||0;xdim=xdIn(sh.xd,BX);xdid=sh.xdid||0;curSheet=k;virt=true;
   $=id=>{const m=/^(on|mt|ph|plx|prx|pmx|pmp|pin|xm|c|r|w|h|d|s|ot|ox|jn|cnt|og|as|q|hn|qmx|qmy|wo|ho|wb|hr|dp|dpo)(\d+)$/.exec(id);
     if(m&&boxes[+m[2]-1]){const b=boxes[+m[2]-1],f=m[1];return f==="on"?{get checked(){return b.on},set checked(v){b.on=v}}:{get value(){return String(b.v[f]??"")},set value(x){b.v[f]=x}}}
     if(/^(wh|xmt)\d+$/.test(id))return{textContent:"",style:{}};   // style: autoDims צובע את הכיתוב באדום כשהתא קטן מדי (2026-12-16)
@@ -1565,7 +1649,7 @@ function withSheet(k,fn){const sh=sheets[k],saved={$,BX,lab,bpos,free,fid,dirty,
     if(id in F)return{get value(){return String(F[id])},set value(x){F[id]=x}};
     if(id==="sh_title")return{get value(){return sh.title||""},set value(x){sh.title=x}};
     return real(id)};
-  try{return fn()}finally{sh.dp=dirty.price;sh.di=dirty.inst;boxes.forEach((b,j)=>{b.dw=dirty["w"+(j+1)];b.dh=dirty["h"+(j+1)]});({$,BX,lab,bpos,free,fid,dirty,curSheet,virt}=saved)}}
+  try{return fn()}finally{sh.dp=dirty.price;sh.di=dirty.inst;boxes.forEach((b,j)=>{b.dw=dirty["w"+(j+1)];b.dh=dirty["h"+(j+1)]});({$,BX,lab,bpos,free,fid,xdim,xdid,dirty,curSheet,virt}=saved)}}
 // כל הגיליונות כמודלים מוכנים (להורדה/הדפסה/תצוגה): הפתוח נבנה מה-DOM, השאר מהעותק השמור שלהם
 function allSheetModels(){captureSheet();
   return sheets.map((sh,k)=>({E:k===curSheet?(autoDims(),autoPrice(),build()):withSheet(k,()=>{autoDims();autoPrice();return build()}),title:sh.title,idx:k}))}
@@ -1752,7 +1836,7 @@ function wzGridsSync(){const W=$("wiz");if(!W||!WZ.on)return;W.querySelectorAll(
 function wzAccBox(i){const{c,r}=gridDims(i),full=accList(i).filter(x=>x.ok).length>=c*r;
   return `<div class="wz-accs">`+PAL.map((t,ti)=>{const n=wzAccN(i,t);return `<div class="stp"><span>${t}</span><button data-act="accm" data-i="${i}" data-ti="${ti}" title="הסר ${t}"${n?"":" disabled"}>−</button><b>${n}</b><button data-act="accp" data-i="${i}" data-ti="${ti}" title="הוסף ${t} בתא הפנוי האחרון"${full?" disabled":""}>+</button></div>`}).join("")+`</div>`+wzGrid(i)}
 function wzStepAcc(){const G=wzGroups();
-  let h=`<p class="wz-p">נלווים: כפתורי + / − מוסיפים בתאים האחרונים. בגריד: בחר סוג ולחץ על תא (לחיצה על נלווה מסירה), גרור נלווה למקום אחר, משוך את הקצה שלו לתאים הסמוכים כדי לאחד תאים, ו-✎ לעריכת הכיתוב. אין נלווים? לחץ "הבא".</p>`+
+  let h=`<p class="wz-p">נלווים: כפתורי + / − מוסיפים בתאים האחרונים. בגריד: בחר סוג ולחץ על תא (✕ על נלווה = הסרה), גרור נלווה למקום אחר, משוך את הקצה שלו לתאים הסמוכים כדי לאחד תאים, ו-✎ לעריכת הכיתוב. אין נלווים? לחץ "הבא".</p>`+
     `<div class="wz-row"><b class="wz-small">סוג לסימון בגריד:</b><div class="wz-chips">${PAL.map((t,ti)=>`<button class="wz-chip${t===tool?" on":""}" data-act="tool" data-ti="${ti}">${t}</button>`).join("")}</div></div>`;
   G.forEach(g=>{const sep=wzSep(g);
     h+=`<div class="wz-row"><div class="wz-rh"><b>${wzGTitle(g)}</b></div>`+
